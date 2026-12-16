@@ -16,7 +16,7 @@ a{text-decoration:none;color:inherit}.wrap{max-width:1080px;margin:0 auto;paddin
 .demo-bar{background:var(--ink);color:#f3e5c3;text-align:center;font-size:.8rem;padding:8px 16px}
 .demo-bar b{color:var(--gold2)}
 header{position:sticky;top:0;z-index:20;background:rgba(20,16,12,.94);backdrop-filter:blur(8px);color:var(--cream)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
 .logo{font-family:var(--serif);font-size:1.25rem;letter-spacing:.04em}.logo span{color:var(--gold2)}
 .logo small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:#cbbd9d}
 .nav-links{display:none;gap:26px;font-size:.9rem;color:#e9dfc9}.nav-links a:hover{color:var(--gold2)}
@@ -28,7 +28,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(20,16,12,.94);backdrop-f
 .btn-sm{padding:9px 18px;font-size:.88rem}
 header .btn{display:none}
 .hero{background:radial-gradient(900px 480px at 85% -10%,rgba(201,162,75,.35),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(201,162,75,.18),transparent 60%),linear-gradient(160deg,var(--ink),var(--ink2) 70%);color:var(--cream);overflow:hidden}
-.hero-grid{display:grid;gap:36px;padding:56px 0 64px;align-items:center}
+.hero-grid{display:grid;gap:36px;padding-top:56px;padding-bottom:64px;align-items:center}
 .eyebrow{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold2);margin-bottom:16px}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.3rem,7vw,3.9rem);line-height:1.12}
 h1 em{font-style:italic;color:var(--gold2)}
@@ -42,7 +42,6 @@ h1 em{font-style:italic;color:var(--gold2)}
 .arch h2{font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.25;margin:12px 0 8px}
 .arch p{color:#d9cba6;font-size:.95rem}
 .arch .tag{margin-top:20px;display:inline-block;border:1px solid rgba(232,201,122,.5);color:var(--gold2);border-radius:999px;padding:6px 16px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
-to{transform:translateX(-50%)}}
 section{padding:64px 0}.sec-head{max-width:38rem;margin-bottom:36px}.sec-head .eyebrow{color:#8a6d24;font-weight:700}
 h2.title{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,4.5vw,2.5rem);line-height:1.2}
 .sec-head p{color:var(--muted);margin-top:12px}
@@ -78,7 +77,7 @@ footer{background:var(--ink);color:#b7a888;padding:34px 0 110px;font-size:.88rem
 .sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:10px}
 .sticky-cta .btn{flex:1;justify-content:center;padding:15px 10px}
 .sticky-cta .btn-call{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 26px rgba(20,16,12,.16)}
-@media(min-width:760px){header .btn{display:inline-flex}.nav-links{display:flex}.hero-grid{grid-template-columns:1.15fr .85fr;padding:76px 0 88px}.feature{grid-template-columns:1.2fr .8fr}.grid{grid-template-columns:repeat(3,1fr)}.visit{grid-template-columns:repeat(3,1fr)}.sticky-cta{display:none}footer{padding-bottom:40px}}
+@media(min-width:760px){header .btn{display:inline-flex}.nav-links{display:flex}.hero-grid{grid-template-columns:1.15fr .85fr;padding-top:76px;padding-bottom:88px}.feature{grid-template-columns:1.2fr .8fr}.grid{grid-template-columns:repeat(3,1fr)}.visit{grid-template-columns:repeat(3,1fr)}.sticky-cta{display:none}footer{padding-bottom:40px}}
 
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body{overscroll-behavior-y:none}
@@ -102,7 +101,7 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
   .demo-bar{font-size:.75rem;line-height:1.45}
   .nav{padding:12px 0}
   .logo{font-size:1.1rem}
-  .hero-grid{gap:28px;padding:36px 0 44px;min-height:0}
+  .hero-grid{gap:28px;padding-top:36px;padding-bottom:44px;min-height:0}
   h1{font-size:2.15rem}
   .hero p.lead{font-size:1rem;margin:16px 0 22px}
   .hero-cta{flex-direction:column;align-items:stretch}
@@ -122,6 +121,17 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
   .cta .btn{width:100%;justify-content:center}
   .sticky-cta .btn{font-size:.92rem;padding:14px 6px;white-space:nowrap}
   .step{gap:14px}
+}
+
+/* Root-cause layout fixes */
+.sticky-cta .btn{flex:1 1 0;min-width:0}
+.card a.more{margin-top:8px}
+@media(max-width:759px){
+  .card{padding:20px}
+  .info{padding:20px}
+  details{padding:14px 18px}
+  .feature-art{padding:20px}
+  footer p{overflow-wrap:anywhere}
 }
 </style>
 </head>
