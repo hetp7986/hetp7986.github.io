@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14100c">
+<meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
 <title>Varsha Beauty Parlour — Nipania, Indore | Concept Demo</title>
 <meta name="description" content="Concept demo website for Varsha Beauty Parlour, Nipania, Indore — makeup, hydra facial, hair, skin, waxing, mani-pedi and mehndi. Book on WhatsApp.">
@@ -77,6 +79,22 @@ footer{background:var(--ink);color:#b7a888;padding:34px 0 110px;font-size:.88rem
 .sticky-cta .btn{flex:1;justify-content:center;padding:15px 10px}
 .sticky-cta .btn-call{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 26px rgba(20,16,12,.16)}
 @media(min-width:760px){header .btn{display:inline-flex}.nav-links{display:flex}.hero-grid{grid-template-columns:1.15fr .85fr;padding:76px 0 88px}.feature{grid-template-columns:1.2fr .8fr}.grid{grid-template-columns:repeat(3,1fr)}.visit{grid-template-columns:repeat(3,1fr)}.sticky-cta{display:none}footer{padding-bottom:40px}}
+
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{overscroll-behavior-y:none}
+a,button,summary{touch-action:manipulation}
+.btn,.card a.more,summary{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.btn{min-height:48px}
+.card a.more{display:inline-flex;align-items:center;min-height:44px}
+summary{min-height:44px;display:flex;align-items:center;justify-content:space-between}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.hero-grid{min-height:calc(100svh - 120px)}
+.sticky-cta{bottom:calc(12px + env(safe-area-inset-bottom,0px));left:calc(12px + env(safe-area-inset-left,0px));right:calc(12px + env(safe-area-inset-right,0px))}
+footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+@media (hover:none){.card:hover{transform:none;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(min-width:640px) and (max-width:1023px){.grid{grid-template-columns:repeat(2,1fr)}.visit{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.wrap{max-width:1140px}}
 </style>
 </head>
 <body>
