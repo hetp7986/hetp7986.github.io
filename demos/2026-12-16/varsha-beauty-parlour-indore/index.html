@@ -8,7 +8,7 @@
 <style>
 :root{--ink:#14100b;--accent:#c9a227;--accent-d:#8a6d24;--cream:#faf3e3;--paper:#fffdf8;--muted:#665f55;--line:#e6ddcf;--wa:#1faa55;--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);color:#1d1a16;background:var(--cream);line-height:1.6;overscroll-behavior-y:none;font-size:16px}
+html,body{overflow-x:clip;max-width:100%}body{font-family:var(--sans);color:#1d1a16;background:var(--cream);line-height:1.6;overscroll-behavior-y:none;font-size:16px}
 a{text-decoration:none;color:inherit;touch-action:manipulation}
 .wrap{max-width:1080px;margin:0 auto;padding-left:20px;padding-right:20px}
 .demo-bar{background:#111;color:#eee;text-align:center;font-size:.8rem;padding:8px 16px;line-height:1.45}.demo-bar b{color:var(--accent)}
@@ -73,8 +73,8 @@ h2.title{font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,4.5vw,2
 .cta p{color:#e0d9ca;max-width:30rem;margin:0 auto 26px}
 footer{background:var(--ink);color:#cfc7b4;padding-top:32px;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px));font-size:.88rem}
 footer .logo{color:#fff;margin-bottom:8px}footer p{overflow-wrap:anywhere}
-.sticky-cta{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:10px}
-.sticky-cta .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding:14px 6px;font-size:.92rem}
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:10px;max-width:calc(100vw - 24px);margin:0 auto}
+.sticky-cta .btn{flex:1 1 0%;min-width:0;width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:13px 4px;font-size:.88rem}
 .sticky-cta .btn-call{background:#fff;color:#1d1a16;border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.16)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
@@ -121,9 +121,6 @@ footer .logo{color:#fff;margin-bottom:8px}footer p{overflow-wrap:anywhere}
 <li class="menu-row"><div><h3>Waxing</h3><p>Smooth, hygienic waxing services.</p></div><a class="menu-act" href="https://wa.me/919009363433?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20Waxing.">Prices on WhatsApp</a></li>
 <li class="menu-row"><div><h3>Manicure &amp; Pedicure</h3><p>Nail and hand/foot care for every occasion.</p></div><a class="menu-act" href="https://wa.me/919009363433?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20Manicure%20%26%20Pedicure.">Prices on WhatsApp</a></li>
 <li class="menu-row"><div><h3>Mehndi</h3><p>Mehndi designs for festivals and celebrations.</p></div><a class="menu-act" href="https://wa.me/919009363433?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20Mehndi.">Prices on WhatsApp</a></li></ul>
-<div class="grid" style="margin-top:18px"><article class="card reveal"><h3>Makeup</h3><p>Party and occasion makeup tailored to your look.</p><a class="more" href="https://wa.me/919009363433?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20Makeup.">Enquire on WhatsApp →</a></article>
-<article class="card reveal"><h3>Facials &amp; Skin</h3><p>Clean-ups and facials for fresh, even-toned skin.</p><a class="more" href="https://wa.me/919009363433?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20Facials%20%26%20Skin.">Enquire on WhatsApp →</a></article>
-<article class="card reveal"><h3>Hair Care</h3><p>Cuts, styling and hair treatments.</p><a class="more" href="https://wa.me/919009363433?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20Hair%20Care.">Enquire on WhatsApp →</a></article></div>
 </div></section>
 <section id="gallery" style="padding-top:0"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Our work</p><h2 class="title">Gallery</h2><p>On the real website, these frames hold your own photos.</p></div>
