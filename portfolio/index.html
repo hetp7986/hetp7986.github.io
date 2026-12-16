@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14100c">
+<title>BizGuides — Websites for Local Businesses</title>
+<meta name="description" content="Mobile-friendly websites for salons, bakeries, clinics, gyms and cafés. See a free demo of your website first.">
+<style>
+:root{--ink:#14100c;--gold:#c9a227;--gold-d:#8a6d24;--cream:#fff8ec;--paper:#fffdf8;--muted:#665f55;--line:#e6ddcf;--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:#1d1a16;background:var(--paper);line-height:1.6}
+a{text-decoration:none;color:inherit;touch-action:manipulation}
+.wrap{max-width:1080px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{font-family:var(--serif);font-size:1.2rem}.logo small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;opacity:.75}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;border-radius:999px;padding:12px 22px;font-size:.95rem;min-height:48px;user-select:none;-webkit-user-select:none}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:#14100c}
+.btn-ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
+header .btn{display:none}
+.hero{background:linear-gradient(160deg,var(--ink),#000000d9);color:#fff}
+.hero-in{padding-top:52px;padding-bottom:60px;max-width:760px}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:700}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,6.5vw,3.4rem);line-height:1.15}
+.hero p.lead{margin:18px 0 26px;color:#e8e2d6;font-size:1.05rem;max-width:34rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+section{padding:56px 0}.sec-head{max-width:38rem;margin-bottom:30px}.sec-head .eyebrow{color:var(--gold-d)}
+h2.title{font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.2}
+.sec-head p{color:var(--muted);margin-top:10px}
+.grid{display:grid;gap:16px}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin:8px 0 6px}
+.card p{color:var(--muted);font-size:.94rem}
+.badge{display:inline-block;background:var(--ink);color:var(--gold);font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border-radius:999px;padding:4px 12px}
+.card a.more{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600;font-size:.9rem;color:var(--gold-d)}
+.steps{background:var(--cream);border-block:1px solid var(--line)}
+.step{display:flex;gap:16px;padding:18px 0;border-bottom:1px dashed var(--line)}.step:last-child{border-bottom:0}
+.step .n{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);background:var(--gold);color:#14100c;font-size:1.1rem}
+.step p{color:var(--muted);font-size:.95rem}
+.cta{background:var(--ink);color:#fff;text-align:center;border-radius:24px;padding:46px 24px}
+.cta h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,4.5vw,2.3rem);margin-bottom:12px}
+.cta p{color:#e0d9ca;max-width:30rem;margin:0 auto 26px}
+footer{background:var(--ink);color:#cfc7b4;padding-top:32px;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px));font-size:.88rem}
+footer .logo{color:#fff;margin-bottom:8px}
+.sticky-cta{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:flex}
+.sticky-cta .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding:14px 6px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:759px){.wrap{padding-left:16px;padding-right:16px}.hero-in{padding-top:38px;padding-bottom:46px}h1{font-size:2.05rem}.hero-cta{flex-direction:column;align-items:stretch}.hero-cta .btn{width:100%}section{padding:44px 0}.card{padding:20px}.cta{padding:36px 20px}.cta .btn{width:100%}}
+@media(min-width:640px) and (max-width:1023px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:760px){header .btn{display:inline-flex}.grid{grid-template-columns:repeat(3,1fr)}.sticky-cta{display:none}footer{padding-bottom:40px}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="logo" href="#top">BizGuides<small>Websites for local businesses</small></a>
+<a class="btn btn-gold" href="https://instagram.com/klippy.7">DM on Instagram</a>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-in">
+<p class="eyebrow">India · working with businesses worldwide</p>
+<h1>A website for your business — see the demo first.</h1>
+<p class="lead">BizGuides builds simple, mobile-friendly websites for salons, bakeries, clinics, gyms and cafés. We make a free concept demo for your business first; you pay only if you love it.</p>
+<div class="hero-cta"><a class="btn btn-gold" href="https://instagram.com/klippy.7">Message BizGuides on Instagram</a><a class="btn btn-ghost" href="#demos">See recent demos</a></div>
+</div></div>
+<section id="what"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">What I do</p><h2 class="title">Your Instagram brings people in. Your website turns them into bookings.</h2>
+<p>Many local businesses run entirely on Instagram and WhatsApp. A small website gives customers one place to see your services, timings and location — and book or order in one tap.</p></div>
+<div class="grid">
+<article class="card"><h3>Mobile-first design</h3><p>Most customers will open your site on a phone, so every page is designed for phones first.</p></article>
+<article class="card"><h3>One-tap booking</h3><p>WhatsApp or Instagram buttons on every page, so enquiries come straight to you.</p></article>
+<article class="card"><h3>Your real details</h3><p>Your photos, prices, services and timings — nothing invented, nothing copied.</p></article>
+</div></div></section>
+<section id="demos" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Recent work</p><h2 class="title">Concept demos</h2>
+<p>These are concept demos I built to show businesses what's possible — they are not the businesses' official websites.</p></div>
+<div class="grid"><article class="card"><p class="badge">Concept demo</p><h3>Varsha Beauty Parlour</h3><p>Beauty parlour · Indore, India</p><a class="more" href="https://hetp7986.github.io/demos/2026-12-16/varsha-beauty-parlour-indore/">View demo →</a></article>
+<article class="card"><p class="badge">Concept demo</p><h3>South Spice Kitchen</h3><p>Andhra café kitchen · Pune, India</p><a class="more" href="https://hetp7986.github.io/demos/2026-12-16/south-spice-kitchen-pune/">View demo →</a></article>
+<article class="card"><p class="badge">Concept demo</p><h3>Dr Mano's Dentistry</h3><p>Dental clinic · Coimbatore, India</p><a class="more" href="https://hetp7986.github.io/demos/2026-12-16/dr-manos-dentistry-coimbatore/">View demo →</a></article>
+<article class="card"><p class="badge">Concept demo</p><h3>Nilkanth Dental Care</h3><p>Dental & implant centre · Surat, India</p><a class="more" href="https://hetp7986.github.io/demos/2026-12-16/nilkanth-dental-care-surat/">View demo →</a></article>
+<article class="card"><p class="badge">Concept demo</p><h3>Transformation Zone</h3><p>Gym · Lucknow, India</p><a class="more" href="https://hetp7986.github.io/demos/2026-12-16/transformation-zone-lucknow/">View demo →</a></article>
+<article class="card"><p class="badge">Concept demo</p><h3>Bruna Bakery</h3><p>Bakery · Toronto, Canada</p><a class="more" href="https://hetp7986.github.io/demos/2026-12-16-intl/bruna-bakery-toronto/">View demo →</a></article>
+<article class="card"><p class="badge">Concept demo</p><h3>Balanced Bakery</h3><p>Bakery · Toronto, Canada</p><a class="more" href="https://hetp7986.github.io/demos/2026-12-16-intl/balanced-bakery-toronto/">View demo →</a></article>
+<article class="card"><p class="badge">Concept demo</p><h3>Meélo Studio</h3><p>Studio · Burnaby, Canada</p><a class="more" href="https://hetp7986.github.io/demos/2026-12-16-intl/meelo-studio-burnaby/">View demo →</a></article>
+<article class="card"><p class="badge">Concept demo</p><h3>Swedish Home Bakery</h3><p>Home bakery · Abu Dhabi, UAE</p><a class="more" href="https://hetp7986.github.io/demos/2026-12-16-intl/swedish-home-bakery-abu-dhabi/">View demo →</a></article>
+<article class="card"><p class="badge">Concept demo</p><h3>Nikem Confections</h3><p>Confectionery · Miami, USA</p><a class="more" href="https://hetp7986.github.io/demos/2026-12-16-intl/nikem-confections-miami/">View demo →</a></article></div>
+</div></section>
+<section class="steps" id="process"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Process</p><h2 class="title">Demo first, decision after</h2></div>
+<div class="step"><div class="n">1</div><div><h3>We build your demo</h3><p>A free concept website for your business, based on your public Instagram profile. No payment, no obligation.</p></div></div>
+<div class="step"><div class="n">2</div><div><h3>You review it</h3><p>If you like it, I rebuild it properly with your photos, prices and timings. If not, I remove the demo — no hard feelings.</p></div></div>
+<div class="step"><div class="n">3</div><div><h3>Customers book easily</h3><p>Your site links from your Instagram bio, with WhatsApp/Instagram booking buttons so enquiries reach you directly.</p></div></div>
+</div></section>
+<section><div class="wrap"><div class="cta">
+<h2>Want a free demo for your business?</h2>
+<p>Send BizGuides a DM on Instagram with your business name and we'll build your concept demo.</p>
+<a class="btn btn-gold" href="https://instagram.com/klippy.7">DM BizGuides on Instagram</a>
+</div></div></section>
+</main>
+<footer><div class="wrap">
+<p class="logo">BizGuides — Websites for Local Businesses</p>
+<p>Based in India, working with local businesses worldwide. Concept demos shown are not official business websites.</p>
+</div></footer>
+<div class="sticky-cta"><a class="btn btn-gold" href="https://instagram.com/klippy.7">DM on Instagram</a></div>
+</body></html>
