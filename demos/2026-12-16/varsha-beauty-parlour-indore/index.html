@@ -95,6 +95,34 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media(min-width:640px) and (max-width:1023px){.grid{grid-template-columns:repeat(2,1fr)}.visit{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1024px){.wrap{max-width:1140px}}
+
+/* Mobile organization pass */
+@media(max-width:759px){
+  .wrap{padding:0 16px}
+  .demo-bar{font-size:.75rem;line-height:1.45}
+  .nav{padding:12px 0}
+  .logo{font-size:1.1rem}
+  .hero-grid{gap:28px;padding:36px 0 44px;min-height:0}
+  h1{font-size:2.15rem}
+  .hero p.lead{font-size:1rem;margin:16px 0 22px}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{width:100%;justify-content:center;text-align:center}
+  .hero-meta{flex-direction:column;gap:6px;margin-top:20px}
+  .arch{max-width:340px;margin:0 auto;width:100%}
+  .arch-inner{padding:34px 22px 28px}
+  section{padding:44px 0}
+  .sec-head{margin-bottom:26px}
+  .feature-body{padding:28px 22px}
+  .feature .btn{width:100%;justify-content:center}
+  .feature-art{padding:26px;font-size:1.8rem}
+  .card{padding:22px 20px}
+  .card a.more{width:100%}
+  .info{padding:22px 20px}
+  .cta{padding:38px 20px}
+  .cta .btn{width:100%;justify-content:center}
+  .sticky-cta .btn{font-size:.92rem;padding:14px 6px;white-space:nowrap}
+  .step{gap:14px}
+}
 </style>
 </head>
 <body>
