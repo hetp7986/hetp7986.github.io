@@ -1,0 +1,264 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="theme-color" content="#060a14"><title>Pricing — Starter ₹5,000, Business ₹8,000 | BizGuides</title>
+<meta name="description" content="BizGuides website pricing compared: Starter ₹5,000 one-page website, Business ₹8,000 with more sections, price list, gallery and cart or booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip;max-width:100%}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#060a14;color:#e8edf7;line-height:1.6;-webkit-tap-highlight-color:transparent;padding-top:118px;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:Outfit,sans-serif;letter-spacing:-.02em;line-height:1.05}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px}
+section{scroll-margin-top:130px}
+.gold{color:#e3b341}.blue{color:#4db2ff}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#e3b341;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:34px;height:2px;background:#e3b341}
+.sec{padding:72px 0}
+.sec h2{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;margin:14px 0 12px}
+.lead{color:#a9b6cc;max-width:42rem;font-size:1.02rem}
+.hdr-wrap{position:fixed;top:0;left:0;right:0;z-index:90;transition:transform .42s cubic-bezier(.16,1,.3,1);will-change:transform}
+.hdr-wrap.hidden{transform:translateY(-115%)}
+.ticker{background:#0a1120;border-bottom:1px solid rgba(227,179,65,.22);font-size:.72rem;max-height:42px;overflow:hidden;transition:max-height .32s ease,opacity .25s ease}
+.hdr-wrap.scrolled .ticker{max-height:0;opacity:0}
+.ticker-in{max-width:1240px;margin:0 auto;padding:9px 20px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.ticker-left{display:flex;gap:9px;align-items:center;min-width:0}
+.mono-tag{font-weight:800;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cdd8ec}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:#34d399;flex:none;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.ticker-quote{font-style:italic;color:#e3b341;display:none}
+.ticker-right{display:none;color:#8fa1bd;font-weight:700;letter-spacing:.08em}
+.ticker-right a{color:#4db2ff;text-decoration:none}
+.island{padding:10px 12px 0}
+.nav{max-width:1240px;margin:0 auto;background:rgba(10,17,32,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:9px 10px 9px 18px;display:flex;align-items:center;gap:16px;box-shadow:0 18px 44px -16px rgba(0,0,0,.65);transition:box-shadow .3s,background .3s}
+.hdr-wrap.scrolled .nav{background:rgba(10,17,32,.96);box-shadow:0 22px 50px -14px rgba(0,0,0,.8)}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0;flex:1}
+.logo-tile{width:42px;height:42px;flex:none;border-radius:13px;background:#e3b341;color:#0a1120;font-family:Outfit;font-weight:800;font-size:1.3rem;display:flex;align-items:center;justify-content:center}
+.logo-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.logo-text strong{font-family:Outfit;font-size:1.08rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo-text small{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8fa1bd;display:none}
+.nav-links{display:none;gap:4px}
+.nav-links a{text-decoration:none;font-weight:700;font-size:.9rem;color:#cdd8ec;padding:9px 15px;border-radius:999px;transition:all .2s}
+.nav-links a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-links a.active{background:#e3b341;color:#0a1120}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;border-radius:14px;padding:13px 22px;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:all .2s;touch-action:manipulation;min-height:48px}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:#e3b341;color:#0a1120;box-shadow:0 14px 30px -10px rgba(227,179,65,.55)}
+.btn-gold:hover{background:#f0c35c}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.18)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn .ic{width:18px;height:18px;flex:none}
+.nav-actions{display:none;gap:8px;align-items:center}
+.nav-actions .btn{padding:10px 18px;min-height:44px;border-radius:999px}
+.mobile-actions{display:flex;gap:8px;align-items:center}
+.mobile-actions .btn{padding:10px 16px;min-height:44px;border-radius:999px;font-size:.88rem}
+.menu-btn{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.morph-line{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:all .3s cubic-bezier(.22,1,.36,1)}
+.menu-btn.open .line-top{transform:translateY(7px) rotate(45deg)}
+.menu-btn.open .line-mid{opacity:0}
+.menu-btn.open .line-bot{transform:translateY(-7px) rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:110;visibility:hidden}
+.drawer.open{visibility:visible}
+.drawer-bg{position:absolute;inset:0;background:rgba(3,6,12,.66);opacity:0;transition:opacity .32s;touch-action:none}
+.drawer.open .drawer-bg{opacity:1}
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:86%;max-width:350px;background:#0a1120;border-left:1px solid rgba(255,255,255,.1);transform:translateX(105%);transition:transform .42s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;overscroll-behavior:contain}
+.drawer.open .drawer-panel{transform:none}
+.drawer-head{padding:22px 22px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.drawer-head-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.drawer-close{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font-size:1.3rem;cursor:pointer;flex:none}
+.drawer-tag{margin-top:16px;background:rgba(227,179,65,.12);border:1px solid rgba(227,179,65,.35);color:#e3b341;border-radius:14px;padding:11px 15px;font-weight:800;font-size:.86rem;display:flex;justify-content:space-between;gap:10px}
+.drawer-links{padding:12px;overflow-y:auto;flex:1}
+.dlink{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;font-family:Outfit;font-weight:700;font-size:1.08rem;padding:16px 14px;border-radius:14px;color:#e8edf7}
+.dlink:hover,.dlink.active{background:rgba(255,255,255,.06)}
+.dlink.active{color:#e3b341}
+.dlink small{display:block;font-family:'Plus Jakarta Sans';font-weight:600;font-size:.78rem;color:#8fa1bd;margin-top:2px}
+.dlink-chev{color:#5f7191;font-size:1.3rem}
+.drawer-foot{padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.08);display:grid;gap:10px}
+.hero{position:relative;padding:44px 0 76px;overflow:hidden}
+.hero:before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(2,110,200,.34),transparent 65%);top:-220px;right:-160px;pointer-events:none}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(227,179,65,.18),transparent 65%);bottom:-200px;left:-140px;pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;gap:48px}
+.hero h1{font-size:clamp(2.7rem,9vw,5.2rem);font-weight:800;text-transform:uppercase;margin:18px 0 20px}
+.hero h1 .thin{display:block;color:#8fa1bd;font-weight:600}
+.hero-lead{color:#a9b6cc;font-size:1.06rem;max-width:34rem}
+.hero-cta{display:grid;gap:12px;margin:30px 0 36px}
+.hero-cta .btn{width:100%;padding:16px 24px;font-size:1rem}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.12);padding-top:22px;gap:14px}
+.hero-stats div{min-width:0}
+.hero-stats strong{font-family:Outfit;font-size:clamp(1.15rem,4.5vw,1.7rem);display:block}
+.hero-stats span{font-size:.74rem;color:#8fa1bd;font-weight:700}
+.phones{display:flex;gap:18px;overflow-x:auto;padding:8px 4px 22px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.phones::-webkit-scrollbar{display:none}
+.phone{scroll-snap-align:start;flex:0 0 238px;text-decoration:none;transition:transform .3s}
+.phone:hover{transform:translateY(-6px)}
+.phone-frame{background:#0d1526;border:1px solid rgba(255,255,255,.16);border-radius:36px;padding:10px;box-shadow:0 30px 60px -22px rgba(0,0,0,.8)}
+.phone-screen{border-radius:28px;overflow:hidden;min-height:430px;display:flex;flex-direction:column;padding:20px 17px;position:relative;color:#fff}
+.phone-screen:before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:74px;height:18px;background:rgba(0,0,0,.55);border-radius:999px}
+.ps-tag{margin-top:26px;font-size:.62rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.ps-name{font-family:Outfit;font-size:1.55rem;font-weight:800;line-height:1.12;margin:9px 0 8px}
+.ps-desc{font-size:.8rem;opacity:.88;line-height:1.5}
+.ps-rows{margin-top:18px;display:grid;gap:9px}
+.ps-row{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:10px 12px;font-size:.74rem;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.ps-btn{margin-top:auto;background:#fff;color:#0a1120;text-align:center;font-weight:800;border-radius:13px;padding:12px;font-size:.84rem}
+.phone-meta{padding:15px 6px 0}
+.phone-meta strong{font-family:Outfit;font-size:1.02rem;display:block}
+.phone-meta span{color:#8fa1bd;font-size:.82rem;font-weight:600}
+.scroll-hint{color:#5f7191;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 18px;font-weight:700;font-size:.88rem;color:#cdd8ec;background:rgba(255,255,255,.03)}
+.chip b{color:#e3b341}
+.rows{margin-top:36px;border-top:1px solid rgba(255,255,255,.1)}
+.row{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:26px 4px;border-bottom:1px solid rgba(255,255,255,.1);align-items:start}
+.row-num{font-family:Outfit;font-weight:800;font-size:1.5rem;color:#e3b341}
+.row h3{font-size:1.22rem;margin-bottom:6px}
+.row p{color:#a9b6cc;font-size:.94rem;max-width:44rem}
+.table-wrap{overflow-x:auto;margin-top:36px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:#0a1120;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:17px 20px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem;vertical-align:top}
+thead th{background:#0d1830}
+.plan-name{font-family:Outfit;font-size:1.15rem;font-weight:800}
+.plan-price{font-family:Outfit;font-size:2rem;font-weight:800;color:#e3b341;display:block;margin-top:4px}
+.plan-sub{color:#8fa1bd;font-size:.8rem;font-weight:600}
+td:first-child{color:#cdd8ec;font-weight:700}
+.yes{color:#34d399;font-weight:800}.no{color:#5f7191}
+.pop{display:inline-block;background:#e3b341;color:#0a1120;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-left:8px;vertical-align:middle}
+.price-note{color:#8fa1bd;font-size:.86rem;margin-top:16px}
+.timeline{margin-top:40px;position:relative;padding-left:34px}
+.timeline:before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(#e3b341,#026ec8)}
+.tstep{position:relative;padding:0 0 38px}
+.tstep:last-child{padding-bottom:4px}
+.tstep:before{content:"";position:absolute;left:-31px;top:5px;width:16px;height:16px;border-radius:50%;background:#060a14;border:3px solid #e3b341}
+.tstep .when{font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#4db2ff}
+.tstep h3{font-size:1.45rem;margin:7px 0}
+.tstep p{color:#a9b6cc;max-width:40rem;font-size:.96rem}
+.faq{margin-top:32px;border-top:1px solid rgba(255,255,255,.1)}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.1)}
+.faq-q{width:100%;background:none;border:0;color:#fff;font-family:Outfit;font-weight:700;font-size:1.05rem;text-align:left;padding:22px 4px;display:flex;justify-content:space-between;gap:16px;cursor:pointer;align-items:center}
+.faq-chev{color:#e3b341;font-size:1.4rem;transition:transform .3s;flex:none}
+.faq-item.open .faq-chev{transform:rotate(90deg)}
+.faq-a{color:#a9b6cc;padding:0 4px 24px;max-width:44rem;font-size:.95rem}
+.contact-grid{display:grid;gap:22px;margin-top:36px}
+.dm-card{background:#e3b341;color:#0a1120;border-radius:24px;padding:30px}
+.dm-card h3{font-size:1.7rem;margin-bottom:10px}
+.dm-card p{font-weight:600;color:#3d2f08}
+.dm-card .btn{background:#0a1120;color:#fff;margin-top:22px;width:100%}
+.form-card{background:#0a1120;border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:28px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:800;font-size:.82rem;margin-bottom:8px;color:#cdd8ec}
+.field input,.field select,.field textarea{width:100%;background:#060a14;border:1px solid rgba(255,255,255,.16);border-radius:13px;color:#fff;padding:14px 15px;font-size:16px;font-family:inherit;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#e3b341;box-shadow:0 0 0 3px rgba(227,179,65,.22)}
+.form-note{color:#8fa1bd;font-size:.8rem;margin-top:13px}
+.big-cta{background:#0d1830;border:1px solid rgba(227,179,65,.3);border-radius:28px;padding:38px 28px}
+.big-cta h2{font-size:clamp(1.9rem,6vw,3rem);text-transform:uppercase;margin:14px 0 0}
+.big-cta p{color:#a9b6cc;margin:12px 0 26px;max-width:36rem}
+footer{border-top:1px solid rgba(255,255,255,.1);background:#04070f;padding:56px 0 34px;margin-top:20px}
+.foot-grid{display:grid;gap:34px}
+.foot-brand p{color:#8fa1bd;font-size:.9rem;margin-top:15px;max-width:22rem}
+footer h4{font-family:Outfit;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:#e3b341;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px}
+footer ul a,footer li{color:#a9b6cc;text-decoration:none;font-weight:600;font-size:.92rem}
+footer ul a:hover,footer ul a.active{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-top:22px;display:grid;gap:8px;color:#5f7191;font-size:.8rem}
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 24px);z-index:60;background:rgba(10,17,32,.92);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:8px;display:flex;gap:8px;box-shadow:0 24px 50px -16px rgba(0,0,0,.8);transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s,visibility .3s}
+.sticky a{flex:1 1 0%;width:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;text-align:center;font-weight:800;font-size:.86rem;border-radius:15px;padding:15px 6px}
+.sc-1{background:rgba(255,255,255,.07);color:#fff}
+.sc-2{background:#026ec8;color:#fff}
+.sc-3{background:#e3b341;color:#0a1120}
+body.overlay-open .sticky{transform:translateY(140%);opacity:0;visibility:hidden;pointer-events:none}
+.toast{position:fixed;left:16px;right:16px;margin-inline:auto;width:fit-content;max-width:min(420px,calc(100vw - 32px));height:auto;max-height:72px;overflow:hidden;line-height:1.35;border-radius:16px;background:#e3b341;color:#0a1120;font-weight:800;font-size:.88rem;padding:13px 20px;bottom:calc(6rem + env(safe-area-inset-bottom,0px));z-index:120;opacity:0;visibility:hidden;transform:translateY(14px);transition:all .32s cubic-bezier(.22,1,.36,1);pointer-events:none;text-align:center}
+.toast.show{opacity:1;visibility:visible;transform:none}
+body.overlay-open .toast{opacity:0;visibility:hidden}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media(min-width:640px){.hero-cta{grid-template-columns:auto auto;justify-content:start}.hero-cta .btn{width:auto}.ticker-quote{display:block}.logo-text small{display:block}}
+@media(min-width:900px){body{padding-bottom:0}.ticker-right{display:block}.nav-links{display:flex}.nav-actions{display:flex}.mobile-actions{display:none}.hero-grid{grid-template-columns:1.08fr .92fr;align-items:center}.row{grid-template-columns:90px 1fr}.contact-grid{grid-template-columns:.85fr 1.15fr}.foot-grid{grid-template-columns:1.4fr 1fr 1fr}.foot-bottom{grid-template-columns:1fr auto}.sticky{display:none}.sec{padding:96px 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<div class="hdr-wrap" id="siteHeader"><div class="ticker"><div class="ticker-in">
+<span class="ticker-left"><span class="pulse-dot"></span><span class="mono-tag">Websites for local businesses &bull; Free demo first</span></span>
+<span class="ticker-quote">&ldquo;Free demo first, pay only if you love it&rdquo;</span>
+<span class="ticker-right">INSTAGRAM: <a href="https://www.instagram.com/bizguides.157/" target="_blank" rel="noopener">@bizguides.157</a></span></div></div>
+<header class="island"><nav class="nav" aria-label="Main">
+<a class="logo" href="../"><span class="logo-tile">B</span><span class="logo-text"><strong>BizGuides</strong><small>Websites for local businesses</small></span></a>
+<div class="nav-links"><a href="../" class="">Home</a><a href="../work/" class="">Work</a><a href="../pricing/" class="active">Pricing</a><a href="../process/" class="">Process</a><a href="../contact/" class="">Contact</a></div>
+<div class="nav-actions"><a class="btn btn-ghost" href="https://www.instagram.com/bizguides.157/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>DM DEMO</a><a class="btn btn-gold" href="../contact/">Get free demo</a></div>
+<div class="mobile-actions"><a class="btn btn-gold" href="../contact/">Free demo</a>
+<button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span class="morph-line line-top"></span><span class="morph-line line-mid"></span><span class="morph-line line-bot"></span></button></div>
+</nav></header></div>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer-bg" data-close-drawer></div>
+<nav class="drawer-panel" aria-label="Menu"><div class="drawer-head"><div class="drawer-head-row">
+<a class="logo" href="../"><span class="logo-tile">B</span><span class="logo-text"><strong>BizGuides</strong><small>Websites for local businesses</small></span></a>
+<button type="button" class="drawer-close" data-close-drawer aria-label="Close menu">&times;</button></div>
+<div class="drawer-tag"><span>Free demo first</span><span>₹5,000 onwards</span></div></div>
+<div class="drawer-links"><a class="dlink " href="../" data-close-drawer><span>Home<small>Start here</small></span><span class="dlink-chev">&rsaquo;</span></a><a class="dlink " href="../work/" data-close-drawer><span>Work<small>Demo websites we built</small></span><span class="dlink-chev">&rsaquo;</span></a><a class="dlink active" href="../pricing/" data-close-drawer><span>Pricing<small>₹5,000 / ₹8,000 plans</small></span><span class="dlink-chev">&rsaquo;</span></a><a class="dlink " href="../process/" data-close-drawer><span>Process<small>DM to live website</small></span><span class="dlink-chev">&rsaquo;</span></a><a class="dlink " href="../contact/" data-close-drawer><span>Contact<small>Get your free demo</small></span><span class="dlink-chev">&rsaquo;</span></a></div>
+<div class="drawer-foot"><a class="btn btn-ghost" href="https://www.instagram.com/bizguides.157/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>Instagram DM</a>
+<a class="btn btn-gold" href="../contact/" data-close-drawer>Get my free demo</a></div></nav></div>
+<main>
+<section class="hero" style="padding-bottom:20px"><div class="wrap"><p class="eyebrow">Pricing</p>
+<h1>Simple pricing.<br><span class="gold">Demo first.</span></h1>
+<p class="lead">You see a free demo of your own website before paying anything. Then choose the plan that fits — no hidden charges in the plan price.</p>
+<div class="table-wrap reveal"><table><thead><tr><th>What you get</th>
+<th><span class="plan-name">Starter</span><span class="plan-price">₹5,000</span><span class="plan-sub">One-page website</span></th>
+<th><span class="plan-name">Business</span><span class="pop">More sections</span><span class="plan-price">₹8,000</span><span class="plan-sub">Growing businesses</span></th></tr></thead>
+<tbody><tr><td>Free concept demo first</td><td class="yes">Included</td><td class="yes">Included</td></tr><tr><td>One-page premium website</td><td class="yes">Included</td><td class="yes">Included</td></tr><tr><td>Photos, services &amp; prices section</td><td class="yes">Included</td><td class="yes">Included</td></tr><tr><td>WhatsApp / Instagram order button</td><td class="yes">Included</td><td class="yes">Included</td></tr><tr><td>Mobile-first design</td><td class="yes">Included</td><td class="yes">Included</td></tr><tr><td>Map &amp; directions (if you have a shop/clinic)</td><td class="yes">Included</td><td class="yes">Included</td></tr><tr><td>More pages / sections</td><td class="no">—</td><td class="yes">Included</td></tr><tr><td>Full price list &amp; gallery</td><td class="no">—</td><td class="yes">Included</td></tr><tr><td>Store collections + cart ordering</td><td class="no">—</td><td class="yes">Included</td></tr><tr><td>Booking form with date &amp; service</td><td class="no">—</td><td class="yes">Included</td></tr><tr><td>FAQ, reviews &amp; trust sections</td><td class="no">—</td><td class="yes">Included</td></tr><tr><td></td><td><a class="btn btn-ghost" href="../contact/">Start with free demo</a></td>
+<td><a class="btn btn-gold" href="../contact/">Start with free demo</a></td></tr></tbody></table></div>
+<p class="price-note">Prices are for the website build in the plan above. Your demo is free either way — pay only if you love it.</p></div></section>
+<section class="sec" style="padding-top:30px"><div class="wrap"><p class="eyebrow">Questions</p>
+<h2>Before you <span class="blue">ask</span></h2><div class="faq"><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Is the demo really free?<span class="faq-chev">&rsaquo;</span></button><div class="faq-a" hidden><p>Yes. We build a free concept demo first. If you like it, we build the full website. If not, you pay nothing.</p></div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">What does the full website cost?<span class="faq-chev">&rsaquo;</span></button><div class="faq-a" hidden><p>Starter is ₹5,000 and Business is ₹8,000. Starter is one-page with photos, services and a WhatsApp/DM button. Business adds more sections, a full price list and gallery.</p></div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">I already have Instagram. Why a website?<span class="faq-chev">&rsaquo;</span></button><div class="faq-a" hidden><p>Instagram is great for photos, but customers searching on Google, comparing prices, or booking high-value services look for a website. One link builds trust and cuts repetitive DMs.</p></div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">What do you need from me?<span class="faq-chev">&rsaquo;</span></button><div class="faq-a" hidden><p>Business name, city, services or products, photos if you have them, and your WhatsApp or Instagram handle.</p></div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Can customers order or book from the website?<span class="faq-chev">&rsaquo;</span></button><div class="faq-a" hidden><p>Yes. Stores get collections, search and cart to WhatsApp/DM. Services get a booking form as one ready message.</p></div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">How do I start?<span class="faq-chev">&rsaquo;</span></button><div class="faq-a" hidden><p>DM the word DEMO to @bizguides.157 on Instagram with your business name and city, or use the contact form.</p></div></div></div></div></section><section class="sec" style="padding-top:10px"><div class="wrap"><div class="big-cta reveal">
+<p class="eyebrow">Free demo first</p><h2>See your website <span class="gold">before</span> you pay</h2>
+<p>DM the word DEMO with your business name and city. We build the demo, you check it on your phone, then decide.</p>
+<a class="btn btn-gold" href="../contact/">Get my free demo</a>
+<a class="btn btn-ghost" href="https://www.instagram.com/bizguides.157/" target="_blank" rel="noopener" style="margin-left:8px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>DM DEMO</a></div></div></section></main>
+<footer><div class="wrap"><div class="foot-grid">
+<div class="foot-brand"><a class="logo" href="../"><span class="logo-tile">B</span><span class="logo-text"><strong>BizGuides</strong><small>Websites for local businesses</small></span></a>
+<p>Free demo first, pay only if you love it. Starter ₹5,000 &bull; Business ₹8,000.</p></div>
+<div><h4>Pages</h4><ul><li><a href="../" class="">Home</a></li><li><a href="../work/" class="">Work</a></li><li><a href="../pricing/" class="active">Pricing</a></li><li><a href="../process/" class="">Process</a></li><li><a href="../contact/" class="">Contact</a></li></ul></div>
+<div><h4>We build for</h4><ul><li>Salons &amp; parlours</li><li>Bakeries &amp; cake makers</li><li>Dental &amp; clinics</li><li>Gyms &amp; fitness</li><li>Boutiques &amp; clothing</li><li>Bridal makeup &amp; mehndi</li></ul></div></div>
+<div class="foot-bottom"><p>BizGuides — websites for local businesses.</p><p>Demo websites shown are concept demos, not official business websites.</p></div>
+</div></footer>
+<div class="sticky"><a class="sc-1" href="../pricing/">Pricing</a><a class="sc-2" href="https://www.instagram.com/bizguides.157/" target="_blank" rel="noopener">DM DEMO</a><a class="sc-3" href="../contact/">Free demo</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var lockCount=0,savedY=0;
+function lock(){if(lockCount++>0)return;savedY=window.scrollY;document.documentElement.style.overflow='hidden';var b=document.body;b.style.position='fixed';b.style.top=(-savedY)+'px';b.style.left='0';b.style.right='0';b.style.width='100%';b.classList.add('overlay-open');}
+function unlock(){if(--lockCount>0)return;lockCount=0;var b=document.body;b.style.position='';b.style.top='';b.style.left='';b.style.right='';b.style.width='';document.documentElement.style.overflow='';b.classList.remove('overlay-open');window.scrollTo(0,savedY);}
+var hdr=document.getElementById('siteHeader'),lastY=window.scrollY,ticking=false;
+function onScroll(){var y=window.scrollY;hdr.classList.toggle('scrolled',y>30);
+ if(!reduce&&lockCount===0){if(y>140&&y>lastY+4)hdr.classList.add('hidden');else if(y<lastY-4||y<=140)hdr.classList.remove('hidden');}
+ lastY=y;ticking=false;}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+hdr.addEventListener('focusin',function(){hdr.classList.remove('hidden');});
+var drawer=document.getElementById('drawer'),menuBtn=document.getElementById('menuBtn'),drawerOpen=false;
+function openDrawer(){if(drawerOpen)return;drawerOpen=true;drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');menuBtn.classList.add('open');menuBtn.setAttribute('aria-expanded','true');hdr.classList.remove('hidden');lock();}
+function closeDrawer(){if(!drawerOpen)return;drawerOpen=false;drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');menuBtn.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');unlock();}
+menuBtn.addEventListener('click',function(){drawerOpen?closeDrawer():openDrawer();});
+drawer.querySelectorAll('[data-close-drawer]').forEach(function(el){el.addEventListener('click',closeDrawer);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')closeDrawer();});
+var bg=drawer.querySelector('.drawer-bg');
+['touchmove','wheel'].forEach(function(t){bg.addEventListener(t,function(ev){ev.preventDefault();},{passive:false});});
+var els=document.querySelectorAll('.reveal');
+if(reduce||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in');});}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(en,i){if(en.isIntersecting){setTimeout(function(){en.target.classList.add('in');},(i%4)*70);io.unobserve(en.target);}});},{threshold:.12});
+els.forEach(function(el){io.observe(el);});}
+document.querySelectorAll('.faq-item').forEach(function(item){
+ var btn=item.querySelector('.faq-q'),ans=item.querySelector('.faq-a');
+ btn.addEventListener('click',function(){
+  var open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function(o){o.classList.remove('open');o.querySelector('.faq-a').hidden=true;o.querySelector('.faq-q').setAttribute('aria-expanded','false');});
+  if(!open){item.classList.add('open');ans.hidden=false;btn.setAttribute('aria-expanded','true');}
+ });});
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+var form=document.getElementById('bookForm');
+if(form){form.addEventListener('submit',function(ev){ev.preventDefault();
+ var name=document.getElementById('fName').value.trim(),biz=document.getElementById('fBiz').value.trim();
+ if(!name||!biz){showToast('Please fill your name and business name');return;}
+ var lines=['Hi BizGuides, I want a free website demo.','Name: '+name,'Business: '+biz];
+ var niche=document.getElementById('fService').value,city=document.getElementById('fCity').value.trim(),note=document.getElementById('fNote').value.trim();
+ if(niche)lines.push('Business type: '+niche);if(city)lines.push('City: '+city);if(note)lines.push('Note: '+note);
+ var done=function(){showToast('Message copied — paste it in the DM');setTimeout(function(){window.open('https://www.instagram.com/bizguides.157/','_blank');},650);};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lines.join('\n')).then(done,done);}else done();
+});}
+})();
+</script></body></html>
