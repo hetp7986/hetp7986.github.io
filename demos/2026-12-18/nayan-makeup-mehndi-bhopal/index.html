@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#231420">
+<meta name="robots" content="noindex,nofollow">
+<title>Nayan Makeup and Mehndi Artist — Bhopal | Concept Demo</title>
+<meta name="description" content="Concept demo website for Nayan Makeup and Mehndi Artist, Bhopal. Bridal makeup, hairstyling, makeovers and mehndi in Bhopal — check your date on WhatsApp.">
+<style>
+:root{--ink:#231420;--accent:#d9b45b;--accent-d:#9c7c2e;--cream:#fbf5ea;--paper:#fffdf8;--muted:#665f55;--line:#e6ddcf;--wa:#1faa55;--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip;max-width:100%}body{font-family:var(--sans);color:#1d1a16;background:var(--cream);line-height:1.6;overscroll-behavior-y:none;font-size:16px}
+a{text-decoration:none;color:inherit;touch-action:manipulation}
+.wrap{max-width:1080px;margin:0 auto;padding-left:20px;padding-right:20px}
+.demo-bar{background:#111;color:#eee;text-align:center;font-size:.8rem;padding:8px 16px;line-height:1.45}.demo-bar b{color:var(--accent)}
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{font-family:var(--serif);font-size:1.15rem;line-height:1.25}.logo small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;opacity:.75}
+.nav-links{display:none;gap:26px;font-size:.9rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;border-radius:999px;padding:12px 22px;font-size:.95rem;min-height:48px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 8px 24px rgba(31,170,85,.32)}
+.btn-accent{background:var(--accent);color:#1d1a16}
+.btn-ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
+header .btn{display:none}
+.hero{background:linear-gradient(160deg,var(--ink),#000000d9);color:#fff;overflow:hidden}
+.hero-grid{display:grid;gap:32px;padding-top:52px;padding-bottom:56px;align-items:center}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:700}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,6.5vw,3.6rem);line-height:1.15}
+.hero p.lead{margin:18px 0 26px;color:#e8e2d6;font-size:1.05rem;max-width:34rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.arch{border:1px solid rgba(255,255,255,.3);border-radius:999px 999px 24px 24px;padding:56px 28px 36px;background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.14),rgba(255,255,255,.03));text-align:center;max-width:380px;margin:0 auto;width:100%}
+.arch .tag{font-family:var(--serif);font-style:italic;font-size:1.55rem;line-height:1.35;color:var(--accent)}
+.arch p{color:#e0d9ca;margin-top:12px;font-size:.95rem}
+.trust{background:var(--paper);border-bottom:1px solid var(--line)}
+.trust .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;padding-top:16px;padding-bottom:16px;font-size:.9rem;font-weight:600;color:var(--accent-d)}
+section{padding:56px 0}.sec-head{max-width:38rem;margin-bottom:30px}.sec-head .eyebrow{color:var(--accent-d)}
+h2.title{font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.2}
+.sec-head p{color:var(--muted);margin-top:10px}
+.feature{border-radius:24px;background:var(--ink);color:#fff;padding:34px 28px;margin-bottom:22px}
+.feature .badge{display:inline-block;background:var(--accent);color:#1d1a16;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.feature h3{font-family:var(--serif);font-weight:500;font-size:1.85rem;margin-bottom:8px}
+.feature p{color:#e0d9ca;max-width:30rem;margin-bottom:20px}
+.grid{display:grid;gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.94rem}
+.more,.card a.more{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600;font-size:.9rem;color:var(--accent-d);user-select:none;-webkit-user-select:none}
+.menu{list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:8px 22px}
+.menu-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.menu-row:last-child{border-bottom:0}
+.menu-row h3{font-family:var(--serif);font-weight:600;font-size:1.08rem}
+.menu-row p{color:var(--muted);font-size:.9rem}
+.menu-act{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:.85rem;color:var(--accent-d);white-space:nowrap}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ph{border-radius:180px 180px 18px 18px;min-height:210px;display:flex;align-items:flex-end;padding:18px;color:#fff;background:linear-gradient(165deg,var(--accent),var(--ink))}
+.ph:nth-child(2){background:linear-gradient(165deg,var(--ink),var(--accent-d))}
+.ph:nth-child(3){background:linear-gradient(200deg,var(--accent-d),var(--ink))}
+.ph:nth-child(4){background:linear-gradient(150deg,#3a2f1d,var(--accent))}
+.ph figcaption{font-family:var(--serif);font-size:1.05rem;line-height:1.3}
+.ph small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-top:4px}
+.steps{background:var(--paper);border-block:1px solid var(--line)}
+.step{display:flex;gap:16px;padding:18px 0;border-bottom:1px dashed var(--line)}.step:last-child{border-bottom:0}
+.step .n{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);background:var(--accent);color:#1d1a16;font-size:1.1rem}
+.step p{color:var(--muted);font-size:.95rem}
+.faq{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:6px 20px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}
+.faq p{color:var(--muted);padding-bottom:16px;font-size:.95rem}
+.visit{display:grid;gap:16px}
+.info{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--paper)}
+.info h3{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-d);margin-bottom:8px}
+.cta{background:var(--ink);color:#fff;text-align:center;border-radius:24px;padding:46px 24px}
+.cta h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,4.5vw,2.3rem);margin-bottom:12px}
+.cta p{color:#e0d9ca;max-width:30rem;margin:0 auto 26px}
+footer{background:var(--ink);color:#cfc7b4;padding-top:32px;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px));font-size:.88rem}
+footer .logo{color:#fff;margin-bottom:8px}footer p{overflow-wrap:anywhere}
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:10px;max-width:calc(100vw - 24px);margin:0 auto}
+.sticky-cta .btn{flex:1 1 0%;min-width:0;width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:13px 4px;font-size:.88rem}
+.sticky-cta .btn-call{background:#fff;color:#1d1a16;border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.16)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:759px){
+ .wrap{padding-left:16px;padding-right:16px}
+ .hero-grid{gap:26px;padding-top:36px;padding-bottom:44px}
+ h1{font-size:2.05rem}
+ .hero-cta{flex-direction:column;align-items:stretch}.hero-cta .btn{width:100%}
+ .arch{max-width:340px;padding:44px 20px 30px}
+ section{padding:44px 0}.sec-head{margin-bottom:22px}
+ .feature{padding:26px 20px}.feature .btn{width:100%}
+ .card,.info{padding:20px}
+ .menu{padding:4px 18px}.menu-row{align-items:flex-start}
+ .cta{padding:36px 20px}.cta .btn{width:100%}
+}
+@media(min-width:640px) and (max-width:1023px){.grid{grid-template-columns:repeat(2,1fr)}.visit{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:760px){header .btn{display:inline-flex}.nav-links{display:flex}.hero-grid{grid-template-columns:1.15fr .85fr;padding-top:72px;padding-bottom:84px}.grid{grid-template-columns:repeat(3,1fr)}.visit{grid-template-columns:repeat(3,1fr)}.gallery{grid-template-columns:repeat(4,1fr)}.sticky-cta{display:none}footer{padding-bottom:40px}}
+</style></head><body>
+<div class="demo-bar">Concept demo website — <b>not the official website</b> of Nayan Makeup and Mehndi Artist. Made to show what's possible.</div>
+<header><div class="wrap nav">
+<a class="logo" href="#top">Nayan Makeup and Mehndi Artist<small>Bhopal</small></a>
+<nav class="nav-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a><a href="#faq">FAQ</a></nav>
+<a class="btn btn-wa" href="https://wa.me/917987044358?text=Hi%20Nayan%20Makeup%20and%20Mehndi%20Artist%2C%20I%27d%20like%20to%20book%20an%20appointment.">Book on WhatsApp</a>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<p class="eyebrow">Bridal makeup, hairstyling &amp; mehndi · Bhopal</p>
+<h1>Bridal makeup, hairstyling, makeovers and mehndi in Bhopal — check your date on WhatsApp.</h1>
+<p class="lead">A Bhopal beauty salon and makeup artist for bridal makeup, hairstyling, makeovers, makeup classes and mehndi, open daily 10 AM – 8 PM.</p>
+<div class="hero-cta"><a class="btn btn-wa" href="https://wa.me/917987044358?text=Hi%20Nayan%20Makeup%20and%20Mehndi%20Artist%2C%20I%27d%20like%20to%20book%20an%20appointment.">Book on WhatsApp</a><a class="btn btn-ghost" href="#services">View services</a></div>
+</div>
+<div class="arch"><p class="tag">“Bridal makeup &amp; mehndi in Bhopal”</p><p>Nayan Makeup and Mehndi Artist<br>Bhopal · +91 79870 44358</p></div>
+</div></div>
+<div class="trust"><div class="wrap"><span>Bhopal</span><span>Open daily 10 AM – 8 PM</span><span>Bridal makeup</span><span>Book on WhatsApp</span></div></div>
+<section id="services"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">What we offer</p><h2 class="title">Services</h2><p>Tap a service to ask the price and book on WhatsApp.</p></div>
+<div class="feature reveal"><span class="badge">Highlighted</span><h3>Bridal Makeup</h3><p>Bridal makeup for your big day. Message your wedding date early to check availability.</p><a class="btn btn-accent" href="https://wa.me/917987044358?text=Hi%2C%20I%20would%20like%20to%20book%20a%20Bridal%20Makeup.">Book Bridal Makeup</a></div>
+<ul class="menu reveal"><li class="menu-row"><div><h3>Hairstyling</h3><p>Hair styling for weddings and occasions.</p></div><a class="menu-act" href="https://wa.me/917987044358?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20Hairstyling.">Prices on WhatsApp</a></li>
+<li class="menu-row"><div><h3>Makeover</h3><p>Complete makeover looks for events.</p></div><a class="menu-act" href="https://wa.me/917987044358?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20Makeover.">Prices on WhatsApp</a></li>
+<li class="menu-row"><div><h3>Mehndi</h3><p>Mehndi designs for weddings and festivals.</p></div><a class="menu-act" href="https://wa.me/917987044358?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20Mehndi.">Prices on WhatsApp</a></li>
+<li class="menu-row"><div><h3>Makeup Classes</h3><p>Makeup training — ask on WhatsApp for details.</p></div><a class="menu-act" href="https://wa.me/917987044358?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20Makeup%20Classes.">Prices on WhatsApp</a></li></ul>
+</div></section>
+<section id="gallery" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Our work</p><h2 class="title">Gallery</h2><p>On the real website, these frames hold your own photos.</p></div>
+<div class="gallery"><figure class="ph reveal"><figcaption>Bridal looks<small>Your photo here</small></figcaption></figure>
+<figure class="ph reveal"><figcaption>Hairstyling<small>Your photo here</small></figcaption></figure>
+<figure class="ph reveal"><figcaption>Makeovers<small>Your photo here</small></figcaption></figure>
+<figure class="ph reveal"><figcaption>Mehndi designs<small>Your photo here</small></figcaption></figure></div>
+</div></section>
+<section class="steps" id="booking"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">First visit</p><h2 class="title">What to expect</h2></div>
+<div class="step reveal"><div class="n">1</div><div><h3>Check your date</h3><p>Message your event date on WhatsApp — bridal dates fill fast.</p></div></div>
+<div class="step reveal"><div class="n">2</div><div><h3>Plan your look</h3><p>Tell us the occasion and look you want; share a reference if you have one.</p></div></div>
+<div class="step reveal"><div class="n">3</div><div><h3>We confirm</h3><p>Your booking is confirmed in the same chat.</p></div></div>
+</div></section>
+<section id="faq"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Good to know</p><h2 class="title">Questions, answered</h2></div>
+<details class="faq reveal"><summary>How do I book?</summary><p>Tap any WhatsApp button, tell us the service and your date, and we confirm in the same chat.</p></details>
+<details class="faq reveal"><summary>What are the prices?</summary><p>Prices depend on the service and package — message us on WhatsApp for the current price list.</p></details>
+<details class="faq reveal"><summary>What are your hours?</summary><p>Open daily, 10:00 AM – 8:00 PM.</p></details>
+<details class="faq reveal"><summary>Where are you located?</summary><p>Bhopal 462003. Message us on WhatsApp for the exact location.</p></details>
+</div></section>
+<section id="visit" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Visit / contact</p><h2 class="title">Find us</h2></div>
+<div class="visit"><div class="info reveal"><h3>Location</h3><p>Bhopal 462003</p></div>
+<div class="info reveal"><h3>Hours</h3><p>Daily 10:00 AM – 8:00 PM</p></div>
+<div class="info reveal"><h3>Bookings</h3><p>On WhatsApp</p></div></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="cta">
+<h2>Book on WhatsApp</h2><p>Message us on WhatsApp and we'll take it from there.</p>
+<a class="btn btn-wa" href="https://wa.me/917987044358?text=Hi%20Nayan%20Makeup%20and%20Mehndi%20Artist%2C%20I%27d%20like%20to%20book%20an%20appointment.">Book on WhatsApp</a>
+</div></div></section>
+</main>
+<footer><div class="wrap">
+<p class="logo">Nayan Makeup and Mehndi Artist</p>
+<p>Bhopal · +91 79870 44358</p>
+<p style="margin-top:10px">Concept demo website — not the official website of Nayan Makeup and Mehndi Artist.</p>
+</div></footer>
+<div class="sticky-cta"><a class="btn btn-call" href="tel:+917987044358">Call</a><a class="btn btn-wa" href="https://wa.me/917987044358?text=Hi%20Nayan%20Makeup%20and%20Mehndi%20Artist%2C%20I%27d%20like%20to%20book%20an%20appointment.">Book on WhatsApp</a></div>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(el){el.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
+els.forEach(function(el){io.observe(el)});})();
+</script>
+</body></html>
