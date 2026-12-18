@@ -4,7 +4,7 @@
 <title>Salman Collection — Kurtis, dress materials &amp; kaftaans | Concept Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>:root{--c1:#1d1026;--c2:#b04a8a;--c2d:#7c2f5e;--cream:#fbf2f8}
-*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;color:#1e293b;background:#fff;padding-bottom:96px}
+*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;color:#1e293b;background:#fff;padding-top:var(--hdr-space);padding-bottom:96px}
 .wrap{max-width:1280px;margin:0 auto;padding-left:16px;padding-right:16px}
 @media(min-width:640px){.wrap{padding-left:24px;padding-right:24px}}
 h1,h2,h3{font-family:Outfit,sans-serif;color:var(--c1);letter-spacing:-.02em;margin:0}
@@ -12,15 +12,63 @@ a{text-decoration:none}button{font:inherit;cursor:pointer;touch-action:manipulat
 button,a.btn,.waicon{transition:transform .15s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease,opacity .2s ease}
 button:active,a.btn:active,.waicon:active{transform:scale(.96)}
 :focus-visible{outline:3px solid var(--c2);outline-offset:2px}
-.demo{background:#0a1120;color:#fff;text-align:center;font-size:12px;font-weight:700;padding:8px 16px}
-.strip{background:var(--c1);color:#fff;text-align:center;font-size:12px;font-weight:700;letter-spacing:.04em;padding:8px 16px}
-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0;transition:box-shadow .3s ease}header.scrolled{box-shadow:0 8px 24px -12px rgba(0,0,0,.25)}
-.hbar{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;transition:padding .3s cubic-bezier(.22,1,.36,1)}header.scrolled .hbar{padding-top:7px;padding-bottom:7px}
-.logo{width:44px;height:44px;transition:width .3s cubic-bezier(.22,1,.36,1),height .3s cubic-bezier(.22,1,.36,1)}header.scrolled .logo{width:36px;height:36px}.logo{border-radius:12px;background:linear-gradient(135deg,var(--c2),var(--c1));color:#fff;display:grid;place-items:center;font-family:Outfit;font-weight:800;font-size:20px;flex:none}
+:root{--hdr-space:134px}
+section[id]{scroll-margin-top:96px}
+.hdr-wrap{position:fixed;top:0;left:0;right:0;z-index:45;transition:transform .38s cubic-bezier(.16,1,.3,1);will-change:transform}
+.hdr-wrap.nav-hidden{transform:translateY(-115%)}
+.demo{background:#0a1120;color:#fff;text-align:center;font-size:12px;font-weight:700;padding:8px 16px;max-height:42px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:max-height .32s cubic-bezier(.16,1,.3,1),opacity .25s ease,padding .32s ease}
+.ticker{background:var(--c1);color:#fff;font-size:11px;max-height:42px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08);transition:max-height .32s cubic-bezier(.16,1,.3,1),opacity .25s ease}
+.hdr-wrap.scrolled .demo,.hdr-wrap.scrolled .ticker{max-height:0;opacity:0;padding-top:0;padding-bottom:0;border-bottom:0}
+.ticker-in{max-width:1280px;margin:0 auto;padding:7px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.ticker-left{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none;animation:pulseDot 1.8s infinite}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.mono-tag{font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticker-quote{display:none;font-style:italic;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ticker-right{display:none;flex:none;letter-spacing:.1em;font-weight:700}
+.ticker-right a{color:#4ade80;font-weight:800;text-decoration:underline;text-underline-offset:3px;letter-spacing:0}
+.island{padding:8px 12px 0}
+.hbar{max-width:1280px;margin:0 auto;background:rgba(255,255,255,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(15,23,42,.08);border-radius:999px;box-shadow:0 16px 40px -10px rgba(10,17,32,.14);padding:6px 8px 6px 14px;display:flex;align-items:center;gap:10px;min-height:60px;transition:box-shadow .3s ease,background .3s ease,min-height .3s cubic-bezier(.22,1,.36,1)}
+.hdr-wrap.scrolled .hbar{background:rgba(255,255,255,.98);box-shadow:0 14px 40px rgba(10,17,32,.18);border-color:rgba(15,23,42,.12);min-height:54px}
+.logo{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--c2),var(--c1));color:#fff;display:grid;place-items:center;font-family:Outfit;font-weight:800;font-size:19px;flex:none}
+.hbrand{min-width:0;flex:1 1 auto}
 .hname{font-family:Outfit;font-weight:800;color:var(--c1);line-height:1.1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hsub{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.spacer{flex:1}.cartbtn{position:relative;border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:10px 14px;font-weight:800;color:var(--c1);min-height:44px}
-.badge{position:absolute;top:-7px;right:-7px;background:var(--c2);color:#fff;font-size:11px;font-weight:800;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.nav-links{display:none;gap:4px;font-size:14px;font-weight:600;color:#334155;flex:none}
+.nav-links a{padding:6px 10px;border-radius:999px;white-space:nowrap;color:#334155;transition:background .2s,color .2s}
+.nav-links a:hover{color:var(--c2d);background:var(--cream)}
+.hactions{display:flex;align-items:center;gap:8px;flex:none}
+.searchbtn{display:none;align-items:center;gap:7px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:999px;padding:0 14px;height:40px;font-weight:700;font-size:13px;color:#334155}
+.searchbtn svg{width:16px;height:16px}
+.kbd{font-size:11px;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:1px 7px;color:#64748b}
+.wa-pill{display:none;align-items:center;gap:7px;background:#fff;color:#047857;border:1px solid #6ee7b7;border-radius:999px;padding:0 14px;height:40px;font-weight:800;font-size:13px;white-space:nowrap}
+.cartbtn{position:relative;display:inline-flex;align-items:center;gap:8px;border:0;background:var(--c1);border-radius:999px;padding:0 16px;height:42px;font-weight:800;color:#fff;box-shadow:0 4px 12px rgba(10,17,32,.25)}
+.cart-total{display:none;background:rgba(255,255,255,.16);padding:2px 9px;border-radius:999px;font-size:12.5px}
+.badge{position:absolute;top:-7px;right:-5px;background:var(--c2);color:#fff;font-size:11px;font-weight:800;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px;border:2px solid #fff}
+.menu-btn{width:40px;height:40px;flex:none;border:1px solid #e2e8f0;border-radius:50%;background:#f1f5f9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.morph-line{width:18px;height:2px;background:var(--c1);border-radius:2px;transition:transform .25s cubic-bezier(.16,1,.3,1),opacity .2s ease}
+.menu-btn.open .line-top{transform:translateY(7px) rotate(45deg)}
+.menu-btn.open .line-mid{opacity:0;transform:translateX(8px)}
+.menu-btn.open .line-bot{transform:translateY(-7px) rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:55;visibility:hidden}
+.drawer.open{visibility:visible}
+.drawer-bg{position:absolute;inset:0;background:rgba(6,10,20,.6);backdrop-filter:blur(4px);opacity:0;transition:opacity .32s ease}
+.drawer.open .drawer-bg{opacity:1}
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:85%;max-width:340px;background:#fff;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .38s cubic-bezier(.22,1,.36,1);overflow-y:auto;padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
+.drawer.open .drawer-panel{transform:none}
+.drawer-head{padding:16px;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.drawer-links{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.dlink{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:12px;font-size:14px;font-weight:700;color:#1e293b}
+.dlink:hover{background:var(--cream);color:var(--c2d)}
+.dlink-chev{color:#cbd5e1}
+.drawer-foot{padding:16px;border-top:1px solid #f1f5f9;background:rgba(248,250,252,.8);display:flex;flex-direction:column;gap:10px}
+.drawer-foot .btn{width:100%}
+@media(max-width:639px){.hsub{display:none}}
+@media(max-width:479px){.hbar{gap:6px;padding-left:10px}.logo{width:36px;height:36px}.cartbtn{padding:0 13px}}
+@media(min-width:640px){:root{--hdr-space:142px}.hbar{min-height:68px}.hdr-wrap.scrolled .hbar{min-height:60px}.cart-total{display:inline-block}}
+@media(min-width:768px){.ticker-right{display:block}}
+@media(min-width:1024px){.ticker-quote{display:block}.nav-links{display:flex}.searchbtn{display:inline-flex}.wa-pill{display:inline-flex}.menu-btn{display:none}}
+@media(min-width:1024px) and (max-width:1279px){.nav-links{font-size:13px}.nav-links a{padding:6px 7px}}
 .hero{background:linear-gradient(180deg,var(--cream),#fff);padding-top:40px;padding-bottom:40px}
 .pill{display:inline-block;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;color:var(--c2d)}
 .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c2d);margin:16px 0 8px}
@@ -132,11 +180,38 @@ input.f.err{border-color:#dc2626;box-shadow:0 0 0 4px #fef2f2;animation:shake .3
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
+<div class="hdr-wrap" id="siteHeader">
 <div class="demo">Unofficial concept demo by BizGuides — not the official website of Salman Collection</div>
-<div class="strip">Free shipping all over India · Order on WhatsApp +91 85916 91428</div>
-<header id="siteHeader"><div class="wrap hbar"><div class="logo">S</div>
-<div style="min-width:0"><div class="hname">Salman Collection</div><div class="hsub">Kurtis, dress materials &amp; kaftaans</div></div>
-<div class="spacer"></div><button class="cartbtn" onclick="openCart()">Cart<span class="badge" id="cartBadge">0</span></button></div></header>
+<div class="ticker"><div class="ticker-in">
+<span class="ticker-left"><span class="pulse-dot" aria-hidden="true"></span><span class="mono-tag">Free shipping all over India &bull; Mumbai</span></span>
+<span class="ticker-quote">&ldquo;Kurtis, dress materials &amp; kaftaans&rdquo;</span>
+<span class="ticker-right">WHATSAPP: <a href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20would%20like%20to%20order.">+91 85916 91428</a></span>
+</div></div>
+<header class="island"><div class="hbar"><div class="logo">S</div>
+<div class="hbrand"><div class="hname">Salman Collection</div><div class="hsub">Kurtis, dress materials &amp; kaftaans</div></div>
+<nav class="nav-links" aria-label="Main"><a href="#store">Store</a><a href="#difference">Difference</a><a href="#why">Why Us</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
+<div class="hactions">
+<button type="button" class="searchbtn" onclick="focusSearch()" aria-label="Search collections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Search<span class="kbd">/</span></button>
+<a class="wa-pill" href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20would%20like%20to%20order.">+91 85916 91428</a>
+<button type="button" class="cartbtn" onclick="openCart()" aria-label="View cart">Cart<span class="cart-total" id="cartTotal">₹0</span><span class="badge" id="cartBadge">0</span></button>
+<button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" onclick="toggleDrawer()"><span class="morph-line line-top"></span><span class="morph-line line-mid"></span><span class="morph-line line-bot"></span></button>
+</div></div></header></div>
+<div class="drawer" id="drawer" aria-hidden="true">
+<div class="drawer-bg" onclick="setDrawer(false)"></div>
+<nav class="drawer-panel" aria-label="Menu">
+<div class="drawer-head"><div class="hbrand"><div class="hname">Salman Collection</div><div class="hsub">Mumbai</div></div>
+<button type="button" class="x" onclick="setDrawer(false)" aria-label="Close menu">&times;</button></div>
+<div class="drawer-links">
+<a class="dlink" href="#store" onclick="setDrawer(false)">Store<span class="dlink-chev">&rsaquo;</span></a>
+<a class="dlink" href="#difference" onclick="setDrawer(false)">The difference<span class="dlink-chev">&rsaquo;</span></a>
+<a class="dlink" href="#why" onclick="setDrawer(false)">Why choose us<span class="dlink-chev">&rsaquo;</span></a>
+<a class="dlink" href="#faq" onclick="setDrawer(false)">FAQs<span class="dlink-chev">&rsaquo;</span></a>
+<a class="dlink" href="#contact" onclick="setDrawer(false)">Contact<span class="dlink-chev">&rsaquo;</span></a>
+</div>
+<div class="drawer-foot">
+<a class="btn btn-wa" href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20would%20like%20to%20order.">Order on WhatsApp</a>
+<button type="button" class="btn btn-p" onclick="setDrawer(false);openCart()">View cart</button>
+</div></nav></div>
 <div class="hero"><div class="wrap"><span class="pill">Mohammed Ali Road, Mumbai</span>
 <div class="eyebrow">Kurtis, dress materials &amp; kaftaans</div><h1>New <span class="acc">kurtis &amp; kaftaans</span>, shipped free across India</h1><p class="lead">Salman Collection on Mohammed Ali Road, Mumbai — kurtis, dress materials, kaftaans and partywear ethnic wear, new designs regularly, free shipping all over India. Screenshot the design you like and order on WhatsApp.</p>
 <div class="ctas"><a class="btn btn-p" href="#store">Shop collections</a>
@@ -155,48 +230,48 @@ input.f.err{border-color:#dc2626;box-shadow:0 0 0 4px #fef2f2;animation:shake .3
         <div class="chips"><button class="chip active" onclick="pickVar(this)">Screenshot design</button><button class="chip" onclick="pickVar(this)">Ask size</button><button class="chip" onclick="pickVar(this)">Wholesale</button></div><div class="price">Price on WhatsApp</div>
         <button class="quick" onclick="quickView(0)">Quick view</button>
         <div class="acts"><button class="add" onclick="addToCart(0,this)">Add to cart</button>
-        <a class="waicon" aria-label="Order Kurtis on WhatsApp" href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20am%20interested%20in%20Kurtis.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article><article class="card" data-cat="Everyday wear" data-search="kaftaans everyday wear long, flowing kaftaans for comfort and style.">
+        <a class="waicon" aria-label="Order Kurtis via WhatsApp" href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20am%20interested%20in%20Kurtis.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article><article class="card" data-cat="Everyday wear" data-search="kaftaans everyday wear long, flowing kaftaans for comfort and style.">
         <div class="vis">Kaftaans<span class="ph">YOUR PHOTO HERE</span></div>
         <div class="body"><span class="cat">Everyday wear</span><h3>Kaftaans</h3><p>Long, flowing kaftaans for comfort and style.</p>
         <div class="chips"><button class="chip active" onclick="pickVar(this)">Screenshot design</button><button class="chip" onclick="pickVar(this)">Ask size</button><button class="chip" onclick="pickVar(this)">Wholesale</button></div><div class="price">Price on WhatsApp</div>
         <button class="quick" onclick="quickView(1)">Quick view</button>
         <div class="acts"><button class="add" onclick="addToCart(1,this)">Add to cart</button>
-        <a class="waicon" aria-label="Order Kaftaans on WhatsApp" href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20am%20interested%20in%20Kaftaans.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article><article class="card" data-cat="Fabrics" data-search="dress materials fabrics dress materials in fresh prints and festive designs.">
+        <a class="waicon" aria-label="Order Kaftaans via WhatsApp" href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20am%20interested%20in%20Kaftaans.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article><article class="card" data-cat="Fabrics" data-search="dress materials fabrics dress materials in fresh prints and festive designs.">
         <div class="vis">Dress Materials<span class="ph">YOUR PHOTO HERE</span></div>
         <div class="body"><span class="cat">Fabrics</span><h3>Dress Materials</h3><p>Dress materials in fresh prints and festive designs.</p>
         <div class="chips"><button class="chip active" onclick="pickVar(this)">Screenshot design</button><button class="chip" onclick="pickVar(this)">Ask fabric</button><button class="chip" onclick="pickVar(this)">Wholesale</button></div><div class="price">Price on WhatsApp</div>
         <button class="quick" onclick="quickView(2)">Quick view</button>
         <div class="acts"><button class="add" onclick="addToCart(2,this)">Add to cart</button>
-        <a class="waicon" aria-label="Order Dress Materials on WhatsApp" href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20am%20interested%20in%20Dress%20Materials.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article><article class="card" data-cat="Occasion" data-search="partywear ethnic wear occasion ethnic outfits for parties, festivals and celebrations.">
+        <a class="waicon" aria-label="Order Dress Materials via WhatsApp" href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20am%20interested%20in%20Dress%20Materials.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article><article class="card" data-cat="Occasion" data-search="partywear ethnic wear occasion ethnic outfits for parties, festivals and celebrations.">
         <div class="vis">Partywear Ethnic Wear<span class="ph">YOUR PHOTO HERE</span><span class="cbadge">Festive</span></div>
         <div class="body"><span class="cat">Occasion</span><h3>Partywear Ethnic Wear</h3><p>Ethnic outfits for parties, festivals and celebrations.</p>
         <div class="chips"><button class="chip active" onclick="pickVar(this)">Screenshot design</button><button class="chip" onclick="pickVar(this)">Ask size</button><button class="chip" onclick="pickVar(this)">Wholesale</button></div><div class="price">Price on WhatsApp</div>
         <button class="quick" onclick="quickView(3)">Quick view</button>
         <div class="acts"><button class="add" onclick="addToCart(3,this)">Add to cart</button>
-        <a class="waicon" aria-label="Order Partywear Ethnic Wear on WhatsApp" href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20am%20interested%20in%20Partywear%20Ethnic%20Wear.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article><article class="card" data-cat="Occasion" data-search="festive collections occasion seasonal ethnic collections as new designs drop.">
+        <a class="waicon" aria-label="Order Partywear Ethnic Wear via WhatsApp" href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20am%20interested%20in%20Partywear%20Ethnic%20Wear.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article><article class="card" data-cat="Occasion" data-search="festive collections occasion seasonal ethnic collections as new designs drop.">
         <div class="vis">Festive Collections<span class="ph">YOUR PHOTO HERE</span></div>
         <div class="body"><span class="cat">Occasion</span><h3>Festive Collections</h3><p>Seasonal ethnic collections as new designs drop.</p>
         <div class="chips"><button class="chip active" onclick="pickVar(this)">Screenshot design</button><button class="chip" onclick="pickVar(this)">Ask size</button><button class="chip" onclick="pickVar(this)">Wholesale</button></div><div class="price">Price on WhatsApp</div>
         <button class="quick" onclick="quickView(4)">Quick view</button>
         <div class="acts"><button class="add" onclick="addToCart(4,this)">Add to cart</button>
-        <a class="waicon" aria-label="Order Festive Collections on WhatsApp" href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20am%20interested%20in%20Festive%20Collections.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article><article class="card" data-cat="Bulk" data-search="wholesale orders bulk wholesale enquiries for resellers and bulk buyers.">
+        <a class="waicon" aria-label="Order Festive Collections via WhatsApp" href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20am%20interested%20in%20Festive%20Collections.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article><article class="card" data-cat="Bulk" data-search="wholesale orders bulk wholesale enquiries for resellers and bulk buyers.">
         <div class="vis">Wholesale Orders<span class="ph">YOUR PHOTO HERE</span><span class="cbadge">Bulk</span></div>
         <div class="body"><span class="cat">Bulk</span><h3>Wholesale Orders</h3><p>Wholesale enquiries for resellers and bulk buyers.</p>
         <div class="chips"><button class="chip active" onclick="pickVar(this)">Reseller</button><button class="chip" onclick="pickVar(this)">Bulk quantity</button></div><div class="price">Price on WhatsApp</div>
         <button class="quick" onclick="quickView(5)">Quick view</button>
         <div class="acts"><button class="add" onclick="addToCart(5,this)">Add to cart</button>
-        <a class="waicon" aria-label="Order Wholesale Orders on WhatsApp" href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20am%20interested%20in%20Wholesale%20Orders.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article></div>
+        <a class="waicon" aria-label="Order Wholesale Orders via WhatsApp" href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20am%20interested%20in%20Wholesale%20Orders.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article></div>
 <p id="empty" style="display:none;text-align:center;color:#64748b">No collections match. <button class="chip" onclick="resetFilter()">Reset filters</button></p>
 <div class="bulk" style="margin-top:28px"><h3>Wholesale / bulk orders</h3><p>Resellers and bulk buyers — message us on WhatsApp with your shop details and quantity.</p>
 <a class="btn btn-wa" href="https://wa.me/918591691428?text=Hi%20Salman%20Collection%2C%20I%20have%20a%20wholesale/bulk%20enquiry.">Ask on WhatsApp</a></div>
 </div></section>
-<section style="background:#f8fafc"><div class="wrap"><div class="sec-head"><span class="pill">The difference</span>
+<section id="difference" style="background:#f8fafc"><div class="wrap"><div class="sec-head"><span class="pill">The difference</span>
 <h2>Ordering the <span class="acc">easy way</span></h2></div>
 <div class="vs"><div><h3>Usual way</h3><ul><li>Price hidden until you visit</li><li>Only local customers can buy</li><li>Old stock, same designs</li></ul></div><div><h3>Salman Collection</h3><ul><li>Price confirmed on WhatsApp before you pay</li><li>Free shipping all over India</li><li>New designs drop regularly</li></ul></div></div></div></section>
-<section><div class="wrap"><div class="sec-head"><span class="pill">Why choose us</span>
+<section id="why"><div class="wrap"><div class="sec-head"><span class="pill">Why choose us</span>
 <h2>Why customers order from <span class="acc">Salman Collection</span></h2><p>Verified details from the shop&#x27;s public profile.</p></div>
 <div class="why"><div><h3>Free shipping, all India</h3><p>No delivery charge on orders shipped across India.</p></div><div><h3>Price before you pay</h3><p>Send a screenshot and get the exact price in chat first.</p></div><div><h3>New designs often</h3><p>Regular drops mean fresh choices every time you check.</p></div><div><h3>Mumbai shop, online ordering</h3><p>A real shop on Mohammed Ali Road, WhatsApp ordering for everyone else.</p></div><div><h3>Size help in chat</h3><p>Confused about size? Ask on WhatsApp before ordering.</p></div><div><h3>One-tap ordering</h3><p>Screenshot, send, confirm — that is the whole process.</p></div></div></div></section>
-<section style="background:#f8fafc"><div class="wrap"><div class="sec-head"><span class="pill">Got questions?</span>
+<section id="faq" style="background:#f8fafc"><div class="wrap"><div class="sec-head"><span class="pill">Got questions?</span>
 <h2>Frequently asked <span class="acc">questions</span></h2><p>Ordering, shipping and prices — answered.</p></div><details><summary>How do I order?</summary><p>Screenshot the design you like and WhatsApp it with your size — availability and price confirmed in the same chat.</p></details><details><summary>Do you ship outside Mumbai?</summary><p>Yes, free shipping all over India.</p></details><details><summary>What are the prices?</summary><p>Prices vary by design — send a screenshot on WhatsApp for the current price.</p></details><details><summary>Where is the shop?</summary><p>Shop No. 2, 48-D Nakhuda Street, Mohammed Ali Road, Mumbai.</p></details></div></section>
 <section id="contact"><div class="wrap"><div class="sec-head"><span class="pill">Location &amp; contact</span>
 <h2>Visit or <span class="acc">message us</span></h2><p>Shop address and WhatsApp in one place.</p></div>
@@ -235,11 +310,31 @@ input.f.err{border-color:#dc2626;box-shadow:0 0 0 4px #fef2f2;animation:shake .3
 <small>Nothing is charged here — the shop confirms price first.</small></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const PRODUCTS=[{"name": "Kurtis", "cat": "Everyday wear", "desc": "Everyday and festive kurtis in the latest designs.", "detail": "Screenshot the kurti you like and send it on WhatsApp with your size \u2014 availability and price confirmed in the same chat.", "variants": ["Screenshot design", "Ask size", "Wholesale"], "price": null}, {"name": "Kaftaans", "cat": "Everyday wear", "desc": "Long, flowing kaftaans for comfort and style.", "detail": "Send a screenshot on WhatsApp to check colours, sizes and the current price.", "variants": ["Screenshot design", "Ask size", "Wholesale"], "price": null}, {"name": "Dress Materials", "cat": "Fabrics", "desc": "Dress materials in fresh prints and festive designs.", "detail": "Message the design you like; fabric, price and shipping confirmed in chat.", "variants": ["Screenshot design", "Ask fabric", "Wholesale"], "price": null}, {"name": "Partywear Ethnic Wear", "cat": "Occasion", "desc": "Ethnic outfits for parties, festivals and celebrations.", "detail": "Share your occasion and budget on WhatsApp for suitable partywear options.", "variants": ["Screenshot design", "Ask size", "Wholesale"], "price": null}, {"name": "Festive Collections", "cat": "Occasion", "desc": "Seasonal ethnic collections as new designs drop.", "detail": "New festive designs posted regularly \u2014 screenshot your pick early before sizes sell out.", "variants": ["Screenshot design", "Ask size", "Wholesale"], "price": null}, {"name": "Wholesale Orders", "cat": "Bulk", "desc": "Wholesale enquiries for resellers and bulk buyers.", "detail": "Message on WhatsApp with shop details and quantity for wholesale pricing.", "variants": ["Reseller", "Bulk quantity"], "price": null}],HERO=[{"name": "Kurtis", "cat": "Everyday wear", "price": "Price on WhatsApp"}, {"name": "Kaftaans", "cat": "Everyday wear", "price": "Price on WhatsApp"}, {"name": "Dress Materials", "cat": "Fabrics", "price": "Price on WhatsApp"}],PHONE="918591691428",BIZ="Salman Collection";
+const PRODUCTS=[{"name": "Kurtis", "cat": "Everyday wear", "desc": "Everyday and festive kurtis in the latest designs.", "detail": "Screenshot the kurti you like and send it on WhatsApp with your size \u2014 availability and price confirmed in the same chat.", "variants": ["Screenshot design", "Ask size", "Wholesale"], "price": null}, {"name": "Kaftaans", "cat": "Everyday wear", "desc": "Long, flowing kaftaans for comfort and style.", "detail": "Send a screenshot on WhatsApp to check colours, sizes and the current price.", "variants": ["Screenshot design", "Ask size", "Wholesale"], "price": null}, {"name": "Dress Materials", "cat": "Fabrics", "desc": "Dress materials in fresh prints and festive designs.", "detail": "Message the design you like; fabric, price and shipping confirmed in chat.", "variants": ["Screenshot design", "Ask fabric", "Wholesale"], "price": null}, {"name": "Partywear Ethnic Wear", "cat": "Occasion", "desc": "Ethnic outfits for parties, festivals and celebrations.", "detail": "Share your occasion and budget on WhatsApp for suitable partywear options.", "variants": ["Screenshot design", "Ask size", "Wholesale"], "price": null}, {"name": "Festive Collections", "cat": "Occasion", "desc": "Seasonal ethnic collections as new designs drop.", "detail": "New festive designs posted regularly \u2014 screenshot your pick early before sizes sell out.", "variants": ["Screenshot design", "Ask size", "Wholesale"], "price": null}, {"name": "Wholesale Orders", "cat": "Bulk", "desc": "Wholesale enquiries for resellers and bulk buyers.", "detail": "Message on WhatsApp with shop details and quantity for wholesale pricing.", "variants": ["Reseller", "Bulk quantity"], "price": null}],HERO=[{"name": "Kurtis", "cat": "Everyday wear", "price": "Price on WhatsApp"}, {"name": "Kaftaans", "cat": "Everyday wear", "price": "Price on WhatsApp"}, {"name": "Dress Materials", "cat": "Fabrics", "price": "Price on WhatsApp"}],PHONE="918591691428",BIZ="Salman Collection",CHANNEL="whatsapp",HANDLE="",CUR="\u20b9",CHWORD="WhatsApp";
+function fmtPrice(p){return typeof p==='number'?CUR+p.toLocaleString():p}
 let cart=[],activeCat="All",quickIdx=0;
 let toastTimer;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
-addEventListener('scroll',()=>document.getElementById('siteHeader').classList.toggle('scrolled',scrollY>10),{passive:true});
+const hdr=document.getElementById('siteHeader');let lastY=scrollY,hdrTick=false;
+function hdrBlocked(){return !!document.querySelector('.sheet.open,.overlay.open,.drawer.open')}
+function hdrOnScroll(){const y=scrollY;hdr.classList.toggle('scrolled',y>10);
+ if(REDUCED||hdrBlocked()||y<=140)hdr.classList.remove('nav-hidden');
+ else if(y-lastY>4)hdr.classList.add('nav-hidden');
+ else if(lastY-y>4)hdr.classList.remove('nav-hidden');
+ lastY=y;hdrTick=false}
+addEventListener('scroll',()=>{if(!hdrTick){hdrTick=true;requestAnimationFrame(hdrOnScroll)}},{passive:true});
+hdr.addEventListener('focusin',()=>hdr.classList.remove('nav-hidden'));
+function setDrawer(open){const d=document.getElementById('drawer'),mb=document.getElementById('menuBtn');
+ d.classList.toggle('open',open);d.setAttribute('aria-hidden',open?'false':'true');
+ mb.setAttribute('aria-expanded',open?'true':'false');
+ mb.setAttribute('aria-label',open?'Close menu':'Open menu');
+ mb.classList.toggle('open',open);
+ if(open)hdr.classList.remove('nav-hidden');
+ document.body.style.overflow=open?'hidden':''}
+function toggleDrawer(){setDrawer(!document.getElementById('drawer').classList.contains('open'))}
+function focusSearch(){document.getElementById('store').scrollIntoView({behavior:REDUCED?'auto':'smooth'});
+ setTimeout(()=>document.getElementById('search').focus({preventScroll:true}),REDUCED?0:450)}
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();focusSearch()}});
 function popBadge(){['cartBadge','cartBadge2'].forEach(id=>{const e=document.getElementById(id);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')})}
 function switchHero(i,el){document.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));el.classList.add('active');
  const cap=document.querySelector('.show .cap');const apply=()=>{document.getElementById('heroName').textContent=HERO[i].name;
@@ -268,36 +363,37 @@ function renderCart(popIdx){const n=cart.reduce((s,x)=>s+x.qty,0);
  list.innerHTML=cart.length?cart.map((x,j)=>{const p=PRODUCTS[x.i];return '<div class="citem" id="citem'+j+'">'
  +'<div class="cthumb">'+p.name.charAt(0)+'<small>PHOTO</small></div>'
  +'<div class="grow"><strong>'+p.name+'</strong><span class="cvar">'+x.variant+'</span>'
- +'<span class="cprice">'+(p.price?'₹'+p.price+' each':'Price confirmed on WhatsApp')+'</span>'
+ +'<span class="cprice">'+(typeof p.price==='number'?fmtPrice(p.price)+' each':(p.price?p.price:'Price confirmed in '+CHWORD))+'</span>'
  +'<button class="remove" onclick="removeItem('+j+')">Remove</button></div>'
  +'<div class="qty"><button aria-label="Decrease quantity" onclick="qty('+j+',-1)">−</button>'
  +'<span class="qn'+(j===popIdx?' pop':'')+'">'+x.qty+'</span>'
  +'<button aria-label="Increase quantity" onclick="qty('+j+',1)">+</button></div></div>'}).join('')
  :'<div class="empty-cart"><div class="big">Your cart is empty</div>Add a collection and it will appear here.<br><br><button class="chip active" onclick="closeSheets();document.getElementById(\'store\').scrollIntoView({behavior:REDUCED?\'auto\':\'smooth\'})">Browse collections</button></div>';
- const priced=cart.filter(x=>PRODUCTS[x.i].price);
- const total=cart.reduce((s,x)=>s+(PRODUCTS[x.i].price||0)*x.qty,0);
+ const priced=cart.filter(x=>typeof PRODUCTS[x.i].price==='number');
+ const total=cart.reduce((s,x)=>s+(typeof PRODUCTS[x.i].price==='number'?PRODUCTS[x.i].price:0)*x.qty,0);
+ document.getElementById('cartTotal').textContent=cart.length?(priced.length===cart.length?CUR+total.toLocaleString():'—'):CUR+'0';
  document.getElementById('cartSummary').innerHTML=cart.length
  ?'<div class="row"><span>Items</span><span>'+n+'</span></div>'
- +(priced.length===cart.length?'<div class="row total"><span>Total</span><span>₹'+total+'</span></div>'
- :'<div class="row total"><span>Total</span><span>Confirmed on WhatsApp</span></div>'
+ +(priced.length===cart.length?'<div class="row total"><span>Total</span><span>'+CUR+total.toLocaleString()+'</span></div>'
+ :'<div class="row total"><span>Total</span><span>Confirmed in '+CHWORD+'</span></div>'
  +'<div class="row"><span></span><span style="font-size:12.5px">Exact price shared in chat before you pay.</span></div>'):'';
  document.getElementById('cartForm').style.display=cart.length?'':'none';
  document.getElementById('checkoutBtn').style.opacity=cart.length?'1':'.55';
  const ship=document.getElementById('shipNote');
  ship.innerHTML='<div style="flex:1"><b>'+(cart.length?'Good news — delivery note':'How ordering works')+'</b><br>'
- +"Free shipping all over India"+'. Prices confirmed on WhatsApp before you pay.'
+ +"Free shipping all over India"+'. Prices confirmed in '+CHWORD+' before you pay.'
  +(cart.length?'<div class="ship-bar"><i style="width:100%"></i></div>':'')+'</div>'}
 function removeItem(j){const el=document.getElementById('citem'+j);
  if(el&&!REDUCED){el.classList.add('leaving');setTimeout(()=>{cart.splice(j,1);renderCart()},240)}
  else{cart.splice(j,1);renderCart()}toast('Removed from cart')}
 function qty(j,d){cart[j].qty+=d;if(cart[j].qty<1){removeItem(j);return}renderCart(j)}
-function openSheet(id){document.getElementById('overlay').classList.add('open');
+function openSheet(id){hdr.classList.remove('nav-hidden');document.getElementById('overlay').classList.add('open');
  const sh=document.getElementById(id);sh.style.transform='';sh.classList.add('open');
  document.body.style.overflow='hidden';
  const f=sh.querySelector('button,input,textarea');if(f)setTimeout(()=>f.focus({preventScroll:true}),REDUCED?0:430)}
 function closeSheets(){document.querySelectorAll('.sheet,.overlay').forEach(x=>x.classList.remove('open'));
  document.body.style.overflow=''}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheets();setDrawer(false)}});
 document.querySelectorAll('[data-drag]').forEach(h=>{const sh=h.closest('.sheet');let y0=null,dy=0;
  h.addEventListener('pointerdown',e=>{if(innerWidth>=700)return;y0=e.clientY;dy=0;sh.classList.add('dragging');h.setPointerCapture(e.pointerId)});
  h.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);sh.style.transform='translateY('+dy+'px)'});
@@ -308,7 +404,7 @@ function openCart(){renderCart();openSheet('cartSheet')}
 function quickView(i){quickIdx=i;const p=PRODUCTS[i];
  document.getElementById('qCat').textContent=p.cat;document.getElementById('qName').textContent=p.name;
  document.getElementById('qDetail').textContent=p.detail;
- document.getElementById('qPrice').textContent=p.price?'₹'+p.price:'Price on WhatsApp';
+ document.getElementById('qPrice').textContent=p.price?fmtPrice(p.price):'Price on '+CHWORD;
  document.getElementById('qChips').innerHTML=p.variants.map((v,j)=>'<button class="chip'+(j===0?' active':'')+'" onclick="pickVar(this)">'+v+'</button>').join('');
  document.getElementById('qAdd').onclick=()=>{pushCart(i,chosenVar(document.getElementById('quickSheet')));closeSheets();openCart()};
  openSheet('quickSheet')}
@@ -316,9 +412,9 @@ function checkout(){if(!cart.length){toast('Your cart is empty');return}
  const name=document.getElementById('cName').value.trim(),city=document.getElementById('cCity').value.trim(),note=document.getElementById('cNote').value.trim();
  if(!name){const inp=document.getElementById('cName');inp.classList.remove('err');void inp.offsetWidth;
  inp.classList.add('err');inp.focus();toast('Please enter your name');return}
- const lines=cart.map((x,j)=>(j+1)+'. '+PRODUCTS[x.i].name+' ('+x.variant+') x '+x.qty+(PRODUCTS[x.i].price?' = ₹'+PRODUCTS[x.i].price*x.qty:' — price please'));
+ const lines=cart.map((x,j)=>(j+1)+'. '+PRODUCTS[x.i].name+' ('+x.variant+') x '+x.qty+(typeof PRODUCTS[x.i].price==='number'?' = '+CUR+(PRODUCTS[x.i].price*x.qty).toLocaleString():' — price please'));
  const msg='Hi '+BIZ+', I would like to order:\n'+lines.join('\n')+'\nName: '+name+(city?'\nCity: '+city:'')+(note?'\nNote: '+note:'')+'\nPlease confirm price and availability. I will share the design screenshot here.';
- window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg),'_blank')}
+window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg),'_blank')}
 applyFilter();renderCart();
 (function(){const els=document.querySelectorAll('.card,.why div,.vs div,.bulk,.trust,.show,.sec-head');
  if(REDUCED||!('IntersectionObserver' in window))return;
