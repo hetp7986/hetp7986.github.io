@@ -1,614 +1,329 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
-<meta name="theme-color" content="#082849">
-<meta name="robots" content="noindex,nofollow">
-<title>RD Wardrobe by Rajasi — Kolkata | Concept Demo</title>
-<meta name="description" content="Concept demo website for RD Wardrobe by Rajasi, Kolkata. Handcrafted premium sarees.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--brand50:#f0f7ff;--brand100:#e0effe;--brand200:#bae0fd;--brand300:#7cc7fb;--brand400:#38a9f8;--brand500:#0e8ceb;--brand600:#c2556b;--brand700:#8c3549;--brand800:#074b85;--brand950:#082849;--navy800:#0f172a;--navy900:#221016;--navy950:#060a14;--teal600:#0f766e;--slate50:#f8fafc;--slate100:#f1f5f9;--slate200:#e2e8f0;--slate400:#94a3b8;--slate500:#64748b;--slate600:#475569;--slate700:#334155;--slate800:#1e293b;--emerald500:#10b981;--emerald600:#059669;--emerald700:#047857;--amber500:#f59e0b}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-tap-highlight-color:rgba(2,110,200,.12);-webkit-text-size-adjust:100%}
-html,body{overflow-x:clip;max-width:100%}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--slate800);background:var(--slate50);-webkit-font-smoothing:antialiased;padding-bottom:calc(4.5rem + env(safe-area-inset-bottom,0px))}
-h1,h2,h3,h4{font-family:'Outfit','Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:var(--navy900)}
-a{text-decoration:none;color:inherit;touch-action:manipulation}
-button{font:inherit;touch-action:manipulation;cursor:pointer;background:none;border:0;color:inherit}
-input,select,textarea{font-size:16px}
-.wrap{max-width:80rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
-.ic{width:20px;height:20px;flex:0 0 auto}
-.demo-bar{background:var(--navy950);color:#cbd5e1;text-align:center;font-size:.75rem;font-weight:600;padding:8px 16px}.demo-bar b{color:var(--brand300)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:.75rem;padding:.875rem 1.5rem;font-size:.875rem;line-height:1.2;user-select:none;-webkit-user-select:none;transition:all .2s ease;text-align:center}
-.btn:active{transform:scale(.985)}
-.btn-brand{background:var(--brand600);color:#fff;box-shadow:0 10px 15px -3px rgba(2,110,200,.3)}
-.btn-brand:hover{background:var(--brand700)}
-.btn-wa-outline{background:#fff;color:var(--emerald700);border:1px solid #6ee7b7;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.btn-wa-outline:hover{background:#ecfdf5}.btn-wa-outline .ic{color:var(--emerald500)}
-.btn-wa{background:var(--emerald600);color:#fff;box-shadow:0 4px 6px -1px rgba(5,150,105,.25)}
-.btn-navy{background:var(--navy900);color:#fff}
-.btn-outline{background:#fff;color:var(--navy900);border:1px solid var(--slate200);box-shadow:0 1px 2px rgba(0,0,0,.05);padding:.625rem 1rem;font-size:.8125rem}
-.btn-block{width:100%}
-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(226,232,240,.9);box-shadow:0 1px 2px rgba(0,0,0,.05);transition:box-shadow .3s}
-header.scrolled{box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:4rem;transition:height .3s}
-.logo{display:flex;align-items:center;gap:10px;min-width:0}
-.logo-tile{width:40px;height:40px;flex:0 0 auto;border-radius:.75rem;background:linear-gradient(to top right,var(--brand700),var(--brand600),var(--brand400));color:#fff;display:grid;place-items:center;box-shadow:0 4px 6px -1px rgba(14,140,235,.25);font-family:'Outfit';font-weight:800;font-size:1.05rem}
-.logo-text{min-width:0;line-height:1.25}
-.logo-text strong{display:block;font-family:'Outfit';font-weight:800;letter-spacing:-.02em;color:var(--navy900);font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.logo-text strong span{color:var(--brand600)}
-.logo-text small{display:block;font-size:10px;font-weight:500;color:var(--slate500);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nav-links{display:none;gap:28px;font-size:.875rem;font-weight:600;color:var(--slate700)}
-.nav-links a:hover{color:var(--brand600)}
-.nav-actions{display:none;gap:12px;align-items:center}
-.nav-actions .btn{padding:.625rem 1rem}
-.mobile-actions{display:flex;gap:8px;align-items:center}
-.book-pill{padding:.5rem .75rem;font-size:.75rem;box-shadow:0 1px 2px rgba(2,110,200,.3)}
-.menu-btn{width:40px;height:40px;border-radius:.75rem;background:rgba(241,245,249,.9);border:1px solid rgba(226,232,240,.8);display:grid;place-items:center;color:var(--slate800)}
-.drawer{position:fixed;inset:0;z-index:50;visibility:hidden}
-.drawer.open{visibility:visible}
-.drawer-bg{position:absolute;inset:0;background:rgba(6,10,20,.6);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s}
-.drawer.open .drawer-bg{opacity:1}
-.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:85%;max-width:340px;background:#fff;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s ease-out;overflow-y:auto;padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
-.drawer.open .drawer-panel{transform:none}
-.drawer-head{padding:16px;border-bottom:1px solid var(--slate100)}
-.drawer-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.drawer-close{width:32px;height:32px;flex:0 0 auto;border-radius:999px;background:var(--slate100);color:var(--slate600);font-size:1rem;display:grid;place-items:center}
-.drawer-rating{margin-top:12px;padding:6px 12px;background:#fffbeb;border:1px solid #fde68a;border-radius:.75rem;display:flex;align-items:center;justify-content:space-between;font-size:.75rem;font-weight:700;color:#92400e}
-.drawer-rating span{display:inline-flex;align-items:center;gap:6px}
-.dr-badge{font-size:10px;background:rgba(253,230,138,.6);padding:2px 6px;border-radius:4px}
-.ic-star-sm{width:13px;height:13px;color:var(--amber500)}
-.drawer-links{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
-.dlink{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:.75rem;font-size:.8125rem;font-weight:700;color:var(--slate800)}
-.dlink:hover{background:var(--brand50);color:var(--brand600)}
-.dlink-l{display:flex;align-items:center;gap:10px}.ic-d{width:16px;height:16px}
-.dlink-badge{font-size:10px;font-weight:700;background:#dbeafe;color:#1d4ed8;padding:2px 8px;border-radius:999px}
-.dlink-chev{color:#cbd5e1;font-size:1rem}
-.drawer-foot{padding:16px;border-top:1px solid var(--slate100);background:rgba(248,250,252,.8);display:flex;flex-direction:column;gap:10px}
-.drawer-foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.drawer-foot .btn{padding:.625rem .5rem;font-size:.75rem}
-.hero{position:relative;overflow:hidden;padding-top:1.5rem;padding-bottom:3rem;background:linear-gradient(to bottom,rgba(240,247,255,.8),#fff,#fff)}
-.blob{position:absolute;border-radius:999px;pointer-events:none}
-.blob-1{top:-80px;right:-80px;width:320px;height:320px;background:rgba(186,224,253,.3);filter:blur(48px)}
-.blob-2{bottom:40px;left:0;width:256px;height:256px;background:rgba(219,234,254,.4);filter:blur(32px)}
-.hero-grid{position:relative;z-index:1;display:grid;gap:2rem;align-items:center}
-.hero-copy{text-align:center;display:flex;flex-direction:column;gap:20px;align-items:center}
-.loc-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(224,239,254,.9);border:1px solid var(--brand200);color:#074b85;font-size:.75rem;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.loc-pill .ic{width:14px;height:14px;color:var(--brand600)}
-.loc-pill .dot{color:var(--brand300)}.loc-pill .loc-city{color:var(--brand700)}
-h1{font-size:1.875rem;font-weight:800;line-height:1.15}
-.accent{color:var(--brand600)}
-.accent-grad{background:linear-gradient(to right,var(--brand700),var(--brand600),#0d9488);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-lead{font-size:.875rem;color:var(--slate600);line-height:1.7;max-width:36rem}
-.hero-lead strong{color:var(--navy900);font-weight:600}
-.hero-cta{display:flex;flex-direction:column;gap:12px;width:100%;padding-top:8px}
-.hero-cta .btn{width:100%;padding:.875rem 1.75rem}
-.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:32rem;padding-top:20px;border-top:1px solid rgba(226,232,240,.8);text-align:center}
-.trust-cell{background:rgba(255,255,255,.8);padding:10px 6px;border-radius:.75rem;border:1px solid var(--slate100);display:flex;flex-direction:column;align-items:center;gap:2px}
-.trust-cell strong{font-size:.75rem;color:var(--navy900)}
-.trust-cell small{font-size:10px;color:var(--slate500)}
-.tc-brand{color:var(--brand700)!important;font-weight:800}.tc-teal{color:#0f766e!important;font-weight:800}
-.stars{display:flex;gap:2px;color:var(--amber500)}.ic-star{width:16px;height:16px}
-.stars-sm .ic-star{width:12px;height:12px}
-.hero-visual{position:relative;max-width:28rem;margin:8px auto 0;width:100%}
-.hero-glow{position:absolute;inset:-6px;background:linear-gradient(to top right,var(--brand600),#14b8a6);border-radius:1.5rem;filter:blur(8px);opacity:.25}
-.hero-frame{position:relative;border-radius:1rem;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);border:4px solid #fff;background:var(--slate100)}
-.hero-art{height:16rem;background:linear-gradient(150deg,var(--brand800),var(--brand600) 55%,#0d9488);position:relative;display:grid;place-items:center;color:rgba(255,255,255,.9)}
-.hero-art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.28),transparent 45%),radial-gradient(circle at 80% 85%,rgba(255,255,255,.18),transparent 40%)}
-.hero-art .ic-hero{width:96px;height:96px;stroke-width:1.2;position:relative}
-.hero-art-tag{position:absolute;top:14px;right:14px;background:rgba(10,17,32,.55);backdrop-filter:blur(6px);color:#fff;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
-.hero-cap{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(to top,rgba(6,10,20,.78),transparent);color:#fff}
-.hero-cap .cap-badge{display:inline-block;padding:2px 8px;background:rgba(10,17,32,.9);border:1px solid #1e293b;border-radius:4px;font-size:10px;font-weight:600;color:var(--brand300);margin-bottom:4px}
-.hero-cap strong{display:block;font-size:.8125rem;color:#fff}
-.stats-band{background:var(--navy900);color:#fff;padding:2rem 0;position:relative;z-index:2;border-block:1px solid var(--navy800)}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 24px}
-.stat{text-align:center;display:flex;flex-direction:column;gap:2px;padding-top:8px}
-.stat strong{font-family:'Outfit';font-size:1.5rem;font-weight:800;line-height:1.15}
-.stat-label{font-size:.75rem;font-weight:600;color:#e2e8f0}
-.stat-sub{font-size:11px;color:#94a3b8}
-section{padding:3.5rem 0}
-.sec-white{background:#fff}.sec-slate{background:var(--slate50);border-top:1px solid var(--slate200)}
-.sec-head{text-align:center;max-width:48rem;margin:0 auto 2rem}
-.sec-head.left{text-align:left;margin:0}
-.eyebrow{display:inline-block;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--brand700);background:var(--brand50);padding:4px 12px;border-radius:999px;border:1px solid var(--brand200);margin-bottom:14px}
-.sec-head h2{font-size:1.5rem;font-weight:800;line-height:1.25}
-.sec-head .sub{color:var(--slate600);font-size:.8125rem;line-height:1.65;margin-top:10px}
-.about-grid{display:grid;gap:2rem;align-items:center}
-.about-visual{position:relative}
-.about-frame{border-radius:1rem;overflow:hidden;box-shadow:0 20px 25px -5px rgba(0,0,0,.15);border:1px solid var(--slate200);background:var(--slate50);position:relative}
-.about-art{height:16rem;background:linear-gradient(160deg,#0f766e,var(--brand700) 60%,var(--navy900));display:grid;place-items:center;color:rgba(255,255,255,.9);position:relative}
-.about-art .ic-hero{width:80px;height:80px;stroke-width:1.2}
-.about-cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(to top,rgba(6,10,20,.72),transparent);color:#fff}
-.about-cap small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--brand300)}
-.about-cap strong{font-size:.875rem;color:#fff}
-.about-copy{display:flex;flex-direction:column;gap:18px}
-.about-copy p.body{color:var(--slate600);line-height:1.7;font-size:.875rem}
-.about-copy p.body strong{color:var(--navy900)}
-.checklist{display:grid;gap:12px;padding-top:4px}
-.mini{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:.75rem;background:var(--slate50);border:1px solid rgba(226,232,240,.8)}
-.check{width:24px;height:24px;flex:0 0 auto;border-radius:999px;display:grid;place-items:center;margin-top:2px}
-.ic-check{width:13px;height:13px}
-.mini h4{font-size:.8125rem;font-weight:700}
-.mini p{font-size:11px;color:var(--slate500);line-height:1.5;margin-top:2px}
-.about-cta{display:flex;flex-direction:column;gap:10px}
-.about-cta .btn{width:100%}
-.btn-slate{background:var(--slate100);color:var(--slate800)}.btn-slate:hover{background:var(--slate200)}
-.pills{display:flex;gap:8px;overflow-x:auto;padding:0 4px 8px;margin:24px -16px 24px;padding-left:16px;padding-right:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.pills::-webkit-scrollbar{display:none}
-.pill{flex:0 0 auto;padding:.5rem 1rem;border-radius:.75rem;font-size:.75rem;font-weight:700;white-space:nowrap;background:#fff;color:var(--slate700);border:1px solid var(--slate200);transition:all .2s}
-.pill.active{background:var(--brand600);color:#fff;border-color:var(--brand600);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.svc-grid,.why-grid{display:grid;gap:16px}
-.svc{background:#fff;border-radius:1rem;padding:20px;border:1px solid rgba(226,232,240,.9);box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;flex-direction:column;transition:box-shadow .2s}
-.svc:hover{box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}
-.svc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
-.chip{width:44px;height:44px;flex:0 0 auto;border-radius:.75rem;display:grid;place-items:center}
-.cat-badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:4px}
-.svc h3,.why-card h3{font-size:1rem;font-weight:700;margin-bottom:6px}
-.svc-desc{font-size:.8125rem;color:var(--slate600);line-height:1.65;flex:1}
-.details-btn{margin-top:16px;width:100%;padding:10px 12px;border-radius:.75rem;background:var(--slate50);color:var(--brand700);font-weight:700;font-size:.8125rem;display:flex;align-items:center;justify-content:space-between;transition:background .2s}
-.details-btn:hover{background:var(--brand50)}
-.svc[hidden],.ph[hidden]{display:none}
-.unsure{margin-top:28px;background:var(--navy900);border-radius:1rem;padding:24px;color:#fff;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.unsure h3{color:#fff;font-size:1.05rem}
-.unsure p{font-size:.8125rem;color:#cbd5e1;line-height:1.65}
-.btn-white{background:#fff;color:var(--navy900);box-shadow:0 4px 6px -1px rgba(0,0,0,.15)}
-.why-card{padding:24px;border-radius:1rem;background:var(--slate50);border:1px solid var(--slate200);transition:border-color .2s}
-.why-card .chip{margin-bottom:14px}
-.why-card p{font-size:.8125rem;color:var(--slate600);line-height:1.65}
-.reviews{background:linear-gradient(to bottom,var(--slate50),rgba(240,247,255,.4));border-top:1px solid var(--slate200);overflow:hidden}
-.reviews-head{display:flex;flex-direction:column;gap:20px;margin-bottom:28px}
-.review-summary{display:flex;align-items:center;gap:16px;background:var(--navy900);color:#fff;border-radius:1rem;padding:18px 20px;box-shadow:0 10px 15px -3px rgba(0,0,0,.15)}
-.review-summary>strong{font-family:'Outfit';font-size:2.25rem;font-weight:800;line-height:1}
-.review-summary p{font-size:.75rem;color:#cbd5e1;margin-top:4px}
-.review-summary a{font-size:.75rem;font-weight:700;color:var(--brand300)}
-.carousel{display:flex;gap:16px;overflow-x:auto;padding-bottom:16px;scrollbar-width:none;scroll-snap-type:x mandatory;margin:0 -16px;padding-left:16px;padding-right:16px;scroll-behavior:smooth}
-.carousel::-webkit-scrollbar{display:none}
-.review-card{width:85vw;max-width:360px;flex:0 0 auto;scroll-snap-align:center;background:#fff;padding:20px;border-radius:1rem;border:1px solid var(--slate200);box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:8px}
-.review-card h3{font-size:1.15rem}
-.rc-label{font-size:.75rem;font-weight:700;color:var(--brand700);text-transform:uppercase;letter-spacing:.06em}
-.review-card p{font-size:.8125rem;color:var(--slate600);line-height:1.65}
-.carousel-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
-.carousel-nav>button{width:36px;height:36px;border-radius:.75rem;background:#fff;border:1px solid var(--slate200);color:var(--slate700);box-shadow:0 1px 2px rgba(0,0,0,.05);font-size:1rem}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.ph{position:relative;border-radius:1rem;overflow:hidden;min-height:180px;text-align:left;color:#fff;box-shadow:0 4px 6px -1px rgba(0,0,0,.12);padding:0}
-.ph-0{background:linear-gradient(150deg,var(--brand700),var(--navy900))}
-.ph-1{background:linear-gradient(150deg,#0f766e,var(--navy900))}
-.ph-2{background:linear-gradient(200deg,var(--brand600),#074b85)}
-.ph-3{background:linear-gradient(150deg,#6d28d9,var(--navy900))}
-.ph-art{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.75);transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.ic-ph{width:52px;height:52px;stroke-width:1.3}
-.ph-cap{position:absolute;left:0;right:0;bottom:0;padding:36px 14px 12px;background:linear-gradient(to top,rgba(6,10,20,.88),rgba(6,10,20,.25) 60%,transparent);display:block}
-.ph-cat{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand300);margin-bottom:2px}
-.ph-cap strong{display:block;font-size:.875rem}
-.ph-cap small{display:block;font-size:10px;color:#cbd5e1;margin-top:2px}
-.book-grid{display:grid;gap:24px;align-items:start}
-.book-side{display:flex;flex-direction:column;gap:16px}
-.wa-card{padding:20px;border-radius:1rem;background:linear-gradient(to top right,var(--emerald500),#0d9488);color:#fff;box-shadow:0 10px 15px -3px rgba(5,150,105,.3)}
-.wa-card h3{color:#fff;font-size:1.05rem;margin-bottom:6px}
-.wa-card p{font-size:.8125rem;color:#d1fae5;line-height:1.65;margin-bottom:16px}
-.wa-card .btn{background:#fff;color:#065f46;width:100%;padding:.875rem 1rem;font-size:.8125rem;box-shadow:0 4px 6px -1px rgba(0,0,0,.15)}
-.info-card{padding:18px 20px;border-radius:1rem;background:#fff;border:1px solid var(--slate200);box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;gap:14px;align-items:flex-start}
-.info-card h3{font-size:.8125rem;margin-bottom:3px}
-.info-card p{font-size:.8125rem;color:var(--slate600);line-height:1.6;overflow-wrap:anywhere}
-form.book-form{background:#fff;border:1px solid var(--slate200);border-radius:1.5rem;padding:24px;box-shadow:0 10px 15px -3px rgba(0,0,0,.08)}
-.book-form h3{font-size:1.15rem;margin-bottom:4px}
-.book-form>p{font-size:.8125rem;color:var(--slate500);margin-bottom:20px;line-height:1.6}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:.75rem;font-weight:700;color:var(--slate700);margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;padding:.75rem;border-radius:.75rem;border:1px solid var(--slate200);color:var(--slate800);background:#fff;outline:none;transition:all .2s;font-family:inherit}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand500);box-shadow:0 0 0 3px var(--brand100)}
-.field textarea{min-height:80px;resize:vertical}
-.form-2col{display:grid;gap:16px}
-.form-note{font-size:11px;color:var(--slate500);margin-top:12px;line-height:1.6;text-align:center}
-.faq-wrap{max-width:48rem;margin:0 auto}
-.faq-item{border-radius:1rem;border:1px solid var(--slate200);background:rgba(248,250,252,.7);overflow:hidden;margin-bottom:12px}
-.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;text-align:left;font-weight:700;font-size:.875rem;color:var(--navy900)}
-.faq-chev{color:var(--brand600);font-size:.75rem;transition:transform .2s;flex:0 0 auto}
-.faq-item.open .faq-chev{transform:rotate(180deg)}
-.faq-a p{padding:0 20px 18px;font-size:.8125rem;color:var(--slate600);line-height:1.7}
-.contact-grid{display:grid;gap:24px;align-items:stretch}
-.contact-grid.no-map{max-width:48rem;margin:0 auto}
-.contact-card{background:#fff;padding:24px;border-radius:1rem;border:1px solid var(--slate200);box-shadow:0 4px 6px -1px rgba(0,0,0,.08);display:flex;flex-direction:column}
-.contact-card .sec-head{margin-bottom:20px}
-.info{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--slate100)}
-.info:last-of-type{border-bottom:0}
-.info h3{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--brand700);margin-bottom:3px;font-family:'Plus Jakarta Sans'}
-.info p{font-size:.875rem;color:var(--slate700);line-height:1.6;overflow-wrap:anywhere}
-.contact-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:20px;margin-top:auto}
-.contact-actions .btn{padding:.75rem .5rem;font-size:.8125rem}
-.map-card{border-radius:1rem;overflow:hidden;box-shadow:0 4px 6px -1px rgba(0,0,0,.08);border:1px solid var(--slate200);background:#fff;display:flex;flex-direction:column;min-height:340px}
-.map-head{background:var(--navy900);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.8125rem;font-weight:700}
-.map-head a{font-size:.75rem;color:var(--brand300);flex:0 0 auto}
-.map-card iframe{width:100%;flex:1;min-height:300px;border:0}
-footer{background:var(--navy950);color:#94a3b8;padding-top:3rem;padding-bottom:6rem;border-top:1px solid var(--navy900)}
-.footer-grid{display:grid;gap:32px;padding-bottom:40px;border-bottom:1px solid var(--navy900)}
-footer h4{color:#fff;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;font-family:'Plus Jakarta Sans'}
-footer p,footer li{font-size:.8125rem;line-height:1.7}
-footer ul{list-style:none;display:flex;flex-direction:column;gap:6px}
-footer a:hover{color:#fff}
-.footer-brand .logo-text strong{color:#fff}
-.footer-stars{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:.8125rem;font-weight:700;color:#e2e8f0}
-.footer-bottom{padding-top:24px;display:flex;flex-direction:column;gap:8px;font-size:11px;color:#64748b;text-align:center}
-.sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;gap:8px;max-width:calc(100vw - 24px);margin:0 auto;padding:8px;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border:1px solid rgba(226,232,240,.9);border-radius:1rem;box-shadow:0 -4px 20px rgba(0,0,0,.1)}
-.sticky-cta a{flex:1 1 0%;width:0;min-width:0;overflow:hidden;padding:10px 2px;border-radius:.75rem;text-align:center;font-weight:700;font-size:.75rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .15s}
-.sticky-cta a:active{transform:scale(.95)}
-.sticky-cta .ic{width:17px;height:17px}
-.sc-call{background:var(--slate100);color:var(--slate800)}.sc-call .ic{color:var(--brand600)}
-.sc-wa{background:var(--emerald600);color:#fff;box-shadow:0 4px 6px -1px rgba(5,150,105,.25)}
-.sc-book{background:var(--brand600);color:#fff;box-shadow:0 4px 6px -1px rgba(2,110,200,.25)}
-.wa-float{display:none}
-.sheet{position:fixed;inset:0;z-index:60;visibility:hidden;display:flex;align-items:flex-end;justify-content:center}
-.sheet.open{visibility:visible}
-.sheet-bg{position:absolute;inset:0;background:rgba(6,10,20,.75);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s}
-.sheet.open .sheet-bg{opacity:1}
-.sheet-panel{position:relative;background:#fff;border-radius:1.5rem 1.5rem 0 0;width:100%;max-width:42rem;max-height:88dvh;overflow-y:auto;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 25px 50px -12px rgba(0,0,0,.3);transform:translateY(24px);opacity:0;transition:all .3s ease}
-.sheet.open .sheet-panel{transform:none;opacity:1}
-.sheet-grip{width:48px;height:6px;border-radius:999px;background:#cbd5e1;margin:0 auto 16px}
-.sheet-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:999px;background:var(--slate100);color:var(--slate700);display:grid;place-items:center}
-.sheet-panel h3{font-size:1.25rem;margin:10px 0 8px;padding-right:40px}
-.sheet-panel>p{font-size:.875rem;color:var(--slate600);line-height:1.7;margin-bottom:18px}
-.sheet-checks{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
-.sheet-checks li{list-style:none;display:flex;gap:10px;align-items:flex-start;font-size:.8125rem;color:var(--slate700);line-height:1.6}
-.sheet-actions{display:grid;gap:10px}
-:focus-visible{outline:3px solid var(--brand400);outline-offset:2px}
-@media (hover:hover){.ph:hover .ph-art{transform:scale(1.05)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-@media(min-width:400px){h1{font-size:2.25rem}.sec-head h2{font-size:1.875rem}.hero-art{height:20rem}}
-@media(min-width:640px){
- .wrap{padding-left:1.5rem;padding-right:1.5rem}
- .nav{height:5rem}header.scrolled .nav{height:4rem}
- .logo-tile{width:44px;height:44px}.logo-text strong{font-size:1.15rem}.logo-text small{font-size:11px}
- .hero{padding-top:3rem;padding-bottom:5rem}
- h1{font-size:3rem}.hero-lead{font-size:1rem}
- .hero-cta{flex-direction:row;justify-content:center;width:auto}.hero-cta .btn{width:auto;padding-top:1rem;padding-bottom:1rem}
- .trust{gap:16px}.trust-cell{background:transparent;border:0;padding:0}
- .trust-cell strong{font-size:.875rem}.trust-cell small{font-size:11px}
- .hero-art{height:26.25rem}
- .stats-band{padding:2.5rem 0}.stat strong{font-size:1.875rem}.stat-label{font-size:.875rem}
- section{padding:5rem 0}.sec-head{margin-bottom:3rem}.sec-head h2{font-size:2.25rem}.sec-head .sub{font-size:.9375rem}
- .checklist{grid-template-columns:repeat(2,1fr)}
- .about-art{height:24rem}
- .pills{margin-left:0;margin-right:0;padding-left:4px;padding-right:4px;justify-content:flex-start}
- .pill{font-size:.875rem}
- .svc-grid,.why-grid{grid-template-columns:repeat(2,1fr)}
- .svc{padding:24px}.why-card{padding:28px}
- .carousel{margin:0;padding-left:0;padding-right:0;gap:24px}
- .review-card{padding:24px}
- .gallery{grid-template-columns:repeat(3,1fr)}
- .form-2col{grid-template-columns:1fr 1fr}
- form.book-form{padding:32px}
- .sheet{align-items:center;padding:16px}
- .sheet-panel{border-radius:1.5rem;padding:32px}
- .sheet-grip{display:none}
- .sheet-actions{grid-template-columns:1fr 1fr}
- .footer-bottom{flex-direction:row;justify-content:space-between;text-align:left}
-}
-@media(min-width:768px){
- body{padding-bottom:0}
- .sticky-cta{display:none}
- footer{padding-bottom:3rem}
- .nav-actions{display:flex}
- .wa-float{display:grid;place-items:center;position:fixed;bottom:24px;right:24px;z-index:50;width:56px;height:56px;border-radius:999px;background:var(--emerald500);color:#fff;box-shadow:0 25px 50px -12px rgba(0,0,0,.3);transition:all .3s;animation:pulseGlow 2.5s infinite}
- .wa-float:hover{background:var(--emerald600);transform:scale(1.1)}
- .wa-float .ic{width:28px;height:28px}
- .wa-tip{position:absolute;right:64px;background:var(--navy900);color:#fff;font-size:.75rem;font-weight:600;padding:6px 12px;border-radius:.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.2);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
- .wa-float:hover .wa-tip{opacity:1}
- @keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}50%{box-shadow:0 0 0 12px rgba(37,211,102,0)}}
- .footer-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(min-width:1024px){
- .wrap{padding-left:2rem;padding-right:2rem}
- .nav-links{display:flex}.mobile-actions{display:none}
- .hero-grid{grid-template-columns:7fr 5fr;gap:2.5rem}
- .hero-copy{text-align:left;align-items:flex-start}
- .hero-cta{justify-content:flex-start}
- .trust{margin:0}
- .hero-visual{max-width:none;margin:0}
- h1{font-size:3.75rem}.hero-lead{font-size:1.125rem}
- .stats{grid-template-columns:repeat(4,1fr)}
- .stat{border-left:1px solid var(--navy800);padding-top:0}
- .stat:first-child{border-left:0}
- .about-grid{grid-template-columns:1fr 1fr;gap:3rem}
- .about-cta{flex-direction:row}.about-cta .btn{width:auto}
- .pills{justify-content:center}
- .svc-grid,.why-grid{grid-template-columns:repeat(3,1fr)}
- .reviews-head{flex-direction:row;justify-content:space-between;align-items:flex-end}
- .book-grid{grid-template-columns:5fr 7fr;gap:2rem}
- .contact-grid{grid-template-columns:5fr 7fr;gap:2rem}
- .contact-card{padding:32px;border-radius:1.5rem}
- .map-card{border-radius:1.5rem}
- .footer-grid{grid-template-columns:5fr 3fr 4fr}
-}
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#221016">
+<title>RD Wardrobe by Rajasi — Handcrafted premium sarees | Concept Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--c1:#221016;--c2:#c2556b;--c2d:#8c3549;--cream:#fdf3f4}
+*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;color:#1e293b;background:#fff;padding-bottom:96px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:16px;padding-right:16px}
+@media(min-width:640px){.wrap{padding-left:24px;padding-right:24px}}
+h1,h2,h3{font-family:Outfit,sans-serif;color:var(--c1);letter-spacing:-.02em;margin:0}
+a{text-decoration:none}button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a.btn,.waicon{transition:transform .15s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease,opacity .2s ease}
+button:active,a.btn:active,.waicon:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.demo{background:#0a1120;color:#fff;text-align:center;font-size:12px;font-weight:700;padding:8px 16px}
+.strip{background:var(--c1);color:#fff;text-align:center;font-size:12px;font-weight:700;letter-spacing:.04em;padding:8px 16px}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0;transition:box-shadow .3s ease}header.scrolled{box-shadow:0 8px 24px -12px rgba(0,0,0,.25)}
+.hbar{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;transition:padding .3s cubic-bezier(.22,1,.36,1)}header.scrolled .hbar{padding-top:7px;padding-bottom:7px}
+.logo{width:44px;height:44px;transition:width .3s cubic-bezier(.22,1,.36,1),height .3s cubic-bezier(.22,1,.36,1)}header.scrolled .logo{width:36px;height:36px}.logo{border-radius:12px;background:linear-gradient(135deg,var(--c2),var(--c1));color:#fff;display:grid;place-items:center;font-family:Outfit;font-weight:800;font-size:20px;flex:none}
+.hname{font-family:Outfit;font-weight:800;color:var(--c1);line-height:1.1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hsub{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spacer{flex:1}.cartbtn{position:relative;border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:10px 14px;font-weight:800;color:var(--c1);min-height:44px}
+.badge{position:absolute;top:-7px;right:-7px;background:var(--c2);color:#fff;font-size:11px;font-weight:800;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.hero{background:linear-gradient(180deg,var(--cream),#fff);padding-top:40px;padding-bottom:40px}
+.pill{display:inline-block;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;color:var(--c2d)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c2d);margin:16px 0 8px}
+h1{font-size:clamp(32px,7vw,56px);line-height:1.05;font-weight:800}h1 .acc{color:var(--c2)}
+.lead{color:#475569;line-height:1.7;max-width:640px}
+.ctas{display:grid;gap:12px;margin:22px 0}@media(min-width:640px){.ctas{grid-template-columns:1fr 1fr;max-width:560px}}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:15px 20px;font-weight:800;border:0;min-height:52px;text-align:center}
+.btn-p{background:var(--c2);color:#fff;box-shadow:0 10px 24px -8px var(--c2)}.btn-wa{background:#059669;color:#fff;box-shadow:0 10px 24px -8px rgba(5,150,105,.6)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 8px;font-size:12px;font-weight:800;color:var(--c1)}
+.show{margin-top:22px;border:6px solid #fff;border-radius:24px;box-shadow:0 24px 50px -18px rgba(0,0,0,.35);overflow:hidden;background:linear-gradient(135deg,var(--c2),var(--c1));color:#fff;position:relative;min-height:240px;display:flex;align-items:flex-end}
+.show .cap{transition:opacity .22s ease,transform .22s ease;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.55));width:100%}
+.show .cap small{letter-spacing:.14em;text-transform:uppercase;font-weight:800;font-size:11px}
+.show .cap div{font-family:Outfit;font-size:24px;font-weight:800}
+.ph{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;padding:7px 11px;border-radius:999px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.thumb{transition:border-color .2s ease,background-color .2s ease,transform .15s ease;border:2px solid #e2e8f0;background:#fff;border-radius:14px;padding:12px 8px;font-weight:800;color:var(--c1);min-height:52px;overflow:hidden;text-overflow:ellipsis}
+.thumb.active{border-color:var(--c2);background:var(--cream)}
+.stats{background:var(--c1);color:#fff;padding-top:28px;padding-bottom:28px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center}@media(min-width:800px){.sgrid{grid-template-columns:repeat(4,1fr)}}
+.sgrid b{font-family:Outfit;font-size:28px;display:block}.sgrid span{font-size:13px;font-weight:700}.sgrid small{display:block;color:#cbd5e1;margin-top:3px}
+section{padding-top:56px;padding-bottom:56px}.sec-head{text-align:center;max-width:720px;margin:0 auto 30px}
+.sec-head h2{font-size:clamp(26px,5vw,40px);font-weight:800}.sec-head h2 .acc{color:var(--c2)}.sec-head p{color:#64748b;line-height:1.7}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{transition:background-color .2s ease,color .2s ease,transform .15s ease;flex:none;border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:10px 16px;font-weight:800;color:var(--c1);min-height:44px}
+.tab.active{background:var(--c1);color:#fff}
+.searchrow{display:flex;gap:10px;align-items:center;margin:12px 0 20px}
+.search{flex:1;min-width:0;border:1px solid #e2e8f0;border-radius:12px;padding:13px 16px;font-size:16px}
+.count{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#64748b;white-space:nowrap}
+.grid{display:grid;gap:18px;transition:opacity .18s ease,transform .18s ease}.grid.filtering{opacity:.25;transform:translateY(6px)}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}@media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{transition:box-shadow .25s ease,transform .25s ease;border:1px solid #e2e8f0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.05);display:flex;flex-direction:column}
+.card .vis{height:170px;background:linear-gradient(135deg,var(--cream),var(--c2));position:relative;display:grid;place-items:center;color:#fff;font-family:Outfit;font-weight:800;font-size:22px;text-align:center;padding:16px}
+.cbadge{position:absolute;top:12px;left:12px;background:#fff;color:var(--c2d);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.cat{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c2d)}
+.card h3{font-size:20px}.card p{color:#64748b;line-height:1.6;margin:0;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .15s ease;border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;color:var(--c1);min-height:38px}
+.chip.active{background:var(--c2);border-color:var(--c2);color:#fff}
+.price{font-family:Outfit;font-weight:800;color:var(--c1);font-size:17px}
+.card .acts{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:auto}
+.add{background:var(--c1);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:800;min-height:48px}
+.waicon{width:48px;border-radius:12px;background:#059669;color:#fff;display:grid;place-items:center;font-weight:800}
+.quick{width:100%;background:var(--cream);color:var(--c2d);border:0;border-radius:12px;padding:11px;font-weight:800;min-height:44px}
+.bulk{background:var(--c1);color:#fff;border-radius:24px;padding:28px;text-align:center}.bulk h3{color:#fff;font-size:26px}.bulk p{color:#cbd5e1;line-height:1.7}
+.vs{display:grid;gap:14px}@media(min-width:800px){.vs{grid-template-columns:1fr 1fr}}
+.vs div{border:1px solid #e2e8f0;border-radius:18px;padding:20px}.vs ul{margin:10px 0 0;padding-left:20px;line-height:1.9;color:#475569}
+.why{display:grid;gap:14px}@media(min-width:700px){.why{grid-template-columns:1fr 1fr}}@media(min-width:1024px){.why{grid-template-columns:repeat(3,1fr)}}
+.why div{border:1px solid #e2e8f0;border-radius:18px;padding:20px}.why p{color:#64748b;line-height:1.6}
+details{border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;margin-bottom:10px;background:#fff}
+summary{font-weight:800;color:var(--c1);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;flex:none;border-right:2.5px solid var(--c2);border-bottom:2.5px solid var(--c2);transform:rotate(45deg);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+details[open] summary::after{transform:rotate(225deg)}
+details p{color:#64748b;line-height:1.7}
+details[open] p{animation:faqIn .35s cubic-bezier(.22,1,.36,1)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.info{border:1px solid #e2e8f0;border-radius:18px;padding:20px;display:grid;gap:12px}
+.info div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #f1f5f9;padding-bottom:10px}
+iframe.map{width:100%;height:300px;border:0;border-radius:18px;margin-top:16px}
+footer{background:#060a14;color:#cbd5e1;padding-top:40px;padding-bottom:40px}footer h3{color:#fff}
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px);z-index:50;display:flex;gap:8px;background:rgba(255,255,255,.96);border:1px solid #e2e8f0;border-radius:18px;padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.sticky a,.sticky button{flex:1 1 0%;width:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;border-radius:12px;padding:12px 6px;font-weight:800;text-align:center;font-size:14px;position:relative}
+.s-call{background:#f1f5f9;color:var(--c1)}.s-wa{background:#059669;color:#fff}.s-cart{background:var(--c2);color:#fff}
+.overlay{position:fixed;inset:0;background:rgba(6,10,20,.55);backdrop-filter:blur(3px);z-index:60;opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s linear .32s}
+.overlay.open{opacity:1;visibility:visible;transition:opacity .32s ease}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-radius:26px 26px 0 0;max-height:92dvh;display:flex;flex-direction:column;visibility:hidden;transform:translateY(105%);transition:transform .42s cubic-bezier(.22,1,.36,1),visibility 0s linear .42s;box-shadow:0 -18px 50px rgba(0,0,0,.28);will-change:transform}
+.sheet.open{visibility:visible;transform:none;transition:transform .42s cubic-bezier(.22,1,.36,1)}
+.sheet.dragging{transition:none}
+@media(min-width:700px){.sheet{left:auto;width:470px;top:0;border-radius:0;max-height:none;transform:translateX(105%)}.sheet.open{transform:none}}
+.sheet-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 22px 18px;overscroll-behavior:contain}
+.handle{width:46px;height:5px;background:#cbd5e1;border-radius:99px;margin:12px auto 6px;flex:none;touch-action:none;cursor:grab}
+.sheet-head{display:flex;align-items:flex-start;gap:12px;padding:6px 22px 0}
+.sheet-head h2{flex:1;min-width:0;font-size:26px}
+.x{flex:none;border:0;background:#f1f5f9;width:40px;height:40px;border-radius:12px;font-weight:800;font-size:18px;color:#334155}
+.ship-note{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin:14px 22px 4px;font-size:13.5px;line-height:1.55;color:#475569}
+.ship-note b{color:var(--c1)}
+.ship-bar{height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:8px}
+.ship-bar i{display:block;height:100%;background:#059669;border-radius:99px;transition:width .5s cubic-bezier(.22,1,.36,1)}
+.citem{display:flex;gap:12px;align-items:center;border:1px solid #e2e8f0;border-radius:16px;padding:12px;margin-bottom:10px;background:#fff;animation:itemIn .35s cubic-bezier(.22,1,.36,1)}
+@keyframes itemIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.citem.leaving{opacity:0;transform:translateX(24px);transition:opacity .25s ease,transform .25s ease}
+.cthumb{width:54px;height:54px;flex:none;border-radius:14px;background:linear-gradient(135deg,var(--c2),var(--c1));color:#fff;display:grid;place-items:center;font-family:Outfit;font-weight:800;font-size:19px;position:relative}
+.cthumb small{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:7.5px;font-weight:800;letter-spacing:.08em;opacity:.85}
+.citem .grow{flex:1;min-width:0}.citem .grow strong{color:var(--c1);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cvar{display:inline-block;margin-top:3px;background:var(--cream);color:var(--c2d);font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
+.cprice{display:block;margin-top:4px;font-size:13px;color:#64748b;font-weight:700}
+.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty button{width:38px;height:38px;border-radius:11px;border:1px solid #e2e8f0;background:#fff;font-weight:800;font-size:17px;color:var(--c1)}
+.qty .qn{min-width:22px;text-align:center;font-weight:800;color:var(--c1)}
+.qty .qn.pop{animation:pop .3s cubic-bezier(.22,1,.36,1)}
+@keyframes pop{40%{transform:scale(1.45);color:var(--c2)}}
+.remove{flex:none;border:0;background:transparent;color:#94a3b8;font-size:12px;font-weight:800;padding:8px 2px;text-decoration:underline}
+.empty-cart{text-align:center;padding:28px 10px;color:#64748b}
+.empty-cart .big{font-family:Outfit;font-weight:800;color:var(--c1);font-size:19px;margin-bottom:6px}
+.summary{border-top:1px dashed #cbd5e1;margin-top:14px;padding-top:14px;display:grid;gap:6px}
+.summary .row{display:flex;justify-content:space-between;gap:14px;font-size:14px;color:#475569}
+.summary .row.total{font-family:Outfit;font-size:18px;font-weight:800;color:var(--c1)}
+.flabel{display:block;font-size:13px;font-weight:800;color:var(--c1);margin:14px 0 6px}
+input.f,textarea.f{width:100%;border:1.5px solid #e2e8f0;border-radius:12px;padding:13px 14px;font-size:16px;background:#fff;transition:border-color .2s ease,box-shadow .2s ease;font-family:inherit}
+input.f:focus,textarea.f:focus{outline:none;border-color:var(--c2);box-shadow:0 0 0 4px var(--cream)}
+input.f.err{border-color:#dc2626;box-shadow:0 0 0 4px #fef2f2;animation:shake .35s ease}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sheet-foot{flex:none;padding:14px 22px calc(14px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #e2e8f0;box-shadow:0 -10px 28px rgba(0,0,0,.07)}
+.sheet-foot .btn{width:100%}
+.sheet-foot small{display:block;text-align:center;color:#94a3b8;margin-top:8px;font-size:12px}
+.toast{position:fixed;left:16px;right:16px;margin-inline:auto;width:fit-content;max-width:min(420px,calc(100vw - 32px));height:auto;min-height:0;max-height:72px;overflow:hidden;display:flex;align-items:center;justify-content:center;transform:translateY(16px);opacity:0;visibility:hidden;pointer-events:none;bottom:calc(104px + env(safe-area-inset-bottom));z-index:70;background:var(--c1);color:#fff;padding:12px 18px;border:0;border-radius:16px;font-weight:700;font-size:14px;line-height:1.35;text-align:center;white-space:normal;overflow-wrap:break-word;box-shadow:0 14px 34px rgba(0,0,0,.28);transition:opacity .3s ease,transform .35s cubic-bezier(.22,1,.36,1),visibility 0s linear .35s}
+.toast.show{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .3s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+.badge.pop,.s-cart b.pop{animation:badgePop .45s cubic-bezier(.22,1,.36,1)}
+@keyframes badgePop{35%{transform:scale(1.55)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
-<div class="demo-bar">Concept demo website — <b>not the official website</b> of RD Wardrobe by Rajasi. Made to show what's possible.</div>
-<header id="siteHeader"><div class="wrap nav">
-<a class="logo" href="#home"><span class="logo-tile">R</span>
-<span class="logo-text"><strong>RD Wardrobe by Rajasi <span></span></strong><small>Handcrafted premium sarees</small></span></a>
-<nav class="nav-links"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#why">Why Us</a><a href="#gallery">Gallery</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
-<div class="nav-actions"><a class="btn btn-wa-outline" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%2C%20I%20saw%20a%20saree%20I%20like.%20I%27ll%20share%20the%20screenshot."><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.3C10.5 16.3 7.7 13.5 7.2 9c-.2-1.5.8-2.7 2.3-3l1 2.5z"/></svg>WhatsApp</a>
-<a class="btn btn-brand" href="#book"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Order on WhatsApp</a></div>
-<div class="mobile-actions"><a class="btn btn-brand book-pill" href="#book"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Order</a>
-<button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-</div></header>
-<div class="drawer" id="drawer" aria-hidden="true">
-<div class="drawer-bg" data-close-drawer></div>
-<nav class="drawer-panel" aria-label="Menu">
-<div class="drawer-head"><div class="drawer-head-row">
-<a class="logo" href="#home"><span class="logo-tile">R</span>
-<span class="logo-text"><strong>RD Wardrobe by Rajasi</strong><small>Kolkata</small></span></a>
-<button type="button" class="drawer-close" data-close-drawer aria-label="Close menu">&times;</button></div>
-</div>
-<div class="drawer-links"><a class="dlink" href="#home"><span class="dlink-l"><span style="color:#1d4ed8"><svg class="ic-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>Home</span><span class=dlink-chev>&rsaquo;</span></a>
-<a class="dlink" href="#about"><span class="dlink-l"><span style="color:#0f766e"><svg class="ic-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>About</span><span class=dlink-chev>&rsaquo;</span></a>
-<a class="dlink" href="#services"><span class="dlink-l"><span style="color:#b45309"><svg class="ic-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Services</span><span class=dlink-badge>6 services</span></a>
-<a class="dlink" href="#why"><span class="dlink-l"><span style="color:#7e22ce"><svg class="ic-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.8l.9-5L4.8 9.3l5-.7z"/></svg></span>Why choose us</span><span class=dlink-chev>&rsaquo;</span></a>
-<a class="dlink" href="#gallery"><span class="dlink-l"><span style="color:#be123c"><svg class="ic-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span>Photo tour</span><span class=dlink-chev>&rsaquo;</span></a>
-<a class="dlink" href="#book"><span class="dlink-l"><span style="color:#4338ca"><svg class="ic-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span>Place an order</span><span class=dlink-chev>&rsaquo;</span></a>
-<a class="dlink" href="#faq"><span class="dlink-l"><span style="color:#0e7490"><svg class="ic-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span>FAQs</span><span class=dlink-chev>&rsaquo;</span></a>
-<a class="dlink" href="#contact"><span class="dlink-l"><span style="color:#047857"><svg class="ic-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>Contact</span><span class=dlink-chev>&rsaquo;</span></a></div>
-<div class="drawer-foot"><div class="drawer-foot-grid">
-<a class="btn btn-outline" href="tel:+919002922441"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
-<a class="btn btn-wa" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%2C%20I%20saw%20a%20saree%20I%20like.%20I%27ll%20share%20the%20screenshot."><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.3C10.5 16.3 7.7 13.5 7.2 9c-.2-1.5.8-2.7 2.3-3l1 2.5z"/></svg>WhatsApp</a></div>
-<a class="btn btn-brand btn-block" href="#book" data-close-drawer><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Order on WhatsApp</a></div>
-</nav></div>
-<main>
-<section class="hero" id="home" style="padding-top:1.5rem">
-<div class="blob blob-1"></div><div class="blob blob-2"></div>
-<div class="wrap hero-grid">
-<div class="hero-copy">
-<p class="loc-pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Handcrafted premium sarees</span><span class="dot">&bull;</span><span class="loc-city">Kolkata · Pan-India delivery</span></p>
-<h1><span class="accent-grad">Handcrafted sarees</span> by Rajasi, delivered across India</h1>
-<p class="hero-lead">RD Wardrobe by Rajasi creates handcrafted premium sarees — tissue silk, Vichitra silk and designer-inspired pieces in limited numbers — with pan-India delivery from Kolkata. Send a screenshot on WhatsApp to reserve your piece.</p>
-<div class="hero-cta"><a class="btn btn-brand" href="#book"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Order on WhatsApp</a>
-<a class="btn btn-wa-outline" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%2C%20I%20saw%20a%20saree%20I%20like.%20I%27ll%20share%20the%20screenshot."><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.3C10.5 16.3 7.7 13.5 7.2 9c-.2-1.5.8-2.7 2.3-3l1 2.5z"/></svg>WhatsApp us</a></div>
-<div class="trust"><div class="trust-cell"><strong class="tc-brand">Pan-India delivery</strong></div><div class="trust-cell"><strong class="tc-brand">Handcrafted sarees</strong></div><div class="trust-cell"><strong class="tc-brand">Limited pieces</strong></div></div>
-</div>
-<div class="hero-visual"><div class="hero-glow"></div>
-<div class="hero-frame"><div class="hero-art"><svg class="ic-hero" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-<span class="hero-art-tag">Your photo here</span>
-<div class="hero-cap"><span class="cap-badge">Premium sarees, pan-India delivery</span>
-<strong>RD Wardrobe by Rajasi &middot; Kolkata</strong></div></div></div>
-</div>
+<div class="demo">Unofficial concept demo by BizGuides — not the official website of RD Wardrobe by Rajasi</div>
+<div class="strip">Pan-India delivery (based in Kolkata) · Order on WhatsApp +91 90029 22441</div>
+<header id="siteHeader"><div class="wrap hbar"><div class="logo">R</div>
+<div style="min-width:0"><div class="hname">RD Wardrobe by Rajasi</div><div class="hsub">Handcrafted premium sarees</div></div>
+<div class="spacer"></div><button class="cartbtn" onclick="openCart()">Cart<span class="badge" id="cartBadge">0</span></button></div></header>
+<div class="hero"><div class="wrap"><span class="pill">Kolkata · Pan-India delivery</span>
+<div class="eyebrow">Handcrafted premium sarees</div><h1><span class="acc">Handcrafted sarees</span> by Rajasi, delivered across India</h1><p class="lead">RD Wardrobe by Rajasi creates handcrafted premium sarees — tissue silk, Vichitra silk and designer-inspired pieces in limited numbers — with pan-India delivery from Kolkata. Send a screenshot on WhatsApp to reserve your piece.</p>
+<div class="ctas"><a class="btn btn-p" href="#store">Shop collections</a>
+<a class="btn btn-wa" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%20by%20Rajasi%2C%20I%20would%20like%20to%20order.%20I%20will%20share%20a%20screenshot%20of%20the%20design.">Order on WhatsApp</a></div>
+<div class="trust"><span>Pan-India delivery</span><span>Handcrafted sarees</span><span>Limited pieces</span></div>
+<div class="show"><span class="ph">YOUR PHOTO HERE</span><div class="cap"><small id="heroCat">Silk</small><div id="heroName">Tissue Silk Sarees</div><div id="heroPrice" style="font-size:16px">Price on WhatsApp</div></div></div>
+<div class="thumbs"><button class="thumb active" onclick="switchHero(0,this)">Tissue Silk Sarees</button><button class="thumb" onclick="switchHero(1,this)">Vichitra Silk Sarees</button><button class="thumb" onclick="switchHero(2,this)">Designer-Inspired Pieces</button></div></div></div>
+<div class="stats"><div class="wrap sgrid"><div><b>Pan-India</b><span>Delivery</span><small>Shipped to your city</small></div><div><b>Kolkata</b><span>Designed by Rajasi</span><small>Premium handcrafted sarees</small></div><div><b>Limited</b><span>Handcrafted pieces</span><small>Reserve before it sells out</small></div><div><b>10k</b><span>Instagram followers</span><small>Growing saree community</small></div></div></div>
+<section id="store"><div class="wrap"><div class="sec-head"><span class="pill">Our sarees</span>
+<h2>Premium sarees, <span class="acc">limited pieces</span></h2><p>Browse the collections, add to cart, then order on WhatsApp. Prices confirmed in chat.</p></div>
+<div class="tabs"><button class="tab active" onclick="filterCat(this,'All')">All</button><button class="tab" onclick="filterCat(this,'Limited')">Limited</button><button class="tab" onclick="filterCat(this,'Occasion')">Occasion</button><button class="tab" onclick="filterCat(this,'Silk')">Silk</button></div>
+<div class="searchrow"><input class="search" id="search" type="search" placeholder="Search collections" oninput="applyFilter()"><span class="count" id="count"></span></div>
+<div class="grid" id="grid"><article class="card" data-cat="Silk" data-search="tissue silk sarees silk cosmos tissue silk with thread work, beads and sequins.">
+        <div class="vis">Tissue Silk Sarees<span class="ph">YOUR PHOTO HERE</span></div>
+        <div class="body"><span class="cat">Silk</span><h3>Tissue Silk Sarees</h3><p>Cosmos tissue silk with thread work, beads and sequins.</p>
+        <div class="chips"><button class="chip active" onclick="pickVar(this)">Screenshot design</button><button class="chip" onclick="pickVar(this)">Check availability</button><button class="chip" onclick="pickVar(this)">Pan-India delivery</button></div><div class="price">Price on WhatsApp</div>
+        <button class="quick" onclick="quickView(0)">Quick view</button>
+        <div class="acts"><button class="add" onclick="addToCart(0,this)">Add to cart</button>
+        <a class="waicon" aria-label="Order Tissue Silk Sarees via WhatsApp" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%20by%20Rajasi%2C%20I%20am%20interested%20in%20Tissue%20Silk%20Sarees.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article><article class="card" data-cat="Silk" data-search="vichitra silk sarees silk premium vichitra silk designs by rajasi.">
+        <div class="vis">Vichitra Silk Sarees<span class="ph">YOUR PHOTO HERE</span></div>
+        <div class="body"><span class="cat">Silk</span><h3>Vichitra Silk Sarees</h3><p>Premium Vichitra silk designs by Rajasi.</p>
+        <div class="chips"><button class="chip active" onclick="pickVar(this)">Screenshot design</button><button class="chip" onclick="pickVar(this)">Check availability</button><button class="chip" onclick="pickVar(this)">Pan-India delivery</button></div><div class="price">Price on WhatsApp</div>
+        <button class="quick" onclick="quickView(1)">Quick view</button>
+        <div class="acts"><button class="add" onclick="addToCart(1,this)">Add to cart</button>
+        <a class="waicon" aria-label="Order Vichitra Silk Sarees via WhatsApp" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%20by%20Rajasi%2C%20I%20am%20interested%20in%20Vichitra%20Silk%20Sarees.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article><article class="card" data-cat="Limited" data-search="designer-inspired pieces limited limited handcrafted pieces inspired by designer styles.">
+        <div class="vis">Designer-Inspired Pieces<span class="ph">YOUR PHOTO HERE</span><span class="cbadge">Limited</span></div>
+        <div class="body"><span class="cat">Limited</span><h3>Designer-Inspired Pieces</h3><p>Limited handcrafted pieces inspired by designer styles.</p>
+        <div class="chips"><button class="chip active" onclick="pickVar(this)">Screenshot design</button><button class="chip" onclick="pickVar(this)">Check availability</button><button class="chip" onclick="pickVar(this)">Pan-India delivery</button></div><div class="price">Price on WhatsApp</div>
+        <button class="quick" onclick="quickView(2)">Quick view</button>
+        <div class="acts"><button class="add" onclick="addToCart(2,this)">Add to cart</button>
+        <a class="waicon" aria-label="Order Designer-Inspired Pieces via WhatsApp" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%20by%20Rajasi%2C%20I%20am%20interested%20in%20Designer-Inspired%20Pieces.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article><article class="card" data-cat="Occasion" data-search="festive sarees occasion rich handcrafted sarees for festivals and celebrations.">
+        <div class="vis">Festive Sarees<span class="ph">YOUR PHOTO HERE</span></div>
+        <div class="body"><span class="cat">Occasion</span><h3>Festive Sarees</h3><p>Rich handcrafted sarees for festivals and celebrations.</p>
+        <div class="chips"><button class="chip active" onclick="pickVar(this)">Screenshot design</button><button class="chip" onclick="pickVar(this)">Check availability</button><button class="chip" onclick="pickVar(this)">Pan-India delivery</button></div><div class="price">Price on WhatsApp</div>
+        <button class="quick" onclick="quickView(3)">Quick view</button>
+        <div class="acts"><button class="add" onclick="addToCart(3,this)">Add to cart</button>
+        <a class="waicon" aria-label="Order Festive Sarees via WhatsApp" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%20by%20Rajasi%2C%20I%20am%20interested%20in%20Festive%20Sarees.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article><article class="card" data-cat="Occasion" data-search="wedding guest sarees occasion elegant sarees for weddings and receptions.">
+        <div class="vis">Wedding Guest Sarees<span class="ph">YOUR PHOTO HERE</span></div>
+        <div class="body"><span class="cat">Occasion</span><h3>Wedding Guest Sarees</h3><p>Elegant sarees for weddings and receptions.</p>
+        <div class="chips"><button class="chip active" onclick="pickVar(this)">Screenshot design</button><button class="chip" onclick="pickVar(this)">Check availability</button><button class="chip" onclick="pickVar(this)">Pan-India delivery</button></div><div class="price">Price on WhatsApp</div>
+        <button class="quick" onclick="quickView(4)">Quick view</button>
+        <div class="acts"><button class="add" onclick="addToCart(4,this)">Add to cart</button>
+        <a class="waicon" aria-label="Order Wedding Guest Sarees via WhatsApp" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%20by%20Rajasi%2C%20I%20am%20interested%20in%20Wedding%20Guest%20Sarees.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article><article class="card" data-cat="Limited" data-search="new arrivals limited fresh handcrafted designs as they are created.">
+        <div class="vis">New Arrivals<span class="ph">YOUR PHOTO HERE</span><span class="cbadge">Limited</span></div>
+        <div class="body"><span class="cat">Limited</span><h3>New Arrivals</h3><p>Fresh handcrafted designs as they are created.</p>
+        <div class="chips"><button class="chip active" onclick="pickVar(this)">Screenshot design</button><button class="chip" onclick="pickVar(this)">Check availability</button><button class="chip" onclick="pickVar(this)">Pan-India delivery</button></div><div class="price">Price on WhatsApp</div>
+        <button class="quick" onclick="quickView(5)">Quick view</button>
+        <div class="acts"><button class="add" onclick="addToCart(5,this)">Add to cart</button>
+        <a class="waicon" aria-label="Order New Arrivals via WhatsApp" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%20by%20Rajasi%2C%20I%20am%20interested%20in%20New%20Arrivals.%20Please%20share%20price%20and%20availability.">WA</a></div></div></article></div>
+<p id="empty" style="display:none;text-align:center;color:#64748b">No collections match. <button class="chip" onclick="resetFilter()">Reset filters</button></p>
+<div class="bulk" style="margin-top:28px"><h3>Limited pieces — reserve early</h3><p>Handcrafted pieces are made in limited numbers. Screenshot your pick and WhatsApp it to reserve before it sells out.</p>
+<a class="btn btn-wa" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%20by%20Rajasi%2C%20I%20have%20a%20wholesale/bulk%20enquiry.">Ask on WhatsApp</a></div>
 </div></section>
-<div class="stats-band"><div class="wrap"><div class="stats"><div class="stat"><strong style="color:#fbbf24">Pan-India</strong><span class="stat-label">Delivery</span><span class=stat-sub>Shipped to your city</span></div><div class="stat"><strong style="color:#38a9f8">Kolkata</strong><span class="stat-label">Designed by Rajasi</span><span class=stat-sub>Premium handcrafted sarees</span></div><div class="stat"><strong style="color:#2dd4bf">Limited</strong><span class="stat-label">Handcrafted pieces</span><span class=stat-sub>Reserve before it sells out</span></div><div class="stat"><strong style="color:#34d399">10k</strong><span class="stat-label">Instagram followers</span><span class=stat-sub>Growing saree community</span></div></div></div></div>
-<section class="sec-white" id="about"><div class="wrap">
-<div class="about-grid">
-<div class="about-visual"><div class="about-frame"><div class="about-art"><svg class="ic-hero" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg>
-<span class="hero-art-tag">Your photo here</span>
-<div class="about-cap"><small>Handcrafted premium sarees</small>
-<strong>RD Wardrobe by Rajasi &middot; Kolkata</strong></div></div></div></div>
-<div class="about-copy">
-<div class="sec-head left"><p class="eyebrow">About the label</p><h2>Handcrafted sarees, <span class="accent">made in Kolkata</span></h2><p class="sub">Tissue silk, Vichitra silk and designer-inspired pieces by Rajasi.</p></div>
-<p class="body">RD Wardrobe by Rajasi creates handcrafted premium sarees — tissue silk, Vichitra silk and designer-inspired pieces in limited numbers — with pan-India delivery from Kolkata. Send a screenshot on WhatsApp to reserve your piece.</p>
-<div class="checklist"><div class="mini"><span class="check" style="background:#eff6ff;color:#1d4ed8"><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div><h4>Handcrafted in Kolkata</h4><p>Premium sarees designed by Rajasi, finished by hand.</p></div></div>
-<div class="mini"><span class="check" style="background:#f0fdfa;color:#0f766e"><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div><h4>Limited pieces</h4><p>Many designs are limited — message early to reserve yours.</p></div></div>
-<div class="mini"><span class="check" style="background:#fffbeb;color:#b45309"><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div><h4>Pan-India delivery</h4><p>Your saree ships from Kolkata to your address anywhere in India.</p></div></div>
-<div class="mini"><span class="check" style="background:#faf5ff;color:#7e22ce"><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div><h4>Screenshot ordering</h4><p>Send the saree screenshot on WhatsApp; availability confirmed in chat.</p></div></div></div>
-<div class="about-cta"><a class="btn btn-brand" href="#book">Order on WhatsApp</a>
-<a class="btn btn-slate" href="#gallery">See photo tour</a></div>
+<section style="background:#f8fafc"><div class="wrap"><div class="sec-head"><span class="pill">The difference</span>
+<h2>Ordering the <span class="acc">easy way</span></h2></div>
+<div class="vs"><div><h3>Usual way</h3><ul><li>Prices only after long WhatsApp threads</li><li>Designs scattered across posts</li><li>Only local customers can buy</li></ul></div><div><h3>RD Wardrobe by Rajasi</h3><ul><li>Pick a collection — price confirmed in WhatsApp before you pay</li><li>All collections in one shareable link</li><li>Pan-India delivery from Kolkata</li></ul></div></div></div></section>
+<section><div class="wrap"><div class="sec-head"><span class="pill">Why choose us</span>
+<h2>Why saree lovers choose <span class="acc">RD Wardrobe</span></h2><p>Verified details from the label&#x27;s public profile.</p></div>
+<div class="why"><div><h3>Truly handcrafted</h3><p>Designed by Rajasi and finished by hand in Kolkata.</p></div><div><h3>Limited, not mass-made</h3><p>Small numbers per design, so your saree stays special.</p></div><div><h3>Pan-India delivery</h3><p>Order from anywhere in India, delivered to your door.</p></div><div><h3>Price in chat first</h3><p>Screenshot, ask, confirm — then pay online.</p></div><div><h3>10k-strong community</h3><p>A growing Instagram following of saree lovers.</p></div><div><h3>Personal guidance</h3><p>Unsure about drape or colour? Ask Rajasi&#x27;s team on WhatsApp.</p></div></div></div></section>
+<section style="background:#f8fafc"><div class="wrap"><div class="sec-head"><span class="pill">Got questions?</span>
+<h2>Frequently asked <span class="acc">questions</span></h2><p>Ordering, delivery and payment — answered.</p></div><details><summary>How do I buy?</summary><p>Send a screenshot of the saree on WhatsApp — we confirm availability and share payment details.</p></details><details><summary>Do you deliver outside Kolkata?</summary><p>Yes, pan-India delivery.</p></details><details><summary>Is COD available?</summary><p>Payment is online — message us on WhatsApp and we&#x27;ll guide you through it.</p></details><details><summary>Are pieces limited?</summary><p>Yes, many designs are limited pieces, so message early to reserve yours.</p></details><details><summary>What are the prices?</summary><p>Prices vary by saree — send a screenshot on WhatsApp for the exact price.</p></details></div></section>
+<section id="contact"><div class="wrap"><div class="sec-head"><span class="pill">Contact</span>
+<h2>Message <span class="acc">the label</span></h2><p>WhatsApp and Instagram in one place.</p></div>
+<div class="info"><div><strong>Service area</strong><span>Pan-India delivery (based in Kolkata)</span></div><div><strong>Instagram</strong><span>@_rd_wardrobe_</span></div><div><strong>Delivery</strong><span>Pan India</span></div></div></div></section>
+<footer><div class="wrap"><h3>RD Wardrobe by Rajasi</h3><p>Handcrafted premium sarees · Kolkata</p>
+<p>Concept demo by BizGuides. Prices and availability confirmed by the business on WhatsApp.</p></div></footer>
+<nav class="sticky"><a class="s-call" href="tel:+919002922441">Call</a>
+<a class="s-wa" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%20by%20Rajasi%2C%20I%20would%20like%20to%20order.">WhatsApp</a>
+<button class="s-cart" onclick="openCart()">Cart <b id="cartBadge2">0</b></button></nav>
+<div class="overlay" id="overlay" onclick="closeSheets()"></div>
+<div class="sheet" id="quickSheet" role="dialog" aria-modal="true" aria-labelledby="qName"><div class="handle" data-drag></div>
+<div class="sheet-head"><div style="flex:1;min-width:0"><span class="cat" id="qCat"></span>
+<h2 id="qName" style="margin-top:6px"></h2></div>
+<button class="x" onclick="closeSheets()" aria-label="Close">×</button></div>
+<div class="sheet-scroll"><p id="qDetail" style="color:#64748b;line-height:1.7;margin:10px 0 14px"></p>
+<label class="flabel" style="margin-top:0">Choose option</label>
+<div class="chips" id="qChips"></div><p class="price" id="qPrice" style="margin:16px 0 4px"></p></div>
+<div class="sheet-foot"><button class="btn btn-p" id="qAdd">Add to cart</button>
+<small>Price and availability confirmed on WhatsApp.</small></div></div>
+<div class="sheet" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="handle" data-drag></div>
+<div class="sheet-head"><h2 id="cartTitle">Your cart</h2>
+<button class="x" onclick="closeSheets()" aria-label="Close">×</button></div>
+<div class="ship-note" id="shipNote"></div>
+<div class="sheet-scroll" id="cartScroll">
+<div id="cartList" style="margin-top:14px"></div>
+<div class="summary" id="cartSummary"></div>
+<div id="cartForm">
+<label class="flabel" for="cName">Your name *</label>
+<input class="f" id="cName" placeholder="e.g. Priya Sharma" autocomplete="name">
+<label class="flabel" for="cCity">City / delivery area</label>
+<input class="f" id="cCity" placeholder="e.g. Pune, Maharashtra" autocomplete="address-level2">
+<label class="flabel" for="cNote">Note for the shop</label>
+<textarea class="f" id="cNote" rows="2" placeholder="Size, colour — design screenshot will be shared in chat"></textarea>
 </div></div>
-</div></section>
-<section class="sec-slate" id="services"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">Our sarees</p><h2>Premium sarees, <span class="accent">limited pieces</span></h2><p class="sub">Tap a collection for details, then order on WhatsApp. Prices confirmed in chat.</p></div>
-<div class="pills" role="group" aria-label="Filter services"><button type="button" class="pill active" data-filter="All" aria-pressed="true">All</button><button type="button" class="pill" data-filter="Silk" aria-pressed="false">Silk</button><button type="button" class="pill" data-filter="Limited" aria-pressed="false">Limited</button><button type="button" class="pill" data-filter="Occasion" aria-pressed="false">Occasion</button></div>
-<div class="svc-grid"><article class="svc" data-cat="Silk"><div class="svc-top"><span class="chip" style="background:#eff6ff;color:#1d4ed8"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="cat-badge" style="background:#eff6ff;color:#1d4ed8">Silk</span></div><h3>Tissue Silk Sarees</h3><p class="svc-desc">Cosmos tissue silk with thread work, beads and sequins.</p><button type="button" class="details-btn" data-name="Tissue Silk Sarees" data-cat="Silk" data-detail="Screenshot the tissue silk saree you like and WhatsApp it to check availability and price — pieces are limited."><span>Learn details &amp; process</span><span aria-hidden="true">&rarr;</span></button></article>
-<article class="svc" data-cat="Silk"><div class="svc-top"><span class="chip" style="background:#f0fdfa;color:#0f766e"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="cat-badge" style="background:#f0fdfa;color:#0f766e">Silk</span></div><h3>Vichitra Silk Sarees</h3><p class="svc-desc">Premium Vichitra silk designs by Rajasi.</p><button type="button" class="details-btn" data-name="Vichitra Silk Sarees" data-cat="Silk" data-detail="Message us on WhatsApp for current Vichitra silk designs, colours and prices."><span>Learn details &amp; process</span><span aria-hidden="true">&rarr;</span></button></article>
-<article class="svc" data-cat="Limited"><div class="svc-top"><span class="chip" style="background:#fffbeb;color:#b45309"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span class="cat-badge" style="background:#fffbeb;color:#b45309">Limited</span></div><h3>Designer-Inspired Pieces</h3><p class="svc-desc">Limited handcrafted pieces inspired by designer styles.</p><button type="button" class="details-btn" data-name="Designer-Inspired Pieces" data-cat="Limited" data-detail="Designer-inspired pieces sell fast. Send a screenshot early to reserve yours."><span>Learn details &amp; process</span><span aria-hidden="true">&rarr;</span></button></article>
-<article class="svc" data-cat="Occasion"><div class="svc-top"><span class="chip" style="background:#faf5ff;color:#7e22ce"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="cat-badge" style="background:#faf5ff;color:#7e22ce">Occasion</span></div><h3>Festive Sarees</h3><p class="svc-desc">Rich handcrafted sarees for festivals and celebrations.</p><button type="button" class="details-btn" data-name="Festive Sarees" data-cat="Occasion" data-detail="Tell us your occasion on WhatsApp and we&#x27;ll suggest festive pieces in stock."><span>Learn details &amp; process</span><span aria-hidden="true">&rarr;</span></button></article>
-<article class="svc" data-cat="Occasion"><div class="svc-top"><span class="chip" style="background:#fff1f2;color:#be123c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="cat-badge" style="background:#fff1f2;color:#be123c">Occasion</span></div><h3>Wedding Guest Sarees</h3><p class="svc-desc">Elegant sarees for weddings and receptions.</p><button type="button" class="details-btn" data-name="Wedding Guest Sarees" data-cat="Occasion" data-detail="Share your wedding date and colour preference; we&#x27;ll confirm what&#x27;s available in time."><span>Learn details &amp; process</span><span aria-hidden="true">&rarr;</span></button></article>
-<article class="svc" data-cat="Limited"><div class="svc-top"><span class="chip" style="background:#eef2ff;color:#4338ca"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.8l.9-5L4.8 9.3l5-.7z"/></svg></span><span class="cat-badge" style="background:#eef2ff;color:#4338ca">Limited</span></div><h3>New Arrivals</h3><p class="svc-desc">Fresh handcrafted designs as they are created.</p><button type="button" class="details-btn" data-name="New Arrivals" data-cat="Limited" data-detail="New designs are posted on Instagram first — screenshot your pick and message us."><span>Learn details &amp; process</span><span aria-hidden="true">&rarr;</span></button></article></div>
-<div class="unsure"><div><h3>Not sure which saree suits your occasion?</h3>
-<p>Message us on WhatsApp with your occasion and budget and we&#x27;ll help you choose — availability confirmed before you pay.</p></div>
-<a class="btn btn-white" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%2C%20I%20saw%20a%20saree%20I%20like.%20I%27ll%20share%20the%20screenshot.">Ask on WhatsApp</a></div>
-</div></section>
-<section class="sec-white" id="why"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">Why choose us</p><h2>Why saree lovers choose <span class="accent">RD Wardrobe</span></h2><p class="sub">Verified details from the label&#x27;s public profile.</p></div>
-<div class="why-grid"><article class="why-card"><span class="chip" style="background:#eff6ff;color:#1d4ed8"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Truly handcrafted</h3><p>Designed by Rajasi and finished by hand in Kolkata.</p></article>
-<article class="why-card"><span class="chip" style="background:#f0fdfa;color:#0f766e"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><h3>Limited, not mass-made</h3><p>Small numbers per design, so your saree stays special.</p></article>
-<article class="why-card"><span class="chip" style="background:#fffbeb;color:#b45309"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><h3>Pan-India delivery</h3><p>Order from anywhere in India, delivered to your door.</p></article>
-<article class="why-card"><span class="chip" style="background:#faf5ff;color:#7e22ce"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><h3>Price in chat first</h3><p>Screenshot, ask, confirm — then pay online.</p></article>
-<article class="why-card"><span class="chip" style="background:#fff1f2;color:#be123c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.8l.9-5L4.8 9.3l5-.7z"/></svg></span><h3>10k-strong community</h3><p>A growing Instagram following of saree lovers.</p></article>
-<article class="why-card"><span class="chip" style="background:#eef2ff;color:#4338ca"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><h3>Personal guidance</h3><p>Unsure about drape or colour? Ask Rajasi&#x27;s team on WhatsApp.</p></article></div>
-</div></section>
-
-<section class="sec-white" id="gallery"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">Collections</p><h2>A look at the <span class="accent">sarees</span></h2><p class="sub">On the real website, these frames hold the label&#x27;s own saree photos.</p></div>
-<div class="pills" role="group" aria-label="Filter gallery"><button type="button" class="pill active" data-gfilter="All" aria-pressed="true">All</button><button type="button" class="pill" data-gfilter="Silk" aria-pressed="false">Silk</button><button type="button" class="pill" data-gfilter="Limited" aria-pressed="false">Limited</button></div>
-<div class="gallery"><button type="button" class="ph ph-0" data-gcat="Silk" data-label="Tissue silk" aria-label="Tissue silk — your photo here"><span class="ph-art"><svg class="ic-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="ph-cap"><span class="ph-cat">Silk</span><strong>Tissue silk</strong><small>Your photo here · Tap to view</small></span></button>
-<button type="button" class="ph ph-1" data-gcat="Silk" data-label="Vichitra silk" aria-label="Vichitra silk — your photo here"><span class="ph-art"><svg class="ic-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.8l.9-5L4.8 9.3l5-.7z"/></svg></span><span class="ph-cap"><span class="ph-cat">Silk</span><strong>Vichitra silk</strong><small>Your photo here · Tap to view</small></span></button>
-<button type="button" class="ph ph-2" data-gcat="Limited" data-label="Limited pieces" aria-label="Limited pieces — your photo here"><span class="ph-art"><svg class="ic-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><span class="ph-cap"><span class="ph-cat">Limited</span><strong>Limited pieces</strong><small>Your photo here · Tap to view</small></span></button>
-<button type="button" class="ph ph-3" data-gcat="Limited" data-label="New designs" aria-label="New designs — your photo here"><span class="ph-art"><svg class="ic-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span class="ph-cap"><span class="ph-cat">Limited</span><strong>New designs</strong><small>Your photo here · Tap to view</small></span></button></div>
-</div></section>
-<section class="sec-slate" id="book"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">Order request</p><h2>Reserve your <span class="accent">saree</span></h2><p class="sub">Fill this in and it opens WhatsApp with your order ready to send. We confirm availability.</p></div>
-<div class="book-grid">
-<div class="book-side">
-<div class="wa-card"><h3>Prefer instant WhatsApp?</h3>
-<p>Direct message for availability, prices or a quick question — fast reply, no form needed.</p>
-<a class="btn" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%2C%20I%20saw%20a%20saree%20I%20like.%20I%27ll%20share%20the%20screenshot."><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.3C10.5 16.3 7.7 13.5 7.2 9c-.2-1.5.8-2.7 2.3-3l1 2.5z"/></svg>Chat on WhatsApp</a></div>
-<div class="info-card"><span class="chip" style="background:#eef2ff;color:#4338ca"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><h3>Phone / WhatsApp</h3><p>+91 90029 22441</p></div></div>
-
-</div>
-<form class="book-form" id="bookForm" novalidate>
-<h3>Place your order</h3>
-<p>Enter your details below. We confirm availability, price and delivery on WhatsApp.</p>
-<div class="form-2col">
-<div class="field"><label for="fName">Full name *</label><input id="fName" type="text" autocomplete="name" placeholder="Your name" required></div>
-<div class="field"><label for="fPhone">Phone number *</label><input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Your mobile number" required></div>
-</div>
-<div class="form-2col">
-<div class="field"><label for="fDate">Needed by (date) *</label><input id="fDate" type="date" required></div>
-<div class="field"><label for="fSlot">Preferred contact time</label>
-<select id="fSlot"><option value="">No preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
-</div>
-<div class="field"><label for="fService">What are you ordering?</label>
-<select id="fService"><option value="">Not sure yet</option><option value="Tissue Silk Sarees">Tissue Silk Sarees</option><option value="Vichitra Silk Sarees">Vichitra Silk Sarees</option><option value="Designer-Inspired Pieces">Designer-Inspired Pieces</option><option value="Festive Sarees">Festive Sarees</option><option value="Wedding Guest Sarees">Wedding Guest Sarees</option><option value="New Arrivals">New Arrivals</option></select></div>
-<div class="field"><label for="fNote">Additional note (optional)</label><textarea id="fNote" placeholder="Size, colour, screenshot details or delivery city…"></textarea></div>
-<button type="submit" class="btn btn-brand btn-block" style="padding:.875rem 1.5rem">Send order on WhatsApp</button>
-<a class="btn btn-wa-outline btn-block" style="margin-top:10px" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%2C%20I%20saw%20a%20saree%20I%20like.%20I%27ll%20share%20the%20screenshot."><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.3C10.5 16.3 7.7 13.5 7.2 9c-.2-1.5.8-2.7 2.3-3l1 2.5z"/></svg>Instant order via WhatsApp</a>
-<p class="form-note">Submitting opens WhatsApp with your details filled in — just press Send there. Nothing is stored on this page. Availability and price are confirmed in the chat.</p>
-</form>
-</div>
-</div></section>
-<section class="sec-white" id="faq"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">Got questions?</p><h2>Frequently asked <span class="accent">questions</span></h2><p class="sub">Ordering, delivery and payment — answered.</p></div>
-<div class="faq-wrap"><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>How do I buy?</span><span class="faq-chev" aria-hidden="true">&#9662;</span></button><div class="faq-a" hidden><p>Send a screenshot of the saree on WhatsApp — we confirm availability and share payment details.</p></div></div>
-<div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>Do you deliver outside Kolkata?</span><span class="faq-chev" aria-hidden="true">&#9662;</span></button><div class="faq-a" hidden><p>Yes, pan-India delivery.</p></div></div>
-<div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>Is COD available?</span><span class="faq-chev" aria-hidden="true">&#9662;</span></button><div class="faq-a" hidden><p>Payment is online — message us on WhatsApp and we&#x27;ll guide you through it.</p></div></div>
-<div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>Are pieces limited?</span><span class="faq-chev" aria-hidden="true">&#9662;</span></button><div class="faq-a" hidden><p>Yes, many designs are limited pieces, so message early to reserve yours.</p></div></div>
-<div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>What are the prices?</span><span class="faq-chev" aria-hidden="true">&#9662;</span></button><div class="faq-a" hidden><p>Prices vary by saree — send a screenshot on WhatsApp for the exact price.</p></div></div></div>
-</div></section>
-<section class="sec-slate" id="contact"><div class="wrap">
-<div class="contact-grid no-map">
-<div class="contact-card">
-<div class="sec-head left"><p class="eyebrow">Contact</p><h2>Message <span class="accent">the label</span></h2><p class="sub">WhatsApp and Instagram in one place.</p></div>
-<div class="info"><span class="chip" style="background:#eff6ff;color:#1d4ed8"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><h3>Service area</h3><p>Pan-India delivery (based in Kolkata)</p></div></div>
-<div class="info"><span class="chip" style="background:#f0fdfa;color:#0f766e"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.8l.9-5L4.8 9.3l5-.7z"/></svg></span><div><h3>Instagram</h3><p>@_rd_wardrobe_</p></div></div>
-<div class="info"><span class="chip" style="background:#fffbeb;color:#b45309"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><div><h3>Delivery</h3><p>Pan India</p></div></div>
-<div class="contact-actions"><a class="btn btn-navy" href="tel:+919002922441">Call now</a><a class="btn btn-brand" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%2C%20I%20saw%20a%20saree%20I%20like.%20I%27ll%20share%20the%20screenshot.">Chat on WhatsApp</a></div>
-</div>
-
-</div>
-</div></section>
-</main>
-<footer><div class="wrap">
-<div class="footer-grid">
-<div class="footer-brand"><a class="logo" href="#home"><span class="logo-tile">R</span>
-<span class="logo-text"><strong>RD Wardrobe by Rajasi</strong><small>Kolkata</small></span></a>
-<p style="margin-top:14px">Handcrafted premium sarees. +91 90029 22441</p>
-
-</div>
-<div><h4>Quick navigation</h4><ul>
-<li><a href="#home">Home</a></li><li><a href="#about">About</a></li>
-<li><a href="#services">Services</a></li><li><a href="#why">Why choose us</a></li>
-<li><a href="#gallery">Photo tour</a></li><li><a href="#faq">FAQs</a></li>
-<li><a href="#contact">Contact</a></li></ul></div>
-<div><h4>Our services</h4><ul><li>Tissue Silk Sarees</li>
-<li>Vichitra Silk Sarees</li>
-<li>Designer-Inspired Pieces</li>
-<li>Festive Sarees</li>
-<li>Wedding Guest Sarees</li>
-<li>New Arrivals</li></ul></div>
-</div>
-<div class="footer-bottom"><p>Concept demo website — not the official website of RD Wardrobe by Rajasi.</p>
-<p>Details from public listings; confirm prices and availability on WhatsApp.</p></div>
-</div></footer>
-<div class="sticky-cta">
-<a class="sc-call" href="tel:+919002922441"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Call</span></a>
-<a class="sc-wa" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%2C%20I%20saw%20a%20saree%20I%20like.%20I%27ll%20share%20the%20screenshot."><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.3C10.5 16.3 7.7 13.5 7.2 9c-.2-1.5.8-2.7 2.3-3l1 2.5z"/></svg><span>WhatsApp</span></a>
-<a class="sc-book" href="#book"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>Order</span></a></div>
-<a class="wa-float" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%2C%20I%20saw%20a%20saree%20I%20like.%20I%27ll%20share%20the%20screenshot." aria-label="Chat on WhatsApp"><span class="wa-tip">Chat on WhatsApp</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.3C10.5 16.3 7.7 13.5 7.2 9c-.2-1.5.8-2.7 2.3-3l1 2.5z"/></svg></a>
-<div class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-<div class="sheet-bg" data-close-sheet></div>
-<div class="sheet-panel"><div class="sheet-grip"></div>
-<button type="button" class="sheet-close" data-close-sheet aria-label="Close">&times;</button>
-<span class="cat-badge" id="sheetCat" style="background:var(--brand50);color:var(--brand700)"></span>
-<h3 id="sheetTitle"></h3><p id="sheetDetail"></p>
-<ul class="sheet-checks">
-<li><span class="check" style="background:#eff6ff;color:#1d4ed8"><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>Availability confirmed on WhatsApp before you pay</li><li><span class="check" style="background:#f0fdfa;color:#0f766e"><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>Pan-India delivery from Kolkata</li><li><span class="check" style="background:#fffbeb;color:#b45309"><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>Limited pieces — reserve early</li></ul>
-<div class="sheet-actions">
-<a class="btn btn-navy" href="tel:+919002922441">Call now</a>
-<a class="btn btn-brand" id="sheetWa" href="https://wa.me/919002922441?text=Hi%20RD%20Wardrobe%2C%20I%20saw%20a%20saree%20I%20like.%20I%27ll%20share%20the%20screenshot.">Ask price on WhatsApp</a></div>
-</div></div>
+<div class="sheet-foot"><button class="btn btn-wa" id="checkoutBtn" onclick="checkout()">Send order on WhatsApp</button>
+<small>Nothing is charged here — the shop confirms price first.</small></div></div>
+<div class="toast" id="toast"></div>
 <script>
-(function(){
-var PHONE="919002922441", BIZ='RD Wardrobe by Rajasi', SHEET_MSG='Hi {biz}, I saw {name} on your demo page. Please share the price and availability.', FORM_MSG="Hi {biz}, I'd like to place an order.", WA_TEXT="Hi RD Wardrobe, I saw a saree I like. I'll share the screenshot.";
-var header=document.getElementById('siteHeader');
-addEventListener('scroll',function(){header.classList.toggle('scrolled',scrollY>10)},{passive:true});
-function wireFilter(attr,sel,catAttr){
-  var pills=document.querySelectorAll('['+attr+']');
-  pills.forEach(function(p){p.addEventListener('click',function(){
-    pills.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-pressed','false')});
-    p.classList.add('active');p.setAttribute('aria-pressed','true');
-    var f=p.getAttribute(attr);
-    document.querySelectorAll(sel).forEach(function(it){
-      it.hidden=!(f==='All'||it.getAttribute(catAttr)===f);
-    });
-  })});
-}
-wireFilter('data-filter','.svc','data-cat');
-wireFilter('data-gfilter','.ph','data-gcat');
-var drawer=document.getElementById('drawer'),menuBtn=document.getElementById('menuBtn');
-function setDrawer(open){
-  drawer.classList.toggle('open',open);
-  drawer.setAttribute('aria-hidden',open?'false':'true');
-  menuBtn.setAttribute('aria-expanded',open?'true':'false');
-  document.body.style.overflow=open?'hidden':'';
-}
-menuBtn.addEventListener('click',function(){setDrawer(true)});
-drawer.querySelectorAll('[data-close-drawer],a.dlink').forEach(function(el){
-  el.addEventListener('click',function(){setDrawer(false)});
-});
-var sheet=document.getElementById('sheet');
-function setSheet(open){
-  sheet.classList.toggle('open',open);
-  sheet.setAttribute('aria-hidden',open?'false':'true');
-  document.body.style.overflow=open?'hidden':'';
-}
-function openSheet(cat,title,detail,msg){
-  document.getElementById('sheetCat').textContent=cat;
-  document.getElementById('sheetTitle').textContent=title;
-  document.getElementById('sheetDetail').textContent=detail;
-  document.getElementById('sheetWa').href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
-  setSheet(true);
-}
-document.querySelectorAll('.details-btn').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    openSheet(btn.getAttribute('data-cat'),btn.getAttribute('data-name'),
-      btn.getAttribute('data-detail'),
-      SHEET_MSG.replace("{biz}",BIZ).replace("{name}",btn.getAttribute('data-name')));
-  });
-});
-document.querySelectorAll('.ph').forEach(function(ph){
-  ph.addEventListener('click',function(){
-    openSheet(ph.getAttribute('data-gcat'),ph.getAttribute('data-label'),
-      "On the real website, this frame shows the business's own photo. This demo uses a labelled placeholder instead of copying photos.",
-      WA_TEXT);
-  });
-});
-sheet.querySelectorAll('[data-close-sheet]').forEach(function(el){
-  el.addEventListener('click',function(){setSheet(false)});
-});
-document.addEventListener('keydown',function(ev){
-  if(ev.key==='Escape'){setSheet(false);setDrawer(false)}
-});
-document.querySelectorAll('.faq-item').forEach(function(item){
-  var q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
-  q.addEventListener('click',function(){
-    var open=item.classList.contains('open');
-    document.querySelectorAll('.faq-item.open').forEach(function(o){
-      o.classList.remove('open');o.querySelector('.faq-a').hidden=true;
-      o.querySelector('.faq-q').setAttribute('aria-expanded','false');
-    });
-    if(!open){item.classList.add('open');a.hidden=false;q.setAttribute('aria-expanded','true')}
-  });
-});
-var carousel=document.getElementById('carousel');
-if(carousel){
-  document.getElementById('prevCard').addEventListener('click',function(){carousel.scrollBy({left:-320,behavior:'smooth'})});
-  document.getElementById('nextCard').addEventListener('click',function(){carousel.scrollBy({left:320,behavior:'smooth'})});
-}
-var form=document.getElementById('bookForm'),dateInput=document.getElementById('fDate');
-if(dateInput)dateInput.min=new Date().toISOString().split('T')[0];
-form.addEventListener('submit',function(ev){
-  ev.preventDefault();
-  var name=document.getElementById('fName').value.trim();
-  var phone=document.getElementById('fPhone').value.trim();
-  if(!name||!phone||!dateInput.value){
-    alert('Please fill your name, phone number and date.');return;
-  }
-  var lines=[FORM_MSG.replace("{biz}",BIZ),
-    "Name: "+name,"Phone: "+phone,"Preferred date: "+dateInput.value];
-  var slot=document.getElementById('fSlot').value;
-  var service=document.getElementById('fService').value;
-  var note=document.getElementById('fNote').value.trim();
-  if(slot)lines.push("Preferred time: "+slot);
-  if(service)lines.push("Service: "+service);
-  if(note)lines.push("Note: "+note);
-  window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(lines.join("\n")),'_blank');
-});
-})();
-</script>
-</body></html>
+const PRODUCTS=[{"name": "Tissue Silk Sarees", "cat": "Silk", "desc": "Cosmos tissue silk with thread work, beads and sequins.", "detail": "Screenshot the tissue silk saree you like and WhatsApp it to check availability and price \u2014 pieces are limited.", "variants": ["Screenshot design", "Check availability", "Pan-India delivery"], "price": null}, {"name": "Vichitra Silk Sarees", "cat": "Silk", "desc": "Premium Vichitra silk designs by Rajasi.", "detail": "Message us on WhatsApp for current Vichitra silk designs, colours and prices.", "variants": ["Screenshot design", "Check availability", "Pan-India delivery"], "price": null}, {"name": "Designer-Inspired Pieces", "cat": "Limited", "desc": "Limited handcrafted pieces inspired by designer styles.", "detail": "Designer-inspired pieces sell fast. Send a screenshot early to reserve yours.", "variants": ["Screenshot design", "Check availability", "Pan-India delivery"], "price": null}, {"name": "Festive Sarees", "cat": "Occasion", "desc": "Rich handcrafted sarees for festivals and celebrations.", "detail": "Tell us your occasion on WhatsApp and we'll suggest festive pieces in stock.", "variants": ["Screenshot design", "Check availability", "Pan-India delivery"], "price": null}, {"name": "Wedding Guest Sarees", "cat": "Occasion", "desc": "Elegant sarees for weddings and receptions.", "detail": "Share your wedding date and colour preference; we'll confirm what's available in time.", "variants": ["Screenshot design", "Check availability", "Pan-India delivery"], "price": null}, {"name": "New Arrivals", "cat": "Limited", "desc": "Fresh handcrafted designs as they are created.", "detail": "New designs are posted on Instagram first \u2014 screenshot your pick and message us.", "variants": ["Screenshot design", "Check availability", "Pan-India delivery"], "price": null}],HERO=[{"name": "Tissue Silk Sarees", "cat": "Silk", "price": "Price on WhatsApp"}, {"name": "Vichitra Silk Sarees", "cat": "Silk", "price": "Price on WhatsApp"}, {"name": "Designer-Inspired Pieces", "cat": "Limited", "price": "Price on WhatsApp"}],PHONE="919002922441",BIZ="RD Wardrobe by Rajasi",CHANNEL="whatsapp",HANDLE="",CUR="\u20b9",CHWORD="WhatsApp";
+function fmtPrice(p){return typeof p==='number'?CUR+p.toLocaleString():p}
+let cart=[],activeCat="All",quickIdx=0;
+let toastTimer;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('scroll',()=>document.getElementById('siteHeader').classList.toggle('scrolled',scrollY>10),{passive:true});
+function popBadge(){['cartBadge','cartBadge2'].forEach(id=>{const e=document.getElementById(id);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')})}
+function switchHero(i,el){document.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));el.classList.add('active');
+ const cap=document.querySelector('.show .cap');const apply=()=>{document.getElementById('heroName').textContent=HERO[i].name;
+ document.getElementById('heroCat').textContent=HERO[i].cat;document.getElementById('heroPrice').textContent=HERO[i].price;};
+ if(REDUCED){apply();return}cap.style.opacity='0';cap.style.transform='translateY(8px)';
+ setTimeout(()=>{apply();cap.style.opacity='1';cap.style.transform='none'},220)}
+function pickVar(el){el.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
+function chosenVar(card){const a=card.querySelector('.chip.active');return a?a.textContent:''}
+function filterCat(el,c){activeCat=c;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');
+ const g=document.getElementById('grid');if(REDUCED){applyFilter();return}
+ g.classList.add('filtering');setTimeout(()=>{applyFilter();g.classList.remove('filtering')},180)}
+function applyFilter(){const q=document.getElementById('search').value.toLowerCase();let n=0;
+ document.querySelectorAll('.card').forEach(card=>{const ok=(activeCat==='All'||card.dataset.cat===activeCat)&&card.dataset.search.includes(q);
+ card.style.display=ok?'':'none';if(ok)n++});
+ document.getElementById('count').textContent=n+(n===1?' collection':' collections');
+ document.getElementById('empty').style.display=n?'none':'block';}
+function resetFilter(){document.getElementById('search').value='';activeCat='All';
+ document.querySelectorAll('.tab').forEach((x,i)=>x.classList.toggle('active',i===0));applyFilter()}
+function addToCart(i,btn){const card=btn.closest('.card');pushCart(i,card?chosenVar(card):PRODUCTS[i].variants[0])}
+function pushCart(i,variant){const key=i+'_'+variant;const ex=cart.find(x=>x.key===key);
+ if(ex)ex.qty++;else cart.push({key,i,variant,qty:1});renderCart();popBadge();toast('Added '+PRODUCTS[i].name+' to cart')}
+function renderCart(popIdx){const n=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById('cartBadge').textContent=n;document.getElementById('cartBadge2').textContent=n;
+ document.getElementById('cartTitle').textContent=n?('Your cart ('+n+')'):'Your cart';
+ const list=document.getElementById('cartList');
+ list.innerHTML=cart.length?cart.map((x,j)=>{const p=PRODUCTS[x.i];return '<div class="citem" id="citem'+j+'">'
+ +'<div class="cthumb">'+p.name.charAt(0)+'<small>PHOTO</small></div>'
+ +'<div class="grow"><strong>'+p.name+'</strong><span class="cvar">'+x.variant+'</span>'
+ +'<span class="cprice">'+(typeof p.price==='number'?fmtPrice(p.price)+' each':(p.price?p.price:'Price confirmed in '+CHWORD))+'</span>'
+ +'<button class="remove" onclick="removeItem('+j+')">Remove</button></div>'
+ +'<div class="qty"><button aria-label="Decrease quantity" onclick="qty('+j+',-1)">−</button>'
+ +'<span class="qn'+(j===popIdx?' pop':'')+'">'+x.qty+'</span>'
+ +'<button aria-label="Increase quantity" onclick="qty('+j+',1)">+</button></div></div>'}).join('')
+ :'<div class="empty-cart"><div class="big">Your cart is empty</div>Add a collection and it will appear here.<br><br><button class="chip active" onclick="closeSheets();document.getElementById(\'store\').scrollIntoView({behavior:REDUCED?\'auto\':\'smooth\'})">Browse collections</button></div>';
+ const priced=cart.filter(x=>typeof PRODUCTS[x.i].price==='number');
+ const total=cart.reduce((s,x)=>s+(typeof PRODUCTS[x.i].price==='number'?PRODUCTS[x.i].price:0)*x.qty,0);
+ document.getElementById('cartSummary').innerHTML=cart.length
+ ?'<div class="row"><span>Items</span><span>'+n+'</span></div>'
+ +(priced.length===cart.length?'<div class="row total"><span>Total</span><span>'+CUR+total.toLocaleString()+'</span></div>'
+ :'<div class="row total"><span>Total</span><span>Confirmed in '+CHWORD+'</span></div>'
+ +'<div class="row"><span></span><span style="font-size:12.5px">Exact price shared in chat before you pay.</span></div>'):'';
+ document.getElementById('cartForm').style.display=cart.length?'':'none';
+ document.getElementById('checkoutBtn').style.opacity=cart.length?'1':'.55';
+ const ship=document.getElementById('shipNote');
+ ship.innerHTML='<div style="flex:1"><b>'+(cart.length?'Good news — delivery note':'How ordering works')+'</b><br>'
+ +"Pan-India delivery (based in Kolkata)"+'. Prices confirmed in '+CHWORD+' before you pay.'
+ +(cart.length?'<div class="ship-bar"><i style="width:100%"></i></div>':'')+'</div>'}
+function removeItem(j){const el=document.getElementById('citem'+j);
+ if(el&&!REDUCED){el.classList.add('leaving');setTimeout(()=>{cart.splice(j,1);renderCart()},240)}
+ else{cart.splice(j,1);renderCart()}toast('Removed from cart')}
+function qty(j,d){cart[j].qty+=d;if(cart[j].qty<1){removeItem(j);return}renderCart(j)}
+function openSheet(id){document.getElementById('overlay').classList.add('open');
+ const sh=document.getElementById(id);sh.style.transform='';sh.classList.add('open');
+ document.body.style.overflow='hidden';
+ const f=sh.querySelector('button,input,textarea');if(f)setTimeout(()=>f.focus({preventScroll:true}),REDUCED?0:430)}
+function closeSheets(){document.querySelectorAll('.sheet,.overlay').forEach(x=>x.classList.remove('open'));
+ document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
+document.querySelectorAll('[data-drag]').forEach(h=>{const sh=h.closest('.sheet');let y0=null,dy=0;
+ h.addEventListener('pointerdown',e=>{if(innerWidth>=700)return;y0=e.clientY;dy=0;sh.classList.add('dragging');h.setPointerCapture(e.pointerId)});
+ h.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);sh.style.transform='translateY('+dy+'px)'});
+ const end=()=>{if(y0===null)return;sh.classList.remove('dragging');sh.style.transform='';
+  if(dy>90)closeSheets();y0=null;dy=0};
+ h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end)});
+function openCart(){renderCart();openSheet('cartSheet')}
+function quickView(i){quickIdx=i;const p=PRODUCTS[i];
+ document.getElementById('qCat').textContent=p.cat;document.getElementById('qName').textContent=p.name;
+ document.getElementById('qDetail').textContent=p.detail;
+ document.getElementById('qPrice').textContent=p.price?fmtPrice(p.price):'Price on '+CHWORD;
+ document.getElementById('qChips').innerHTML=p.variants.map((v,j)=>'<button class="chip'+(j===0?' active':'')+'" onclick="pickVar(this)">'+v+'</button>').join('');
+ document.getElementById('qAdd').onclick=()=>{pushCart(i,chosenVar(document.getElementById('quickSheet')));closeSheets();openCart()};
+ openSheet('quickSheet')}
+function checkout(){if(!cart.length){toast('Your cart is empty');return}
+ const name=document.getElementById('cName').value.trim(),city=document.getElementById('cCity').value.trim(),note=document.getElementById('cNote').value.trim();
+ if(!name){const inp=document.getElementById('cName');inp.classList.remove('err');void inp.offsetWidth;
+ inp.classList.add('err');inp.focus();toast('Please enter your name');return}
+ const lines=cart.map((x,j)=>(j+1)+'. '+PRODUCTS[x.i].name+' ('+x.variant+') x '+x.qty+(typeof PRODUCTS[x.i].price==='number'?' = '+CUR+(PRODUCTS[x.i].price*x.qty).toLocaleString():' — price please'));
+ const msg='Hi '+BIZ+', I would like to order:\n'+lines.join('\n')+'\nName: '+name+(city?'\nCity: '+city:'')+(note?'\nNote: '+note:'')+'\nPlease confirm price and availability. I will share the design screenshot here.';
+window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg),'_blank')}
+applyFilter();renderCart();
+(function(){const els=document.querySelectorAll('.card,.why div,.vs div,.bulk,.trust,.show,.sec-head');
+ if(REDUCED||!('IntersectionObserver' in window))return;
+ els.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=((i%3)*70)+'ms'});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ els.forEach(el=>io.observe(el))})();
+</script></body></html>
