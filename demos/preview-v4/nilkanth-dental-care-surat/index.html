@@ -75,11 +75,11 @@ section[id]{scroll-margin-top:96px}
 @media(min-width:768px){.ticker-right{display:block}}
 @media(min-width:1024px){.ticker-quote{display:block}}
 @media(min-width:1024px) and (max-width:1279px){.nav-links{font-size:.8125rem}.nav-links a{padding:6px 7px}}
-.drawer{position:fixed;inset:0;z-index:50;visibility:hidden}
+.drawer{position:fixed;inset:0;z-index:70;visibility:hidden}
 .drawer.open{visibility:visible}
 .drawer-bg{position:absolute;inset:0;touch-action:none;overscroll-behavior:none;background:rgba(6,10,20,.6);backdrop-filter:blur(4px);opacity:0;transition:opacity .32s ease}
 .drawer.open .drawer-bg{opacity:1}
-.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:85%;max-width:340px;background:#fff;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .38s cubic-bezier(.22,1,.36,1);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:85%;max-width:340px;background:#fff;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .38s cubic-bezier(.22,1,.36,1);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .drawer.open .drawer-panel{transform:none}
 .drawer-head{padding:16px;border-bottom:1px solid var(--slate100)}
 .drawer-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -259,7 +259,7 @@ footer a:hover{color:#fff}
 .footer-brand .logo-text strong{color:#fff}
 .footer-stars{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:.8125rem;font-weight:700;color:#e2e8f0}
 .footer-bottom{padding-top:24px;display:flex;flex-direction:column;gap:8px;font-size:11px;color:#64748b;text-align:center}
-.sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;gap:8px;max-width:calc(100vw - 24px);margin:0 auto;padding:8px;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border:1px solid rgba(226,232,240,.9);border-radius:1rem;box-shadow:0 -4px 20px rgba(0,0,0,.1)}
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s ease,visibility 0s linear 0s;display:flex;gap:8px;max-width:calc(100vw - 24px);margin:0 auto;padding:8px;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border:1px solid rgba(226,232,240,.9);border-radius:1rem;box-shadow:0 -4px 20px rgba(0,0,0,.1)}
 .sticky-cta a{flex:1 1 0%;width:0;min-width:0;overflow:hidden;padding:10px 2px;border-radius:.75rem;text-align:center;font-weight:700;font-size:.75rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .15s}
 .sticky-cta a:active{transform:scale(.95)}
 .sticky-cta .ic{width:17px;height:17px}
@@ -267,7 +267,8 @@ footer a:hover{color:#fff}
 .sc-wa{background:var(--emerald600);color:#fff;box-shadow:0 4px 6px -1px rgba(5,150,105,.25)}
 .sc-book{background:var(--brand600);color:#fff;box-shadow:0 4px 6px -1px rgba(2,110,200,.25)}
 .wa-float{display:none}
-.sheet{position:fixed;inset:0;z-index:60;visibility:hidden;display:flex;align-items:flex-end;justify-content:center}
+body.overlay-open .sticky-cta,body.overlay-open .wa-float{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s ease,visibility 0s linear .35s}
+.sheet{position:fixed;inset:0;z-index:80;visibility:hidden;display:flex;align-items:flex-end;justify-content:center}
 .sheet.open{visibility:visible}
 .sheet-bg{position:absolute;inset:0;touch-action:none;overscroll-behavior:none;background:rgba(6,10,20,.75);backdrop-filter:blur(4px);opacity:0;transition:opacity .32s ease}
 .sheet.open .sheet-bg{opacity:1}
@@ -615,7 +616,7 @@ function lockScroll(){
   _lockY=scrollY;
   var sbw=innerWidth-document.documentElement.clientWidth;
   document.documentElement.style.overflow='hidden';
-  document.body.classList.add('scroll-locked');
+  document.body.classList.add('scroll-locked','overlay-open');
   document.body.style.position='fixed';
   document.body.style.top=(-_lockY)+'px';
   document.body.style.left='0';document.body.style.right='0';
@@ -625,7 +626,7 @@ function lockScroll(){
 function unlockScroll(){
   if(_lockCount===0||--_lockCount>0)return;
   document.documentElement.style.overflow='';
-  document.body.classList.remove('scroll-locked');
+  document.body.classList.remove('scroll-locked','overlay-open');
   document.body.style.position='';document.body.style.top='';
   document.body.style.left='';document.body.style.right='';
   document.body.style.width='';document.body.style.paddingRight='';

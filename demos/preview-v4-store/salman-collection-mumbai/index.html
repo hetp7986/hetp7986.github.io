@@ -50,11 +50,11 @@ section[id]{scroll-margin-top:96px}
 .menu-btn.open .line-top{transform:translateY(7px) rotate(45deg)}
 .menu-btn.open .line-mid{opacity:0;transform:translateX(8px)}
 .menu-btn.open .line-bot{transform:translateY(-7px) rotate(-45deg)}
-.drawer{position:fixed;inset:0;z-index:55;visibility:hidden}
+.drawer{position:fixed;inset:0;z-index:65;visibility:hidden}
 .drawer.open{visibility:visible}
 .drawer-bg{position:absolute;inset:0;touch-action:none;overscroll-behavior:none;background:rgba(6,10,20,.6);backdrop-filter:blur(4px);opacity:0;transition:opacity .32s ease}
 .drawer.open .drawer-bg{opacity:1}
-.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:85%;max-width:340px;background:#fff;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .38s cubic-bezier(.22,1,.36,1);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:85%;max-width:340px;background:#fff;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .38s cubic-bezier(.22,1,.36,1);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .drawer.open .drawer-panel{transform:none}
 .drawer-head{padding:16px;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .drawer-links{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
@@ -127,8 +127,9 @@ details[open] p{animation:faqIn .35s cubic-bezier(.22,1,.36,1)}
 .info div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #f1f5f9;padding-bottom:10px}
 iframe.map{width:100%;height:300px;border:0;border-radius:18px;margin-top:16px}
 footer{background:#060a14;color:#cbd5e1;padding-top:40px;padding-bottom:40px}footer h3{color:#fff}
-.sticky{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px);z-index:50;display:flex;gap:8px;background:rgba(255,255,255,.96);border:1px solid #e2e8f0;border-radius:18px;padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px);z-index:50;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s ease,visibility 0s linear 0s;display:flex;gap:8px;background:rgba(255,255,255,.96);border:1px solid #e2e8f0;border-radius:18px;padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.18)}
 .sticky a,.sticky button{flex:1 1 0%;width:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;border-radius:12px;padding:12px 6px;font-weight:800;text-align:center;font-size:14px;position:relative}
+body.overlay-open .sticky{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s ease,visibility 0s linear .35s}
 .s-call{background:#f1f5f9;color:var(--c1)}.s-wa{background:#059669;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px}.s-wa .wa-ic{width:17px;height:17px}.s-cart{background:var(--c2);color:#fff}
 .overlay{position:fixed;inset:0;touch-action:none;overscroll-behavior:none;background:rgba(6,10,20,.55);backdrop-filter:blur(3px);z-index:60;opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s linear .32s}
 .overlay.open{opacity:1;visibility:visible;transition:opacity .32s ease}
@@ -328,12 +329,12 @@ let _lockCount=0,_lockY=0;
 function lockScroll(){if(_lockCount++>0)return;_lockY=scrollY;
  const sbw=innerWidth-document.documentElement.clientWidth;
  document.documentElement.style.overflow='hidden';
- document.body.classList.add('scroll-locked');
+ document.body.classList.add('scroll-locked','overlay-open');
  document.body.style.position='fixed';document.body.style.top=(-_lockY)+'px';
  document.body.style.left='0';document.body.style.right='0';document.body.style.width='100%';
  if(sbw>0)document.body.style.paddingRight=sbw+'px'}
 function unlockScroll(){if(_lockCount===0||--_lockCount>0)return;
- document.documentElement.style.overflow='';document.body.classList.remove('scroll-locked');
+ document.documentElement.style.overflow='';document.body.classList.remove('scroll-locked','overlay-open');
  document.body.style.position='';document.body.style.top='';document.body.style.left='';
  document.body.style.right='';document.body.style.width='';document.body.style.paddingRight='';
  scrollTo(0,_lockY)}
