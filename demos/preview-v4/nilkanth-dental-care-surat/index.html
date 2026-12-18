@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="robots" content="noindex,nofollow">
+<title>Nilkanth Dental Care &amp; Implant Centre — Katargam, Surat | Concept Demo</title>
+<meta name="description" content="Concept demo website for Nilkanth Dental Care &amp; Implant Centre, Katargam, Surat. Dental care &amp; implants in Katargam, Surat.">
+<style>
+:root{--ink:#0b1f3a;--primary:#1769d6;--primary-d:#0f4fa3;--wash:#f4f8fb;--mint:#e7f5ee;--paper:#ffffff;--muted:#5b6b7f;--line:#dde6f0;--wa:#1faa55;--wa-d:#178a44;--radius:18px;--shadow:0 10px 30px rgba(11,31,58,.08);--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip;max-width:100%}
+body{font-family:var(--sans);color:#16263c;background:var(--wash);line-height:1.6;font-size:16px;overscroll-behavior-y:none;padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+a{text-decoration:none;color:inherit;touch-action:manipulation}
+button{font:inherit;touch-action:manipulation;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding-left:20px;padding-right:20px}
+.demo-bar{background:#0a1526;color:#dbe6f5;text-align:center;font-size:.8rem;padding:8px 16px;line-height:1.45}.demo-bar b{color:#7db4f2}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:800;color:var(--ink);font-size:1.02rem;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.logo small{display:block;font-weight:600;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--primary)}
+.nav-links{display:none;gap:24px;font-size:.92rem;font-weight:600;color:var(--ink)}
+.menu-btn{flex:0 0 auto;width:48px;height:48px;border:1px solid var(--line);border-radius:14px;background:#fff;display:grid;place-items:center;color:var(--ink)}
+.menu-btn svg{width:22px;height:22px}
+.drawer{position:fixed;inset:0;z-index:80;visibility:hidden}
+.drawer.open{visibility:visible}
+.drawer-bg{position:absolute;inset:0;background:rgba(8,20,38,.55);opacity:0;transition:opacity .25s ease}
+.drawer.open .drawer-bg{opacity:1}
+.drawer-panel{position:absolute;top:0;right:0;height:100dvh;width:min(320px,86vw);background:#fff;padding:20px;transform:translateX(100%);transition:transform .25s ease;overflow-y:auto;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.drawer.open .drawer-panel{transform:none}
+.drawer-panel .logo{margin-bottom:18px}
+.drawer-panel a.dlink{display:flex;align-items:center;min-height:52px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line)}
+.drawer-close{width:48px;height:48px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:1.2rem;color:var(--ink);float:right}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:999px;padding:12px 22px;font-size:.95rem;min-height:50px;border:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .15s ease;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 8px 24px rgba(31,170,85,.3)}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 8px 24px rgba(23,105,214,.28)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--ink);background:#fff}
+.btn-block{width:100%}
+header .btn{display:none}
+.hero{background:linear-gradient(180deg,#eaf3fd,var(--wash));overflow:hidden}
+.hero-grid{display:grid;gap:30px;padding-top:36px;padding-bottom:44px;align-items:center}
+.loc-pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.84rem;font-weight:700;color:var(--ink);box-shadow:var(--shadow);margin-bottom:16px}
+.loc-pill .ic{color:var(--primary)}
+.eyebrow-pill{display:inline-block;background:var(--mint);color:#14663c;font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;border-radius:999px;padding:6px 14px;margin-bottom:14px}
+h1{font-weight:800;color:var(--ink);font-size:clamp(2rem,7vw,3.4rem);line-height:1.14;letter-spacing:-.01em}
+.accent{color:var(--primary)}
+.hero p.lead{margin:16px 0 24px;color:var(--muted);font-size:1.04rem;max-width:34rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-visual{position:relative;max-width:440px;margin:0 auto;width:100%}
+.hero-photo{border-radius:26px;min-height:320px;display:flex;align-items:flex-end;padding:20px;color:#fff;background:linear-gradient(165deg,var(--primary),var(--ink));box-shadow:var(--shadow)}
+.glass-cap{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);border-radius:16px;padding:14px 16px;width:100%}
+.glass-cap strong{display:block;font-size:1.02rem;line-height:1.35}
+.glass-cap span{font-size:.84rem;opacity:.92}
+.glass-cap small{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin-top:6px}
+.float-badge{position:absolute;top:16px;right:16px;background:#fff;color:var(--ink);border-radius:16px;box-shadow:var(--shadow);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.float-badge strong{font-size:1.5rem;line-height:1;color:var(--primary-d)}
+.float-badge span{font-size:.72rem;font-weight:700;line-height:1.35;color:var(--muted)}
+.trust{background:#fff;border-block:1px solid var(--line)}
+.trust .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;padding-top:16px;padding-bottom:16px;font-size:.9rem;font-weight:700;color:var(--ink)}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.ic{width:22px;height:22px;flex:0 0 auto}.ic-sm{width:18px;height:18px;color:var(--primary)}
+.ic-star{width:20px;height:20px;color:#f5b301;fill:#f5b301}
+.stats-band{background:var(--ink);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding-top:26px;padding-bottom:26px;text-align:center}
+.stat strong{display:block;font-size:1.7rem;line-height:1.15}
+.stat span{font-size:.8rem;color:#b9cbe2;font-weight:600}
+section{padding:52px 0}
+.sec-head{max-width:40rem;margin-bottom:28px}
+h2.title{font-weight:800;color:var(--ink);font-size:clamp(1.65rem,5vw,2.35rem);line-height:1.2;letter-spacing:-.01em}
+.sec-head .sub{color:var(--muted);margin-top:10px}
+.about-grid{display:grid;gap:16px}
+.mini{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.mini h3,.why-card h3,.svc h3{color:var(--ink);font-size:1.05rem;line-height:1.35;margin-bottom:4px}
+.mini p,.why-card p,.svc-desc{color:var(--muted);font-size:.93rem}
+.chip{flex:0 0 48px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center}
+.chip-0{background:#e3eefc;color:#1769d6}.chip-1{background:#e2f4ea;color:#178a44}
+.chip-2{background:#fdeeda;color:#b96a00}.chip-3{background:#f3e8fd;color:#7c3aed}
+.pills{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;color:var(--ink);font-size:.9rem}
+.pill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.svc-grid,.why-grid{display:grid;gap:16px}
+.svc,.why-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:flex-start}
+.svc .chip,.why-card .chip{margin-bottom:14px}
+.svc-cat{font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--primary);margin-bottom:6px}
+.svc-desc{flex:1}
+.details-btn{margin-top:16px;min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--primary);background:#fff;color:var(--primary-d);font-weight:700}
+.svc[hidden],.ph[hidden]{display:none}
+.reviews{background:var(--ink)}
+.reviews h2.title{color:#fff}.reviews .sec-head .sub{color:#b9cbe2}
+.reviews .eyebrow-pill{background:rgba(255,255,255,.14);color:#a8d8ff}
+.review-summary{display:grid;gap:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:28px 24px;color:#fff;align-items:center}
+.review-score strong{display:block;font-size:3.2rem;line-height:1}
+.review-score span{color:#b9cbe2;font-weight:600}
+.stars{display:flex;gap:3px;margin-bottom:10px}
+.review-meta p{color:#d7e4f4;margin-bottom:16px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ph{border-radius:20px;min-height:190px;display:flex;align-items:flex-end;padding:16px;color:#fff;box-shadow:var(--shadow)}
+.ph-0{background:linear-gradient(165deg,var(--primary),var(--ink))}
+.ph-1{background:linear-gradient(165deg,#178a44,var(--ink))}
+.ph-2{background:linear-gradient(200deg,var(--primary-d),#123a6b)}
+.ph-3{background:linear-gradient(150deg,#7c3aed,var(--ink))}
+.ph figcaption{font-weight:800;line-height:1.35}
+.ph-cat{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin-bottom:4px}
+.ph small{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-top:5px;font-weight:600}
+.book-grid{display:grid;gap:16px;align-items:start}
+.book-side{display:grid;gap:16px}
+.book-card{background:var(--ink);color:#fff;border-radius:22px;padding:26px 24px}
+.book-card h3{font-size:1.2rem;margin-bottom:8px}
+.book-card p{color:#c6d6ea;font-size:.94rem;margin-bottom:18px}
+.book-card .hours-line{margin:16px 0 0;font-size:.9rem;color:#fff;font-weight:700}
+form.book-form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;box-shadow:var(--shadow)}
+.book-form h3{color:var(--ink);font-size:1.2rem;margin-bottom:6px}
+.book-form>p{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;color:var(--ink);font-size:.9rem;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;color:#16263c;background:#fbfdff}
+.field textarea{min-height:84px;resize:vertical}
+.form-note{color:var(--muted);font-size:.84rem;margin-top:12px}
+.faq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 20px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:52px;display:flex;align-items:center;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{color:var(--muted);padding-bottom:16px;font-size:.95rem}
+.visit{display:grid;gap:16px;margin-bottom:18px}
+.info{display:flex;gap:14px;border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:#fff;box-shadow:var(--shadow)}
+.info h3{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--primary);margin-bottom:5px}
+.info p{color:#2c3f58;font-size:.95rem;overflow-wrap:anywhere}
+footer{background:var(--ink);color:#b9cbe2;padding-top:38px;padding-bottom:38px;font-size:.9rem}
+footer .logo{color:#fff;margin-bottom:8px}
+footer p{overflow-wrap:anywhere}
+footer .flinks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0;font-weight:700;color:#fff}
+footer .flinks a{display:inline-flex;align-items:center;min-height:44px}
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:10px;max-width:calc(100vw - 24px);margin:0 auto}
+.sticky-cta .btn{flex:1 1 0%;min-width:0;width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:13px 4px;font-size:.88rem;min-height:54px}
+.sticky-cta .btn-call{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.16)}
+.sheet{position:fixed;inset:0;z-index:90;visibility:hidden}
+.sheet.open{visibility:visible}
+.sheet-bg{position:absolute;inset:0;background:rgba(8,20,38,.55);opacity:0;transition:opacity .25s ease}
+.sheet.open .sheet-bg{opacity:1}
+.sheet-panel{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:14px 22px calc(26px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .28s ease;max-height:86dvh;overflow-y:auto}
+.sheet.open .sheet-panel{transform:none}
+.sheet-grip{width:44px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 18px}
+.sheet-panel h3{color:var(--ink);font-size:1.35rem;margin-bottom:8px}
+.sheet-panel p{color:var(--muted);margin-bottom:20px}
+.sheet-panel .btn{margin-bottom:10px}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:6px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:759px){
+ .wrap{padding-left:16px;padding-right:16px}
+ .hero-grid{gap:26px;padding-top:28px;padding-bottom:38px}
+ h1{font-size:2.05rem}
+ .hero-cta{flex-direction:column;align-items:stretch}.hero-cta .btn{width:100%}
+ .hero-photo{min-height:290px}
+ section{padding:44px 0}.sec-head{margin-bottom:22px}
+}
+@media(min-width:640px){.about-grid,.svc-grid,.why-grid,.visit{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(4,1fr)}.gallery{grid-template-columns:repeat(4,1fr)}.review-summary{grid-template-columns:auto 1fr}}
+@media(min-width:900px){
+ header .btn{display:inline-flex}.nav-links{display:flex}.menu-btn{display:none}
+ .hero-grid{grid-template-columns:1.1fr .9fr;padding-top:64px;padding-bottom:72px}
+ .svc-grid,.why-grid{grid-template-columns:repeat(3,1fr)}
+ .book-grid{grid-template-columns:.9fr 1.1fr}
+ .sticky-cta{display:none}body{padding-bottom:0}
+ .sheet-panel{left:50%;right:auto;width:min(520px,92vw);transform:translate(-50%,100%);border-radius:24px;bottom:24px}
+ .sheet.open .sheet-panel{transform:translate(-50%,0)}
+}
+</style></head><body>
+<div class="demo-bar">Concept demo website — <b>not the official website</b> of Nilkanth Dental Care &amp; Implant Centre. Made to show what's possible.</div>
+<header><div class="wrap nav">
+<a class="logo" href="#top">Nilkanth Dental Care &amp; Implant Centre<small>Katargam, Surat</small></a>
+<nav class="nav-links"><a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<a class="btn btn-wa" href="https://wa.me/918200505373?text=Hi%20Nilkanth%20Dental%20Care%20%26%20Implant%20Centre%2C%20I%27d%20like%20to%20book%20an%20appointment.">Book on WhatsApp</a>
+<button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<div class="drawer" id="drawer" aria-hidden="true">
+<div class="drawer-bg" data-close-drawer></div>
+<nav class="drawer-panel" aria-label="Menu">
+<button type="button" class="drawer-close" data-close-drawer aria-label="Close menu">&times;</button>
+<p class="logo">Nilkanth Dental Care &amp; Implant Centre<small>Katargam, Surat</small></p>
+<a class="dlink" href="#about">About</a>
+<a class="dlink" href="#services">Services</a>
+<a class="dlink" href="#gallery">Gallery</a>
+<a class="dlink" href="#book">Book a visit</a>
+<a class="dlink" href="#faq">FAQ</a>
+<a class="dlink" href="#contact">Contact &amp; location</a>
+<p style="margin-top:20px"><a class="btn btn-wa btn-block" href="https://wa.me/918200505373?text=Hi%20Nilkanth%20Dental%20Care%20%26%20Implant%20Centre%2C%20I%27d%20like%20to%20book%20an%20appointment.">Book on WhatsApp</a></p>
+</nav></div>
+<main id="top">
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<p class="loc-pill"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Katargam, Surat</p>
+<h1><span class="accent">Confident smiles</span> start in Katargam</h1>
+<p class="lead">Nilkanth Dental Care &amp; Implant Centre in Katargam, Surat offers implants, cosmetic dentistry, orthodontics, children&#x27;s dentistry, whitening, dentures and dental radiology — with morning and evening hours, including Sunday morning.</p>
+<div class="hero-cta"><a class="btn btn-wa" href="https://wa.me/918200505373?text=Hi%20Nilkanth%20Dental%20Care%20%26%20Implant%20Centre%2C%20I%27d%20like%20to%20book%20an%20appointment.">Book on WhatsApp</a><a class="btn btn-ghost" href="#services">View services</a></div>
+</div>
+<div class="hero-visual">
+<div class="hero-photo"><div class="glass-cap"><strong>Complete dental care, close to home</strong><span>Nilkanth Dental Care &amp; Implant Centre · Katargam, Surat</span><small>Your photo here</small></div></div>
+<div class="float-badge"><strong>5.0</strong><span>Google rating<br>416 reviews</span></div>
+</div>
+</div></div>
+<div class="trust"><div class="wrap"><span><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>5.0 rating · 416 reviews</span><span><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg>Katargam, Surat</span><span><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Open Sunday morning</span><span><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Book on WhatsApp</span></div></div>
+<div class="stats-band"><div class="wrap stats"><div class="stat"><strong>5.0</strong><span>Google rating</span></div><div class="stat"><strong>416</strong><span>Patient reviews</span></div><div class="stat"><strong>7</strong><span>Treatment areas</span></div><div class="stat"><strong>7 days</strong><span>Open every week</span></div></div></div>
+<section id="about"><div class="wrap">
+<div class="sec-head reveal"><p class="eyebrow-pill">About the clinic</p><h2 class="title">Dental care built around <span class="accent">your comfort</span></h2><p class="sub">Implants, cosmetic, orthodontic and family dental care in Katargam.</p></div>
+<p class="reveal" style="color:var(--muted);max-width:42rem;margin-bottom:24px">Nilkanth Dental Care &amp; Implant Centre in Katargam, Surat offers implants, cosmetic dentistry, orthodontics, children&#x27;s dentistry, whitening, dentures and dental radiology — with morning and evening hours, including Sunday morning.</p>
+<div class="about-grid"><div class="mini reveal"><div class="chip chip-0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div><div><h3>Implant centre</h3><p>Dental implants are a core part of the clinic&#x27;s listed care.</p></div></div>
+<div class="mini reveal"><div class="chip chip-1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><div><h3>Many specialties</h3><p>Cosmetic, orthodontic, children&#x27;s and restorative care listed in one place.</p></div></div>
+<div class="mini reveal"><div class="chip chip-2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><div><h3>Sunday hours</h3><p>Open Sunday 9 AM – 1 PM, plus morning and evening sessions on weekdays.</p></div></div>
+<div class="mini reveal"><div class="chip chip-3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.8l.9-5L4.8 9.3l5-.7z"/></svg></div><div><h3>Easy to reach</h3><p>Located on Causeway Road, Katargam — tap for directions below.</p></div></div></div>
+</div></section>
+<section id="services" style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><p class="eyebrow-pill">Our treatments</p><h2 class="title">Complete dental care <span class="accent">under one roof</span></h2><p class="sub">Tap a treatment to see details, then book on WhatsApp. Prices confirmed before your visit.</p></div>
+<div class="pills" role="group" aria-label="Filter services"><button type="button" class="pill active" data-filter="All" aria-pressed="true">All</button><button type="button" class="pill" data-filter="Implants" aria-pressed="false">Implants</button><button type="button" class="pill" data-filter="Cosmetic" aria-pressed="false">Cosmetic</button><button type="button" class="pill" data-filter="Braces" aria-pressed="false">Braces</button><button type="button" class="pill" data-filter="Children" aria-pressed="false">Children</button><button type="button" class="pill" data-filter="Restorative" aria-pressed="false">Restorative</button><button type="button" class="pill" data-filter="Diagnostics" aria-pressed="false">Diagnostics</button></div>
+<div class="svc-grid"><article class="svc reveal" data-cat="Implants"><div class="chip chip-0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><p class="svc-cat">Implants</p><h3>Dental Implants</h3><p class="svc-desc">Fixed replacement options for missing teeth, planned after an examination.</p><button type="button" class="details-btn" data-name="Dental Implants" data-cat="Implants" data-detail="Suitability, steps and cost depend on your case. Message us on WhatsApp to book an implant consultation and ask the price before you visit.">Details</button></article>
+<article class="svc reveal" data-cat="Cosmetic"><div class="chip chip-1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg></div><p class="svc-cat">Cosmetic</p><h3>Cosmetic Dentistry</h3><p class="svc-desc">Treatment options focused on the look of your smile.</p><button type="button" class="details-btn" data-name="Cosmetic Dentistry" data-cat="Cosmetic" data-detail="Tell us what you&#x27;d like to change about your smile on WhatsApp and the clinic will confirm the right consultation.">Details</button></article>
+<article class="svc reveal" data-cat="Braces"><div class="chip chip-2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div><p class="svc-cat">Braces</p><h3>Orthodontics</h3><p class="svc-desc">Teeth-straightening care for a healthier bite and smile.</p><button type="button" class="details-btn" data-name="Orthodontics" data-cat="Braces" data-detail="Alignment options and timelines vary by case. Book a consultation to discuss what fits you.">Details</button></article>
+<article class="svc reveal" data-cat="Children"><div class="chip chip-3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><p class="svc-cat">Children</p><h3>Pediatric Dentistry</h3><p class="svc-desc">Dental care for children in a family-friendly setting.</p><button type="button" class="details-btn" data-name="Pediatric Dentistry" data-cat="Children" data-detail="Message us your child&#x27;s age and concern on WhatsApp to book a visit.">Details</button></article>
+<article class="svc reveal" data-cat="Cosmetic"><div class="chip chip-0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><p class="svc-cat">Cosmetic</p><h3>Teeth Whitening</h3><p class="svc-desc">Professional whitening for a brighter smile.</p><button type="button" class="details-btn" data-name="Teeth Whitening" data-cat="Cosmetic" data-detail="Ask on WhatsApp whether whitening suits your teeth and what it costs.">Details</button></article>
+<article class="svc reveal" data-cat="Restorative"><div class="chip chip-1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.8l.9-5L4.8 9.3l5-.7z"/></svg></div><p class="svc-cat">Restorative</p><h3>Dentures</h3><p class="svc-desc">Removable tooth replacement options for comfortable eating and speaking.</p><button type="button" class="details-btn" data-name="Dentures" data-cat="Restorative" data-detail="Book a visit to discuss fit, options and pricing for your case.">Details</button></article>
+<article class="svc reveal" data-cat="Diagnostics"><div class="chip chip-2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></div><p class="svc-cat">Diagnostics</p><h3>Dental Radiology</h3><p class="svc-desc">Dental imaging to support accurate diagnosis and treatment planning.</p><button type="button" class="details-btn" data-name="Dental Radiology" data-cat="Diagnostics" data-detail="Imaging is advised after examination where needed. Ask us on WhatsApp for details.">Details</button></article></div>
+</div></section>
+<section id="why" style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><p class="eyebrow-pill">Why choose us</p><h2 class="title">Why patients choose <span class="accent">Nilkanth Dental</span></h2><p class="sub">Verified details from the clinic&#x27;s public profile — no claims we can&#x27;t back up.</p></div>
+<div class="why-grid"><article class="why-card reveal"><div class="chip chip-0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg></div><h3>Rated 5.0 by patients</h3><p>A 5.0 rating across 416 reviews observed on the clinic&#x27;s Google profile.</p></article>
+<article class="why-card reveal"><div class="chip chip-1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div><h3>Care under one roof</h3><p>Implants to children&#x27;s dentistry — seven treatment areas listed at one clinic.</p></article>
+<article class="why-card reveal"><div class="chip chip-2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>Morning &amp; evening hours</h3><p>Mon–Sat 9 AM–1 PM and 4–9 PM, so visits can fit around work and school.</p></article>
+<article class="why-card reveal"><div class="chip chip-3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><h3>Open on Sunday</h3><p>Sunday morning hours (9 AM–1 PM) for weekend appointments.</p></article>
+<article class="why-card reveal"><div class="chip chip-0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.8l.9-5L4.8 9.3l5-.7z"/></svg></div><h3>Prices before you visit</h3><p>Ask the price of any treatment on WhatsApp before you come in.</p></article>
+<article class="why-card reveal"><div class="chip chip-1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></div><h3>Simple booking</h3><p>Send your name, preferred date and treatment — the clinic confirms your slot.</p></article></div>
+</div></section>
+
+<section class="reviews" id="reviews"><div class="wrap">
+<div class="sec-head reveal"><p class="eyebrow-pill">Patient reviews</p><h2 class="title">Loved by our <span class="accent">patients</span></h2><p class="sub">Rating and review count observed on the clinic&#x27;s Google profile.</p></div>
+<div class="review-summary reveal">
+<div class="review-score"><strong>5.0</strong><span>out of 5.0</span></div>
+<div class="review-meta"><p class="stars" aria-label="Rated 5.0 out of 5"><svg class="ic ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.8l.9-5L4.8 9.3l5-.7z"/></svg><svg class="ic ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.8l.9-5L4.8 9.3l5-.7z"/></svg><svg class="ic ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.8l.9-5L4.8 9.3l5-.7z"/></svg><svg class="ic ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.8l.9-5L4.8 9.3l5-.7z"/></svg><svg class="ic ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.8l.9-5L4.8 9.3l5-.7z"/></svg></p>
+<p>Based on 416 reviews observed on Google.</p>
+<a class="btn btn-light" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nilkanth%20Dental%20Care%20%26%20Implant%20Centre%2C%20Elephanta%20Business%20Hub%2C%20Causeway%20Road%2C%20Katargam%2C%20Surat%20395004">Read reviews on Google</a></div>
+</div></div></section>
+<section id="gallery"><div class="wrap">
+<div class="sec-head reveal"><p class="eyebrow-pill">Clinic tour</p><h2 class="title">A look inside <span class="accent">the clinic</span></h2><p class="sub">On the real website, these frames hold the clinic&#x27;s own photos.</p></div>
+<div class="pills" role="group" aria-label="Filter gallery"><button type="button" class="pill active" data-gfilter="All" aria-pressed="true">All</button><button type="button" class="pill" data-gfilter="Clinic" aria-pressed="false">Clinic</button><button type="button" class="pill" data-gfilter="Inside" aria-pressed="false">Inside</button></div>
+<div class="gallery"><figure class="ph ph-0 reveal" data-gcat="Clinic"><figcaption><span class="ph-cat">Clinic</span>Clinic exterior<small>Your photo here</small></figcaption></figure>
+<figure class="ph ph-1 reveal" data-gcat="Clinic"><figcaption><span class="ph-cat">Clinic</span>Reception<small>Your photo here</small></figcaption></figure>
+<figure class="ph ph-2 reveal" data-gcat="Inside"><figcaption><span class="ph-cat">Inside</span>Treatment room<small>Your photo here</small></figcaption></figure>
+<figure class="ph ph-3 reveal" data-gcat="Inside"><figcaption><span class="ph-cat">Inside</span>Smile care<small>Your photo here</small></figcaption></figure></div>
+</div></section>
+<section id="book" style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><p class="eyebrow-pill">Appointment request</p><h2 class="title">Book your <span class="accent">visit</span></h2><p class="sub">Fill this in and it opens WhatsApp with your request ready to send. The clinic confirms your exact slot.</p></div>
+<div class="book-grid">
+<div class="book-side">
+<div class="book-card reveal"><h3>Prefer instant WhatsApp?</h3>
+<p>Message us directly for timings, directions or a quick question — no form needed.</p>
+<a class="btn btn-wa btn-block" href="https://wa.me/918200505373?text=Hi%20Nilkanth%20Dental%20Care%20%26%20Implant%20Centre%2C%20I%27d%20like%20to%20book%20an%20appointment.">Chat on WhatsApp</a>
+<p class="hours-line">Mon–Sat 9 AM–1 PM &amp; 4–9 PM · Sun 9 AM–1 PM</p>
+</div>
+</div>
+<form class="book-form reveal" id="bookForm" novalidate>
+<h3>Book your visit</h3>
+<p>We confirm your exact slot on WhatsApp or phone.</p>
+<div class="field"><label for="fName">Full name *</label><input id="fName" name="name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="fPhone">Phone number *</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+<div class="field"><label for="fDate">Preferred date *</label><input id="fDate" name="date" type="date" required></div>
+<div class="field"><label for="fSlot">Preferred time</label>
+<select id="fSlot" name="slot"><option value="">No preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+<div class="field"><label for="fService">Service / reason for visit</label>
+<select id="fService" name="service"><option value="">Not sure yet</option><option value="Dental Implants">Dental Implants</option><option value="Cosmetic Dentistry">Cosmetic Dentistry</option><option value="Orthodontics">Orthodontics</option><option value="Pediatric Dentistry">Pediatric Dentistry</option><option value="Teeth Whitening">Teeth Whitening</option><option value="Dentures">Dentures</option><option value="Dental Radiology">Dental Radiology</option></select></div>
+<div class="field"><label for="fNote">Additional note (optional)</label><textarea id="fNote" name="note"></textarea></div>
+<button type="submit" class="btn btn-wa btn-block">Send request on WhatsApp</button>
+<p class="form-note">This opens WhatsApp with your details filled in — just press Send there. Nothing is stored on this page.</p>
+</form>
+</div>
+</div></section>
+<section id="faq" style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><p class="eyebrow-pill">Got questions?</p><h2 class="title">Frequently asked <span class="accent">questions</span></h2><p class="sub">Everything you need before your visit.</p></div>
+<details class="faq reveal"><summary>How do I book an appointment?</summary><p>Use the booking form on this page or tap any WhatsApp button. Share your name, preferred date and treatment, and the clinic will confirm your slot.</p></details>
+<details class="faq reveal"><summary>What are the clinic hours?</summary><p>Monday to Saturday, 9 AM–1 PM and 4–9 PM. Sunday, 9 AM–1 PM.</p></details>
+<details class="faq reveal"><summary>What are the treatment prices?</summary><p>Prices depend on the treatment and your case. Message us on WhatsApp and we&#x27;ll share the price before you visit.</p></details>
+<details class="faq reveal"><summary>Where is the clinic located?</summary><p>105/106 Elephanta Business Hub, Causeway Road, Katargam, Surat – 395004. Tap Get directions below for the map.</p></details>
+<details class="faq reveal"><summary>Can I just walk in?</summary><p>Booking ahead on WhatsApp helps the clinic keep your visit on time. Message us first to confirm availability.</p></details>
+</div></section>
+<section id="contact" style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><p class="eyebrow-pill">Location &amp; contact</p><h2 class="title">Visit <span class="accent">the clinic</span></h2><p class="sub">Address, hours and directions in one place.</p></div>
+<div class="visit"><div class="info reveal"><div class="chip chip-0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><div><h3>Address</h3><p>105/106 Elephanta Business Hub, Causeway Road, Katargam, Surat – 395004</p></div></div>
+<div class="info reveal"><div class="chip chip-1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.8l.9-5L4.8 9.3l5-.7z"/></svg></div><div><h3>Hours</h3><p>Mon–Sat 9 AM–1 PM &amp; 4–9 PM · Sun 9 AM–1 PM</p></div></div>
+<div class="info reveal"><div class="chip chip-2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></div><div><h3>Phone / WhatsApp</h3><p>+91 82005 05373</p></div></div></div>
+<a class="btn btn-primary btn-block" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nilkanth%20Dental%20Care%20%26%20Implant%20Centre%2C%20Elephanta%20Business%20Hub%2C%20Causeway%20Road%2C%20Katargam%2C%20Surat%20395004">Get directions</a>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p class="logo">Nilkanth Dental Care &amp; Implant Centre<small>Katargam, Surat</small></p>
+<p>Dental care &amp; implants in Katargam, Surat · +91 82005 05373</p>
+<nav class="flinks"><a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#book">Book</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<p>Concept demo website — not the official website of Nilkanth Dental Care &amp; Implant Centre.</p>
+</div></footer>
+<div class="sticky-cta"><a class="btn btn-call" href="tel:+918200505373">Call</a><a class="btn btn-wa" href="https://wa.me/918200505373?text=Hi%20Nilkanth%20Dental%20Care%20%26%20Implant%20Centre%2C%20I%27d%20like%20to%20book%20an%20appointment.">WhatsApp</a><a class="btn btn-primary" href="#book">Book</a></div>
+<div class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<div class="sheet-bg" data-close-sheet></div>
+<div class="sheet-panel">
+<div class="sheet-grip"></div>
+<p class="svc-cat" id="sheetCat"></p>
+<h3 id="sheetTitle"></h3>
+<p id="sheetDetail"></p>
+<a class="btn btn-wa btn-block" id="sheetWa" href="https://wa.me/918200505373?text=Hi%20Nilkanth%20Dental%20Care%20%26%20Implant%20Centre%2C%20I%27d%20like%20to%20book%20an%20appointment.">Ask price &amp; book on WhatsApp</a>
+<button type="button" class="btn btn-ghost btn-block" data-close-sheet>Close</button>
+</div></div>
+<script>
+(function(){
+var PHONE="918200505373", BIZ='Nilkanth Dental Care & Implant Centre';
+// reveal on scroll
+var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
+  els.forEach(function(el){el.classList.add('in')});
+}else{
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}
+  })},{threshold:.1});
+  els.forEach(function(el){io.observe(el)});
+}
+// filters
+function wireFilter(pillAttr,itemSel,catAttr){
+  var pills=document.querySelectorAll('['+pillAttr+']');
+  pills.forEach(function(p){p.addEventListener('click',function(){
+    pills.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-pressed','false')});
+    p.classList.add('active');p.setAttribute('aria-pressed','true');
+    var f=p.getAttribute(pillAttr);
+    document.querySelectorAll(itemSel).forEach(function(it){
+      it.hidden=!(f==='All'||it.getAttribute(catAttr)===f);
+      if(!it.hidden)it.classList.add('in');
+    });
+  })});
+}
+wireFilter('data-filter','.svc','data-cat');
+wireFilter('data-gfilter','.ph','data-gcat');
+// drawer
+var drawer=document.getElementById('drawer'),menuBtn=document.getElementById('menuBtn');
+function setDrawer(open){
+  drawer.classList.toggle('open',open);
+  drawer.setAttribute('aria-hidden',open?'false':'true');
+  menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  document.body.style.overflow=open?'hidden':'';
+}
+menuBtn.addEventListener('click',function(){setDrawer(true)});
+drawer.querySelectorAll('[data-close-drawer],a.dlink').forEach(function(el){
+  el.addEventListener('click',function(){setDrawer(false)});
+});
+// details sheet
+var sheet=document.getElementById('sheet');
+function setSheet(open){
+  sheet.classList.toggle('open',open);
+  sheet.setAttribute('aria-hidden',open?'false':'true');
+  document.body.style.overflow=open?'hidden':'';
+}
+document.querySelectorAll('.details-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.getElementById('sheetCat').textContent=btn.getAttribute('data-cat');
+    document.getElementById('sheetTitle').textContent=btn.getAttribute('data-name');
+    document.getElementById('sheetDetail').textContent=btn.getAttribute('data-detail');
+    var msg="Hi "+BIZ+", I would like to enquire about "+btn.getAttribute('data-name')+". Please share the price and available slots.";
+    document.getElementById('sheetWa').href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+    setSheet(true);
+  });
+});
+sheet.querySelectorAll('[data-close-sheet]').forEach(function(el){
+  el.addEventListener('click',function(){setSheet(false)});
+});
+document.addEventListener('keydown',function(ev){
+  if(ev.key==='Escape'){setSheet(false);setDrawer(false)}
+});
+// booking form -> WhatsApp
+var form=document.getElementById('bookForm');
+var dateInput=document.getElementById('fDate');
+if(dateInput){dateInput.min=new Date().toISOString().split('T')[0];}
+form.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var name=document.getElementById('fName').value.trim();
+  var phone=document.getElementById('fPhone').value.trim();
+  var date=dateInput.value;
+  if(!name||!phone||!date){
+    alert('Please fill your name, phone number and preferred date.');
+    return;
+  }
+  var slot=document.getElementById('fSlot').value;
+  var service=document.getElementById('fService').value;
+  var note=document.getElementById('fNote').value.trim();
+  var lines=["Hi "+BIZ+", I'd like to book an appointment.",
+    "Name: "+name,"Phone: "+phone,"Preferred date: "+date];
+  if(slot)lines.push("Preferred time: "+slot);
+  if(service)lines.push("Service: "+service);
+  if(note)lines.push("Note: "+note);
+  window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(lines.join("\n")),'_blank');
+});
+})();
+</script>
+</body></html>
