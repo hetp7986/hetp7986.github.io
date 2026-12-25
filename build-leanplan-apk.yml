@@ -1,0 +1,55 @@
+name: Build LeanPlan APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["leanplan-app-src/**", ".github/workflows/build-leanplan-apk.yml"]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: leanplan-app-src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: leanplan-app-src/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Generate app icons (navy + gold ring)
+        run: |
+          pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          import os
+          NAVY=(10,20,36,255); GOLD=(201,162,75,255); IVORY=(243,236,217,255)
+          os.makedirs("assets", exist_ok=True)
+          def font(s):
+              p="/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
+              return ImageFont.truetype(p,s) if os.path.exists(p) else ImageFont.load_default()
+          def logo(img,ring=GOLD,text=IVORY,scale=1.0):
+              d=ImageDraw.Draw(img); cx=cy=512; r=int(348*scale)
+              d.ellipse([cx-r,cy-r,cx+r,cy+r],outline=ring,width=max(6,int(22*scale)))
+              d.text((cx,cy),"LP",font=font(int(307*scale)),fill=text,anchor="mm")
+          img=Image.new("RGBA",(1024,1024),NAVY); logo(img); img.save("assets/icon.png")
+          img.resize((196,196)).save("assets/favicon.png")
+          img=Image.new("RGBA",(1024,1024),(0,0,0,0)); logo(img,scale=0.72); img.save("assets/android-icon-foreground.png")
+          Image.new("RGBA",(1024,1024),NAVY).save("assets/android-icon-background.png")
+          img=Image.new("RGBA",(1024,1024),(0,0,0,0)); logo(img,ring=(255,255,255,255),text=(255,255,255,255),scale=0.72); img.save("assets/android-icon-monochrome.png")
+          img=Image.new("RGBA",(1024,1024),(0,0,0,0)); logo(img); img.save("assets/splash-icon.png")
+          PY
+      - run: npm ci || npm install
+      - run: npx expo prebuild --platform android --no-install
+      - name: Build release APK
+        working-directory: leanplan-app-src/android
+        run: ./gradlew assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leanplan-apk
+          path: leanplan-app-src/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
