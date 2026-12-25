@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0a1424",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "com.bizguides.leanplan"
+    },
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "com.bizguides.leanplan",
+      "supportsTablet": true
+    },
+    "name": "LeanPlan",
+    "orientation": "portrait",
+    "plugins": [
+      "expo-sharing"
+    ],
+    "scheme": "leanplan",
+    "slug": "leanplan-app",
+    "splash": {
+      "backgroundColor": "#0a1424",
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain"
+    },
+    "userInterfaceStyle": "dark",
+    "version": "1.0.0",
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "experiments": {
+      "baseUrl": "/leanplan"
+    }
+  }
+}
