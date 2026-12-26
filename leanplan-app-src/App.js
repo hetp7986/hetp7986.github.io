@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
-  ActivityIndicator,
+  Animated,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -13,850 +13,454 @@ import {
   View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { LinearGradient } from 'expo-linear-gradient';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Clipboard from 'expo-clipboard';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 
-// LeanPlan — Lean Model Canvas business planner
-// Premium dark navy + gold, matching the approved BizGuides-style preview.
-// All plans are stored on the phone (AsyncStorage). No login, no server.
+// LeanPlan v2 — luxury navy + champagne gold, ultra-simple flow.
+// One big button -> 9 tap questions -> one-page plan to share.
+// Plans live on the phone (AsyncStorage). No login, no server.
 
 const C = {
-  bg: '#0a1424',
-  bg2: '#081120',
-  card: '#0e1b31',
-  card2: '#12213c',
-  border: '#263b63',
+  navy: '#081222',
+  navy2: '#0c1a31',
+  card: 'rgba(255,255,255,0.055)',
+  border: 'rgba(255,255,255,0.11)',
   gold: '#c9a24b',
-  goldLight: '#e8c877',
-  ivory: '#f3ecd9',
-  muted: '#9fb0c8',
-  faint: '#7e90ad',
-  darkText: '#14100a',
+  goldLight: '#f0d48a',
+  goldPale: '#f7e7b4',
+  ivory: '#f6efdd',
+  muted: '#aebdd4',
+  faint: '#7f94b4',
+  dark: '#0a1424',
+  paper: '#fdf9ef',
+  paperInk: '#16233c',
+  paperGold: '#a07c2c',
 };
 const SERIF = Platform.select({ ios: 'Georgia', android: 'serif', default: 'Georgia' });
-const STORAGE_KEY = 'leanplan.plans.v1';
+const KEY = 'leanplan.plans.v2';
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
 
-// The 9 Lean Canvas blocks, in the recommended order to fill them.
-const BLOCKS = [
-  {
-    key: 'customer', title: 'Customer Segments', short: 'Customer',
-    q: 'Who exactly has this problem?',
-    formula: 'First customers: [specific group] in [place] who [behaviour].',
-    example: 'Salons & cleaning companies active on Instagram, with no website.',
-    tip: 'Be narrow. "Everyone" is not a customer. Name the very first 10 people you will sell to.',
-    placeholder: 'e.g. Salon owners in Pune who take bookings on Instagram DM…',
-  },
-  {
-    key: 'problem', title: 'Problem', short: 'Problem',
-    q: 'What are their top 1–3 problems?',
-    formula: 'They struggle with [pain]. Today they solve it by [existing alternative].',
-    example: 'Owners answer price/menu questions all day in DMs. Today: WhatsApp replies, one by one.',
-    tip: 'Write the problem in the customer\u2019s words. If they do nothing about it today, the pain may be too small.',
-    placeholder: 'Top problems + what they do today instead…',
-  },
-  {
-    key: 'uvp', title: 'Unique Value Proposition', short: 'Promise',
-    q: 'Why should they choose you?',
-    formula: 'We help [customer] get [result] without [pain].',
-    example: 'We help local businesses get a premium website without paying first — see your free demo, pay only if you love it.',
-    tip: 'One clear sentence. If a stranger cannot repeat your promise in 5 seconds, make it shorter.',
-    placeholder: 'We help … get … without …',
-  },
-  {
-    key: 'solution', title: 'Solution', short: 'Solution',
-    q: 'What is the smallest thing you can offer?',
-    formula: 'For each problem, one simple feature or service step.',
-    example: 'A ready demo website with services, prices and one-tap WhatsApp booking.',
-    tip: 'Keep it sketchy. This is the minimum that solves the problem, not a full feature list.',
-    placeholder: 'The simplest offer that solves each problem…',
-  },
-  {
-    key: 'channels', title: 'Channels', short: 'Channels',
-    q: 'How will you reach your first customers?',
-    formula: 'First channel: [where they already are]. Then: [second channel].',
-    example: 'Personalised Instagram DM with their own demo link, then one follow-up after 3 days.',
-    tip: 'Go where your customer already spends time. One channel that works beats five that don\u2019t.',
-    placeholder: 'Instagram DM, WhatsApp, calls, referrals, ads…',
-  },
-  {
-    key: 'revenue', title: 'Revenue Streams', short: 'Money',
-    q: 'How will you make money, and at what price?',
-    formula: '[Price] per [customer/order/month]. First sale target: [number].',
-    example: '₹5,000 starter website, ₹8,000 business website. Care plan later.',
-    tip: 'Write real numbers, not "subscriptions". Price is a guess until someone pays.',
-    placeholder: 'Price, payment type, first revenue target…',
-  },
-  {
-    key: 'costs', title: 'Cost Structure', short: 'Costs',
-    q: 'What will it cost to build, sell and run?',
-    formula: 'Fixed: [monthly costs]. Per customer: [variable cost].',
-    example: 'Domain/hosting, outreach time, 30% caller commission per closed deal.',
-    tip: 'Include your time. A business that only works with free labour is a hobby.',
-    placeholder: 'Tools, rent, delivery, commission, your time…',
-  },
-  {
-    key: 'metrics', title: 'Key Metrics', short: 'Metrics',
-    q: 'Which numbers prove it is working?',
-    formula: '[Action] → [response] → [sale]. Target: [number] per week.',
-    example: 'Demos sent → replies → calls → paid. Target: 2 replies per 10 demos.',
-    tip: 'Pick 3–5 numbers you will check every week. If a number never changes a decision, drop it.',
-    placeholder: 'The 3–5 numbers you will check weekly…',
-  },
-  {
-    key: 'advantage', title: 'Unfair Advantage', short: 'Advantage',
-    q: 'What cannot easily be copied or bought?',
-    formula: 'We have [asset/skill/access] that competitors don\u2019t.',
-    example: 'Demo-first system + a growing niche design library + local relationships.',
-    tip: 'It is okay to leave this blank at first. It grows with proof, customers and reputation.',
-    placeholder: 'Skill, community, data, partnership, brand…',
-  },
+const QUESTIONS = [
+  { label: 'Customer', q: 'Who will buy from you?', help: 'Tap one. You can change it anytime.', choices: [
+    ['Local shops & services', 'Salon, clinic, repair, cleaning', 'storefront-outline'],
+    ['Online buyers', 'People who buy on phone', 'earth'],
+    ['Students', 'School & college students', 'book-open-outline'],
+    ['Families', 'Homes near you', 'home-outline'],
+  ]},
+  { label: 'Problem', q: 'What is their problem?', help: 'What makes their life hard today?', choices: [
+    ['They waste time', 'Slow, manual work', 'clock-outline'],
+    ['It costs too much', 'They pay more than needed', 'cash'],
+    ['No good help', 'Hard to find trusted people', 'account-group-outline'],
+    ['They lose customers', 'No online presence', 'chart-line'],
+  ]},
+  { label: 'Why you', q: 'Why will they choose you?', help: 'Your one best reason.', choices: [
+    ['Best price', 'More value for money', 'tag-outline'],
+    ['Fast service', 'Done quickly, no waiting', 'lightning-bolt-outline'],
+    ['Best quality', 'Premium work, every time', 'diamond-stone'],
+    ['Easy & simple', 'No confusion at all', 'heart-outline'],
+  ]},
+  { label: 'You give', q: 'What will you give them?', help: 'What do they get from you?', choices: [
+    ['A service', 'You do the work for them', 'tools'],
+    ['A product', 'Something they can buy', 'package-variant-closed'],
+    ['An app / website', 'Digital product', 'cellphone'],
+    ['Food / delivery', 'Fresh, at their door', 'food-outline'],
+  ]},
+  { label: 'Find you', q: 'How will people find you?', help: 'Where will customers see you first?', choices: [
+    ['Instagram / WhatsApp', 'Social media first', 'message-outline'],
+    ['Google search', 'They search, you appear', 'magnify'],
+    ['Friends tell friends', 'Word of mouth', 'account-group-outline'],
+    ['My shop / office', 'Walk-in customers', 'storefront-outline'],
+  ]},
+  { label: 'Money', q: 'How will you earn money?', help: 'How do people pay you?', choices: [
+    ['Pay per order', 'Every sale earns', 'wallet-outline'],
+    ['Monthly plan', 'Regular monthly income', 'calendar-month-outline'],
+    ['One-time payment', 'Pay once, done', 'cash'],
+    ['Commission', 'You earn a share', 'chart-line'],
+  ]},
+  { label: 'Cost', q: 'What will it cost you?', help: 'Your main monthly cost.', choices: [
+    ['Almost nothing', 'Start with zero', 'star-outline'],
+    ['Tools & apps', 'Software and subscriptions', 'tools'],
+    ['Staff / help', 'People who work with you', 'account-group-outline'],
+    ['Ads & travel', 'Marketing and visits', 'lightning-bolt-outline'],
+  ]},
+  { label: 'Success', q: 'How will you know it is working?', help: 'One number you will watch.', choices: [
+    ['Number of customers', 'More buyers every month', 'account-group-outline'],
+    ['Money earned', 'Revenue growth', 'cash'],
+    ['Repeat buyers', 'They come back again', 'repeat'],
+    ['Good reviews', 'People praise your work', 'star-outline'],
+  ]},
+  { label: 'Special', q: 'What is special about you?', help: 'Something others cannot copy easily.', choices: [
+    ['My skill', 'Years of experience', 'diamond-stone'],
+    ['My low price', 'Nobody beats my price', 'tag-outline'],
+    ['My speed', 'Fastest in my area', 'lightning-bolt-outline'],
+    ['People trust me', 'Strong name & reputation', 'shield-check-outline'],
+  ]},
 ];
 
-const TEMPLATES = [
-  {
-    id: 'local', name: 'Local service', sub: 'Salon, clinic, cleaning, repair',
-    planName: 'My Local Service',
-    fill: {
-      customer: '[Service] customers in [city/area] who book on WhatsApp/Instagram.',
-      problem: 'Customers ask price & timing again and again. Today: phone calls and DMs.',
-      uvp: 'We help [customers] book [service] in one tap without calling again and again.',
-      channels: 'Instagram, Google Maps, WhatsApp broadcast, referrals.',
-      revenue: '₹[price] per service / package.',
-      metrics: 'Enquiries → bookings → repeat customers, checked weekly.',
-    },
-  },
-  {
-    id: 'store', name: 'Online store', sub: 'Products, delivery, repeat orders',
-    planName: 'My Online Store',
-    fill: {
-      customer: 'Buyers of [product] in [city/India] who order on Instagram/WhatsApp.',
-      problem: 'No catalogue with prices; every order needs 10 messages. Today: screenshots in DM.',
-      uvp: 'We help [buyers] order [product] in 2 minutes without DM confusion.',
-      channels: 'Instagram reels, WhatsApp catalogue, marketplaces.',
-      revenue: '₹[price] per order, average order value ₹[amount].',
-      metrics: 'Visitors → orders → repeat orders, checked weekly.',
-    },
-  },
-  {
-    id: 'saas', name: 'App / SaaS', sub: 'Users, subscription, retention',
-    planName: 'My App Idea',
-    fill: {
-      customer: '[Role] at [type/size of company] who do [task] every week.',
-      problem: '[Task] takes [hours] manually. Today: Excel / WhatsApp / paper.',
-      uvp: 'We help [role] finish [task] in [minutes] without [pain].',
-      channels: 'Communities, cold outreach, content, partnerships.',
-      revenue: '₹[price]/month per user or business.',
-      metrics: 'Signups → active users → paid → retained, checked weekly.',
-    },
-  },
-  {
-    id: 'restaurant', name: 'Restaurant / café', sub: 'Footfall, menu, delivery apps',
-    planName: 'My Restaurant',
-    fill: {
-      customer: 'People near [area] who eat out / order [cuisine] [how often].',
-      problem: 'Menu & prices not easy to see; peak-hour waiting. Today: calls and walk-ins.',
-      uvp: 'We help [customers] see the menu and order/book in one tap without waiting on calls.',
-      channels: 'Google Maps, Instagram, delivery apps, local flyers.',
-      revenue: 'Average bill ₹[amount], [covers] per day.',
-      metrics: 'Footfall/orders → average bill → repeat visits, checked weekly.',
-    },
-  },
+const seed = () => [
+  { id: 'seed-bizguides', name: 'BizGuides', sub: 'Websites for local businesses', updated: Date.now() - 86400000,
+    answers: ['Local shops & services', 'They lose customers', 'Easy & simple', 'An app / website', 'Instagram / WhatsApp', 'One-time payment', 'Tools & apps', '', ''] },
+  { id: 'seed-wedding', name: 'Wedding Video', sub: 'Invitation videos for couples', updated: Date.now() - 172800000,
+    answers: ['Families', 'They waste time', 'Best quality', 'A service', 'Instagram / WhatsApp', '', '', '', ''] },
 ];
-
-function emptyBlocks(fill) {
-  const blocks = {};
-  BLOCKS.forEach((b) => {
-    blocks[b.key] = { text: (fill && fill[b.key]) || '', kind: '' };
-  });
-  return blocks;
-}
-
-function makePlan(name, tagline, fill, version) {
-  const now = Date.now();
-  return {
-    id: `${now}-${Math.random().toString(36).slice(2, 8)}`,
-    name: name || 'New business plan',
-    tagline: tagline || '',
-    version: version || 1,
-    createdAt: now,
-    updatedAt: now,
-    blocks: emptyBlocks(fill),
-    riskiest: '',
-    nextTest: '',
-  };
-}
-
-function seedPlans() {
-  const biz = makePlan('BizGuides', 'Websites for local businesses', null, 3);
-  const bizText = {
-    customer: 'Instagram-active local businesses (salons, cleaning companies) with no website.',
-    problem: 'Repeated DM questions on price/services; no trust link to share. Today: manual WhatsApp/DM replies.',
-    uvp: 'We help local businesses get a premium website without paying first — see your free demo, pay only if you love it.',
-    solution: 'Premium demo website first, with services, prices and one-tap WhatsApp booking.',
-    channels: 'Instagram DM, WhatsApp, cold email, cold calls.',
-    revenue: '₹5,000 starter website · ₹8,000 business website.',
-    costs: 'Time, domain/hosting, tools, 30% caller commission.',
-  };
-  Object.keys(bizText).forEach((k) => { biz.blocks[k] = { text: bizText[k], kind: 'guess' }; });
-  biz.blocks.customer.kind = 'fact';
-  biz.blocks.problem.kind = 'fact';
-  biz.riskiest = 'uvp';
-  biz.nextTest = 'Send 10 personalised demos this week and measure replies.';
-
-  const wedding = makePlan('Wedding Video', '$100 invitation video for USA 2027 couples', null, 1);
-  const wedText = {
-    customer: 'USA couples marrying in 2027, active on Instagram.',
-    problem: 'Paper invitations are costly and slow to share with far-away guests.',
-    uvp: 'A premium 1-minute invitation video couples can share on WhatsApp/Instagram in one tap.',
-    solution: 'Ready sample styles; personalise photos, names, date and venue.',
-    channels: 'Instagram DM, Facebook bride groups, Threads.',
-  };
-  Object.keys(wedText).forEach((k) => { wedding.blocks[k] = { text: wedText[k], kind: 'guess' }; });
-  return [biz, wedding];
-}
-
-function doneCount(plan) {
-  return BLOCKS.filter((b) => plan.blocks[b.key] && plan.blocks[b.key].text.trim()).length;
-}
-function guessBlocks(plan) {
-  return BLOCKS.filter(
-    (b) => plan.blocks[b.key] && plan.blocks[b.key].text.trim() && plan.blocks[b.key].kind === 'guess'
-  );
-}
-function summaryText(plan) {
-  const lines = [`${plan.name} — Lean Canvas (v${plan.version})`];
-  if (plan.tagline) lines.push(plan.tagline);
-  lines.push('');
-  BLOCKS.forEach((b, i) => {
-    const v = plan.blocks[b.key];
-    lines.push(`${i + 1}. ${b.title}: ${v && v.text.trim() ? v.text.trim() : '—'}`);
-  });
-  if (plan.nextTest) lines.push('', `Next test: ${plan.nextTest}`);
-  lines.push('', 'Made with LeanPlan');
-  return lines.join('\n');
-}
-function esc(s) {
-  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-function pdfHtml(plan) {
-  const rows = BLOCKS.map((b, i) => {
-    const v = plan.blocks[b.key];
-    const kind = v && v.kind ? ` <span style="color:#a9832f;font-size:10px;font-weight:700">${v.kind.toUpperCase()}</span>` : '';
-    return `<div class="box"><div class="num">${i + 1}</div><h3>${esc(b.title)}${kind}</h3><p>${esc(v && v.text.trim() ? v.text.trim() : '—')}</p></div>`;
-  }).join('');
-  return `<!doctype html><html><head><meta charset="utf-8"><style>
-    body{font-family:Helvetica,Arial,sans-serif;background:#0a1424;color:#f3ecd9;margin:0;padding:36px}
-    .eyebrow{color:#c9a24b;letter-spacing:3px;font-size:10px;font-weight:700}
-    h1{font-family:Georgia,serif;font-weight:600;font-size:34px;margin:8px 0 4px}
-    .tag{color:#9fb0c8;margin:0 0 24px}
-    .grid{display:flex;flex-wrap:wrap;gap:12px}
-    .box{width:47%;background:#0e1b31;border:1px solid #263b63;border-radius:14px;padding:14px;box-sizing:border-box}
-    .num{display:inline-block;background:#c9a24b;color:#14100a;font-weight:800;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;font-size:11px}
-    h3{margin:8px 0 4px;font-size:14px} p{margin:0;color:#c3cede;font-size:12.5px;line-height:1.5}
-    .test{margin-top:18px;background:rgba(201,162,75,.12);border:1px solid #c9a24b;border-radius:14px;padding:14px}
-    .foot{margin-top:22px;color:#7e90ad;font-size:11px}
-  </style></head><body>
-    <div class="eyebrow">LEAN MODEL CANVAS · V${plan.version}</div>
-    <h1>${esc(plan.name)}</h1><p class="tag">${esc(plan.tagline)}</p>
-    <div class="grid">${rows}</div>
-    ${plan.nextTest ? `<div class="test"><b style="color:#e8c877">Next test:</b> ${esc(plan.nextTest)}</div>` : ''}
-    <div class="foot">Made with LeanPlan · ${new Date().toLocaleDateString()}</div>
-  </body></html>`;
-}
+const doneCount = (p) => p.answers.filter((a) => a && a.trim()).length;
+const planText = (p) =>
+  `${p.name} — One-Page Business Plan\n` +
+  QUESTIONS.map((q, i) => `${q.label}: ${p.answers[i] || '—'}`).join('\n') +
+  `\n\nPrepared with LeanPlan`;
 
 export default function App() {
-  const [loaded, setLoaded] = useState(false);
-  const [plans, setPlans] = useState([]);
-  const [activeId, setActiveId] = useState(null);
-  const [tab, setTab] = useState('home');
+  const [plans, setPlans] = useState(null);
+  const [screen, setScreen] = useState('home'); // home | q | plan
+  const [currentId, setCurrentId] = useState(null);
   const [step, setStep] = useState(0);
-  const [newName, setNewName] = useState('');
-  const [notice, setNotice] = useState('');
-  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
-  const noticeTimer = useRef(null);
+  const [own, setOwn] = useState('');
+  const [confirmDelete, setConfirmDelete] = useState(null);
+  const fade = useRef(new Animated.Value(0)).current;
+  const rise = useRef(new Animated.Value(16)).current;
 
   useEffect(() => {
     (async () => {
       try {
-        const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) {
-            setPlans(parsed);
-            setActiveId(parsed[0].id);
-            setLoaded(true);
-            return;
-          }
-        }
-      } catch (e) { /* fall through to seed */ }
-      const seeds = seedPlans();
-      setPlans(seeds);
-      setActiveId(seeds[0].id);
-      setLoaded(true);
+        const raw = await AsyncStorage.getItem(KEY);
+        setPlans(raw ? JSON.parse(raw) : seed());
+      } catch { setPlans(seed()); }
     })();
   }, []);
 
   useEffect(() => {
-    if (loaded) AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(plans)).catch(() => {});
-  }, [plans, loaded]);
+    if (plans) AsyncStorage.setItem(KEY, JSON.stringify(plans)).catch(() => {});
+  }, [plans]);
 
-  const plan = useMemo(
-    () => plans.find((p) => p.id === activeId) || plans[0] || null,
-    [plans, activeId]
-  );
+  useEffect(() => {
+    fade.setValue(0); rise.setValue(16);
+    Animated.parallel([
+      Animated.timing(fade, { toValue: 1, duration: 420, useNativeDriver: true }),
+      Animated.timing(rise, { toValue: 0, duration: 420, useNativeDriver: true }),
+    ]).start();
+  }, [screen, step]);
 
-  function flash(msg) {
-    setNotice(msg);
-    if (noticeTimer.current) clearTimeout(noticeTimer.current);
-    noticeTimer.current = setTimeout(() => setNotice(''), 2600);
-  }
-  function updatePlan(id, patch) {
-    setPlans((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, ...patch, updatedAt: Date.now() } : p))
-    );
-  }
-  function updateBlock(key, patch) {
-    if (!plan) return;
-    updatePlan(plan.id, {
-      blocks: { ...plan.blocks, [key]: { ...plan.blocks[key], ...patch } },
-    });
-  }
-  function createPlan(name, tagline, fill) {
-    const p = makePlan(name, tagline, fill, 1);
-    setPlans((prev) => [p, ...prev]);
-    setActiveId(p.id);
-    setStep(0);
-    setTab('guide');
-    flash('New plan created — answer question 1');
-  }
-  function duplicatePlan(source) {
-    const copy = JSON.parse(JSON.stringify(source));
-    copy.id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    copy.version = (source.version || 1) + 1;
-    copy.createdAt = Date.now();
-    copy.updatedAt = Date.now();
-    setPlans((prev) => [copy, ...prev]);
-    setActiveId(copy.id);
-    flash(`Saved as ${copy.name} v${copy.version}`);
-  }
-  function deletePlan(id) {
-    setPlans((prev) => {
-      const next = prev.filter((p) => p.id !== id);
-      if (activeId === id && next.length) setActiveId(next[0].id);
-      return next.length ? next : [makePlan('New business plan', '', null, 1)];
-    });
-    setConfirmDeleteId(null);
-    flash('Plan deleted');
-  }
-  async function exportPdf() {
-    if (!plan) return;
+  const current = plans?.find((p) => p.id === currentId) || null;
+
+  const updatePlan = (id, patch) =>
+    setPlans((ps) => ps.map((p) => (p.id === id ? { ...p, ...patch, updated: Date.now() } : p)));
+
+  const startNew = () => {
+    const p = { id: `p${Date.now()}`, name: 'My Business Plan', sub: 'New plan', updated: Date.now(), answers: Array(9).fill('') };
+    setPlans((ps) => [p, ...ps]);
+    setCurrentId(p.id); setStep(0); setOwn(''); setScreen('q');
+  };
+
+  const openPlan = (p) => {
+    setCurrentId(p.id);
+    const firstEmpty = p.answers.findIndex((a) => !a || !a.trim());
+    if (doneCount(p) === 9) setScreen('plan');
+    else { setStep(firstEmpty === -1 ? 0 : firstEmpty); setOwn(''); setScreen('q'); }
+  };
+
+  const setAnswer = (value) => {
+    if (!current) return;
+    const answers = [...current.answers];
+    answers[step] = value;
+    updatePlan(current.id, { answers });
+  };
+
+  const next = () => {
+    if (own.trim()) setAnswer(own.trim());
+    setOwn('');
+    if (step === 8) setScreen('plan'); else setStep(step + 1);
+  };
+  const skip = () => { setAnswer(''); setOwn(''); if (step === 8) setScreen('plan'); else setStep(step + 1); };
+  const back = () => { setOwn(''); if (step === 0) setScreen('home'); else setStep(step - 1); };
+
+  const sharePlan = async () => { if (current) { try { await Share.share({ message: planText(current) }); } catch {} } };
+  const pdfPlan = async () => {
+    if (!current) return;
+    const rows = QUESTIONS.map((q, i) =>
+      `<tr><td style="color:#a07c2c;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:11px;padding:10px 14px 10px 0;vertical-align:top;width:110px">${q.label}</td><td style="padding:10px 0;border-bottom:1px solid #e9ddbd;font-size:15px">${(current.answers[i] || '—').replace(/</g, '&lt;')}</td></tr>`).join('');
+    const html = `<div style="font-family:Georgia,serif;background:#fdf9ef;color:#16233c;padding:44px;border:2px solid #c9a24b">
+      <div style="text-align:center;color:#a07c2c;letter-spacing:3px;font-size:11px;text-transform:uppercase">LeanPlan · One-Page Plan</div>
+      <h1 style="text-align:center;margin:10px 0 4px">${current.name.replace(/</g, '&lt;')}</h1>
+      <div style="text-align:center;color:#c9a24b">◆</div>
+      <table style="width:100%;border-collapse:collapse;margin-top:14px">${rows}</table>
+      <div style="margin-top:22px;color:#8a7a52;font-size:11px;letter-spacing:1.5px;text-transform:uppercase">Prepared with LeanPlan</div></div>`;
     try {
-      const { uri } = await Print.printToFileAsync({ html: pdfHtml(plan) });
-      if (await Sharing.isAvailableAsync()) {
-        await Sharing.shareAsync(uri, { mimeType: 'application/pdf', dialogTitle: `${plan.name} — Lean Canvas` });
-      } else {
-        flash('PDF created on this device');
-      }
-    } catch (e) {
-      flash('PDF export failed — try Share summary instead');
-    }
-  }
-  async function shareSummary() {
-    if (!plan) return;
-    try { await Share.share({ message: summaryText(plan), title: `${plan.name} — Lean Canvas` }); }
-    catch (e) { /* user cancelled */ }
-  }
-  async function copySummary() {
-    if (!plan) return;
-    await Clipboard.setStringAsync(summaryText(plan));
-    flash('Summary copied — paste it anywhere');
-  }
+      const { uri } = await Print.printToFileAsync({ html });
+      if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(uri, { mimeType: 'application/pdf' });
+    } catch {}
+  };
 
-  if (!loaded || !plan) {
+  if (!plans) {
     return (
-      <SafeAreaView style={[styles.root, styles.center]}>
+      <View style={[s.root, s.center]}>
         <StatusBar style="light" />
-        <ActivityIndicator color={C.gold} size="large" />
-        <Text style={[styles.muted, { marginTop: 12 }]}>Loading your plans…</Text>
-      </SafeAreaView>
+        <Text style={s.loading}>LeanPlan</Text>
+      </View>
     );
   }
-
-  const done = doneCount(plan);
-  const pct = Math.round((done / 9) * 100);
-  const guesses = guessBlocks(plan);
-  const block = BLOCKS[step];
-  const blockValue = plan.blocks[block.key] || { text: '', kind: '' };
-  const nextEmpty = BLOCKS.findIndex((b) => !plan.blocks[b.key].text.trim());
 
   return (
-    <SafeAreaView style={styles.root}>
+    <View style={s.root}>
       <StatusBar style="light" />
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-          {tab === 'home' && (
-            <View>
-              <View style={styles.topRow}>
-                <Text style={styles.logo}>Lean<Text style={{ color: C.gold }}>Plan</Text></Text>
-                <View style={styles.avatar}><Text style={styles.avatarText}>H</Text></View>
-              </View>
-              <Text style={styles.eyebrow}>PREMIUM BUSINESS PLANNER</Text>
-              <Text style={styles.h1}>Your business,{'\n'}<Text style={styles.h1em}>on one page.</Text></Text>
-              <Text style={styles.sub}>
-                Answer 9 guided questions. Get a clear plan you can test, share and improve.
-              </Text>
-
-              <View style={styles.card}>
-                <View style={styles.rowBetween}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.cardTitle}>{plan.name}</Text>
-                    <Text style={styles.meta}>{plan.tagline || 'Lean Canvas'} · v{plan.version}</Text>
-                  </View>
-                  <View style={styles.pill}><Text style={styles.pillText}>{done} of 9 done</Text></View>
-                </View>
-                <View style={styles.bar}><View style={[styles.barFill, { width: `${pct}%` }]} /></View>
-                <Text style={styles.meta}>
-                  {nextEmpty >= 0
-                    ? `Next: ${BLOCKS[nextEmpty].title}`
-                    : 'All 9 blocks complete'}
-                  {plan.nextTest ? ` · Next test: ${plan.nextTest}` : ''}
-                </Text>
-                <Pressable
-                  style={styles.btnGold}
-                  onPress={() => { setStep(nextEmpty >= 0 ? nextEmpty : 0); setTab('guide'); }}
-                >
-                  <Text style={styles.btnGoldText}>Continue plan →</Text>
-                </Pressable>
-              </View>
-
-              <Text style={styles.section}>START A NEW PLAN</Text>
-              <TextInput
-                style={styles.nameInput}
-                value={newName}
-                onChangeText={setNewName}
-                placeholder="Business / idea name…"
-                placeholderTextColor={C.faint}
-              />
-              <Pressable
-                style={styles.btnIvory}
-                onPress={() => { createPlan(newName.trim() || 'New business plan', '', null); setNewName(''); }}
-              >
-                <Text style={styles.btnIvoryText}>+ Blank canvas</Text>
-              </Pressable>
-
-              <Text style={styles.section}>OR START FROM A TEMPLATE</Text>
-              <View style={styles.tempGrid}>
-                {TEMPLATES.map((t) => (
-                  <Pressable
-                    key={t.id}
-                    style={styles.temp}
-                    onPress={() => createPlan(newName.trim() || t.planName, t.sub, t.fill)}
-                  >
-                    <Text style={styles.tempName}>{t.name}</Text>
-                    <Text style={styles.meta}>{t.sub}</Text>
-                  </Pressable>
-                ))}
-              </View>
-
-              <Text style={styles.section}>MY PLANS</Text>
-              {plans.map((p) => {
-                const d = doneCount(p);
-                const isActive = p.id === plan.id;
-                return (
-                  <Pressable
-                    key={p.id}
-                    style={[styles.planRow, isActive && styles.planRowActive]}
-                    onPress={() => { setActiveId(p.id); setTab('canvas'); }}
-                  >
-                    <View style={{ flex: 1 }}>
-                      <Text style={styles.planName}>{p.name} <Text style={styles.meta}>v{p.version}</Text></Text>
-                      <Text style={styles.meta}>{d} of 9 blocks · {Math.round((d / 9) * 100)}%</Text>
-                      <View style={[styles.bar, { marginTop: 8, marginBottom: 0 }]}>
-                        <View style={[styles.barFill, { width: `${(d / 9) * 100}%` }]} />
+      <LinearGradient colors={['#0e1e3a', '#081222', '#050d1a']} style={StyleSheet.absoluteFill} />
+      <View style={s.glow} />
+      <View style={s.frame} pointerEvents="none" />
+      <SafeAreaView style={{ flex: 1 }}>
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+          <Animated.View style={{ flex: 1, opacity: fade, transform: [{ translateY: rise }] }}>
+            <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+              {screen === 'home' && (
+                <>
+                  <View style={s.topRow}>
+                    <View style={s.brandRow}>
+                      <LinearGradient colors={['#f4dc96', '#c9a24b', '#a87f2e']} style={s.coin}>
+                        <View style={s.coinInner}><Text style={s.coinText}>LP</Text></View>
+                      </LinearGradient>
+                      <View>
+                        <Text style={s.brand}>Lean<Text style={{ color: C.goldLight }}>Plan</Text></Text>
+                        <Text style={s.tag}>BUSINESS, MADE SIMPLE</Text>
                       </View>
                     </View>
-                    <Pressable style={styles.smallBtn} onPress={() => duplicatePlan(p)}>
-                      <Text style={styles.smallBtnText}>Duplicate</Text>
-                    </Pressable>
-                    <Pressable
-                      style={styles.smallBtn}
-                      onPress={() => (confirmDeleteId === p.id ? deletePlan(p.id) : setConfirmDeleteId(p.id))}
-                    >
-                      <Text style={[styles.smallBtnText, confirmDeleteId === p.id && { color: '#ff9d8a' }]}>
-                        {confirmDeleteId === p.id ? 'Sure?' : 'Delete'}
-                      </Text>
-                    </Pressable>
-                  </Pressable>
-                );
-              })}
-            </View>
-          )}
+                    <View style={s.est}><Text style={s.estText}>EST. 2026</Text></View>
+                  </View>
 
-          {tab === 'canvas' && (
-            <View>
-              <View style={styles.topRow}>
-                <Text style={styles.logoSmall}>{plan.name}</Text>
-                <View style={styles.pill}><Text style={styles.pillText}>One-page canvas</Text></View>
-              </View>
-              <Text style={styles.eyebrow}>LEAN MODEL CANVAS</Text>
-              <Text style={styles.h2}>The 9 blocks</Text>
-              <Text style={styles.sub}>Tap any block to edit it. Numbers show the smart order to fill.</Text>
-              <View style={styles.grid}>
-                {BLOCKS.map((b, i) => {
-                  const v = plan.blocks[b.key];
-                  const filled = v && v.text.trim();
-                  return (
-                    <Pressable
-                      key={b.key}
-                      style={[styles.blk, b.key === 'uvp' && styles.blkWide]}
-                      onPress={() => { setStep(i); setTab('guide'); }}
-                    >
-                      <View style={styles.rowBetween}>
-                        <View style={styles.num}><Text style={styles.numText}>{i + 1}</Text></View>
-                        {filled ? <Text style={styles.tick}>✓</Text> : null}
+                  <View style={s.eyebrowRow}><View style={s.eyebrowLine} /><Text style={s.eyebrow}>YOUR BUSINESS PLAN</Text><View style={[s.eyebrowLine, { flex: 1, opacity: 0.4 }]} /></View>
+                  <Text style={s.h1}>One page.{'\n'}Nine questions.{'\n'}<Text style={s.h1Gold}>Zero confusion.</Text></Text>
+                  <Text style={s.lead}>Answer by tapping. In two minutes, your full business plan is ready to share.</Text>
+
+                  <Pressable onPress={startNew} style={({ pressed }) => [pressed && { transform: [{ scale: 0.99 }] }]}>
+                    <LinearGradient colors={['#f4dc96', '#c9a24b', '#e8c877']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.cta}>
+                      <Text style={s.ctaText}>MAKE MY PLAN</Text>
+                      <View style={s.ctaArrow}><Text style={s.ctaArrowText}>→</Text></View>
+                    </LinearGradient>
+                  </Pressable>
+                  <View style={s.noteRow}>
+                    <Text style={[s.note, { color: C.goldLight, fontWeight: '800' }]}>FREE</Text>
+                    <Text style={s.note}>WORKS OFFLINE</Text>
+                    <Text style={s.note}>NO SIGN-UP</Text>
+                  </View>
+
+                  <View style={s.secRow}><Text style={s.secTitle}>My plans</Text><Text style={s.secLink}>SEE ALL</Text></View>
+                  {plans.map((p) => (
+                    <Pressable key={p.id} onPress={() => openPlan(p)} onLongPress={() => setConfirmDelete(p.id)} style={s.planCard}>
+                      <View style={s.ring}><Text style={s.ringText}>{doneCount(p)}/9</Text></View>
+                      <View style={{ flex: 1 }}>
+                        <Text style={s.planName}>{p.name}</Text>
+                        <Text style={s.planSub}>{p.sub || 'Business plan'}</Text>
                       </View>
-                      <Text style={styles.blkTitle}>{b.title}</Text>
-                      <Text style={styles.blkText} numberOfLines={4}>
-                        {filled ? v.text.trim() : b.placeholder}
-                      </Text>
-                      {filled && v.kind ? (
-                        <Text style={styles.kindTag}>{v.kind === 'fact' ? 'FACT' : 'GUESS — TEST IT'}</Text>
-                      ) : null}
-                    </Pressable>
-                  );
-                })}
-              </View>
-              <Pressable style={[styles.btnGold, { marginTop: 14 }]} onPress={() => setTab('plan')}>
-                <Text style={styles.btnGoldText}>See business plan summary →</Text>
-              </Pressable>
-            </View>
-          )}
-
-          {tab === 'guide' && (
-            <View>
-              <View style={styles.topRow}>
-                <Text style={styles.logoSmall}>{plan.name}</Text>
-                <View style={styles.pill}><Text style={styles.pillText}>Step {step + 1} of 9</Text></View>
-              </View>
-              <View style={styles.steps}>
-                {BLOCKS.map((b, i) => (
-                  <Pressable
-                    key={b.key}
-                    style={[styles.stepBar, i <= step && styles.stepBarOn]}
-                    onPress={() => setStep(i)}
-                  />
-                ))}
-              </View>
-              <Text style={styles.eyebrow}>{block.title.toUpperCase()}</Text>
-              <Text style={styles.question}>{block.q}</Text>
-              <Text style={styles.sub}>
-                Formula: <Text style={{ color: C.goldLight, fontWeight: '700' }}>{block.formula}</Text>
-              </Text>
-              <TextInput
-                style={styles.bigInput}
-                value={blockValue.text}
-                onChangeText={(text) => updateBlock(block.key, { text })}
-                placeholder={block.placeholder}
-                placeholderTextColor={C.faint}
-                multiline
-                textAlignVertical="top"
-              />
-              <View style={styles.toggle}>
-                {[
-                  { id: 'fact', label: 'Fact — I have proof' },
-                  { id: 'guess', label: 'Guess — need to test' },
-                ].map((o) => (
-                  <Pressable
-                    key={o.id}
-                    style={[styles.toggleBtn, blockValue.kind === o.id && styles.toggleBtnOn]}
-                    onPress={() => updateBlock(block.key, { kind: blockValue.kind === o.id ? '' : o.id })}
-                  >
-                    <Text style={[styles.toggleText, blockValue.kind === o.id && styles.toggleTextOn]}>
-                      {o.label}
-                    </Text>
-                  </Pressable>
-                ))}
-              </View>
-              <View style={styles.hint}>
-                <Text style={styles.hintText}>
-                  <Text style={{ fontWeight: '800', color: C.goldLight }}>Example: </Text>
-                  {block.example}
-                </Text>
-                <Text style={[styles.hintText, { marginTop: 8 }]}>
-                  <Text style={{ fontWeight: '800', color: C.goldLight }}>Coach tip: </Text>
-                  {block.tip}
-                </Text>
-              </View>
-              <Text style={[styles.meta, { textAlign: 'center', marginBottom: 10 }]}>
-                Saved automatically on this phone
-              </Text>
-              <View style={styles.navBtns}>
-                <Pressable
-                  style={[styles.btnGhost, { flex: 1 }]}
-                  onPress={() => (step > 0 ? setStep(step - 1) : setTab('canvas'))}
-                >
-                  <Text style={styles.btnGhostText}>{step > 0 ? '← Back' : 'Canvas'}</Text>
-                </Pressable>
-                <Pressable
-                  style={[styles.btnGold, { flex: 2, marginTop: 0 }]}
-                  onPress={() => (step < 8 ? setStep(step + 1) : setTab('plan'))}
-                >
-                  <Text style={styles.btnGoldText}>
-                    {step < 8 ? `Save & next: ${BLOCKS[step + 1].short} →` : 'Finish — see plan →'}
-                  </Text>
-                </Pressable>
-              </View>
-            </View>
-          )}
-
-          {tab === 'plan' && (
-            <View>
-              <View style={styles.topRow}>
-                <Text style={styles.logoSmall}>{plan.name}</Text>
-                <View style={styles.pill}><Text style={styles.pillText}>Ready to share</Text></View>
-              </View>
-              <View style={styles.card}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-                  <View style={styles.ring}><Text style={styles.ringText}>{pct}%</Text></View>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.cardTitle}>
-                      {pct === 100 ? 'Complete canvas' : pct >= 60 ? 'Strong start' : 'Keep going'}
-                    </Text>
-                    <Text style={styles.meta}>
-                      {done} of 9 blocks complete.{'\n'}
-                      {guesses.length
-                        ? `${guesses.length} guess${guesses.length > 1 ? 'es' : ''} still need a real test.`
-                        : 'No untested guesses marked.'}
-                    </Text>
-                  </View>
-                </View>
-              </View>
-
-              <View style={styles.card}>
-                {BLOCKS.map((b) => (
-                  <View key={b.key} style={styles.summaryRow}>
-                    <Text style={styles.summaryLabel}>{b.short}</Text>
-                    <Text style={styles.summaryValue}>
-                      {plan.blocks[b.key].text.trim() || '— not filled yet'}
-                    </Text>
-                  </View>
-                ))}
-              </View>
-
-              <Text style={styles.section}>RISKIEST GUESS → NEXT TEST</Text>
-              {guesses.length ? (
-                <View style={styles.chipWrap}>
-                  {guesses.map((b) => (
-                    <Pressable
-                      key={b.key}
-                      style={[styles.chip, plan.riskiest === b.key && styles.chipOn]}
-                      onPress={() => updatePlan(plan.id, { riskiest: b.key })}
-                    >
-                      <Text style={[styles.chipText, plan.riskiest === b.key && styles.chipTextOn]}>
-                        {b.short}
-                      </Text>
+                      {confirmDelete === p.id ? (
+                        <Pressable onPress={() => { setPlans((ps) => ps.filter((x) => x.id !== p.id)); setConfirmDelete(null); }} style={s.deleteBtn}>
+                          <Text style={s.deleteText}>Delete?</Text>
+                        </Pressable>
+                      ) : (
+                        <View style={s.chev}><Text style={s.chevText}>›</Text></View>
+                      )}
                     </Pressable>
                   ))}
-                </View>
-              ) : (
-                <Text style={styles.meta}>
-                  Mark a block as “Guess” in the Guide, then pick the riskiest one here.
-                </Text>
+                  <Text style={s.hint}>Long-press a plan to delete it.</Text>
+                </>
               )}
-              <TextInput
-                style={[styles.bigInput, { minHeight: 76, marginTop: 12 }]}
-                value={plan.nextTest}
-                onChangeText={(nextTest) => updatePlan(plan.id, { nextTest })}
-                placeholder="Next test: e.g. Send 10 demos this week, measure replies…"
-                placeholderTextColor={C.faint}
-                multiline
-                textAlignVertical="top"
-              />
 
-              <Pressable style={[styles.btnGold, { marginTop: 16 }]} onPress={exportPdf}>
-                <Text style={styles.btnGoldText}>Export one-page PDF</Text>
-              </Pressable>
-              <Pressable style={styles.btnGhost} onPress={shareSummary}>
-                <Text style={styles.btnGhostText}>Share summary</Text>
-              </Pressable>
-              <Pressable style={styles.btnGhost} onPress={copySummary}>
-                <Text style={styles.btnGhostText}>Copy summary</Text>
-              </Pressable>
-              <Pressable style={styles.btnIvory} onPress={() => duplicatePlan(plan)}>
-                <Text style={styles.btnIvoryText}>Duplicate as v{plan.version + 1}</Text>
-              </Pressable>
-            </View>
-          )}
-        </ScrollView>
+              {screen === 'q' && current && (
+                <>
+                  <View style={s.topRow}>
+                    <Pressable onPress={back} style={s.backBtn}><Text style={s.backText}>←</Text></Pressable>
+                    <View style={{ alignItems: 'center' }}>
+                      <Text style={s.stepLabel}>QUESTION</Text>
+                      <Text style={s.stepNum}>{step + 1} of 9</Text>
+                    </View>
+                    <View style={{ width: 44 }} />
+                  </View>
+                  <View style={s.track}>
+                    <LinearGradient colors={['#a87f2e', '#f4dc96']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
+                      style={[s.trackFill, { width: `${((step + 1) / 9) * 100}%` }]} />
+                    <View style={[s.diamond, { left: `${((step + 1) / 9) * 100}%` }]} />
+                  </View>
+                  <Text style={s.chapter}>— Chapter {ROMAN[step]}</Text>
+                  <Text style={s.question}>{QUESTIONS[step].q}</Text>
+                  <Text style={s.help}>{QUESTIONS[step].help}</Text>
 
-        {notice ? (
-          <View style={styles.notice}><Text style={styles.noticeText}>{notice}</Text></View>
-        ) : null}
+                  {QUESTIONS[step].choices.map(([title, sub, icon]) => {
+                    const sel = current.answers[step] === title;
+                    const inner = (
+                      <>
+                        <View style={[s.choiceIcon, sel && s.choiceIconSel]}>
+                          <MaterialCommunityIcons name={icon} size={24} color={C.goldLight} />
+                        </View>
+                        <View style={{ flex: 1 }}>
+                          <Text style={[s.choiceTitle, sel && { color: C.dark }]}>{title}</Text>
+                          <Text style={[s.choiceSub, sel && { color: '#4c3f1d' }]}>{sub}</Text>
+                        </View>
+                        <View style={[s.check, sel && s.checkSel]}>{sel && <Text style={s.checkText}>✓</Text>}</View>
+                      </>
+                    );
+                    return (
+                      <Pressable key={title} onPress={() => { setAnswer(title); setOwn(''); }}>
+                        {sel ? (
+                          <LinearGradient colors={['#f7e7b4', '#e8c877', '#d4af37']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[s.choice, s.choiceSel]}>
+                            {inner}
+                          </LinearGradient>
+                        ) : (
+                          <View style={s.choice}>{inner}</View>
+                        )}
+                      </Pressable>
+                    );
+                  })}
 
-        <View style={styles.bottomNav}>
-          {[
-            { id: 'home', label: 'Home', icon: '⌂' },
-            { id: 'canvas', label: 'Canvas', icon: '▦' },
-            { id: 'guide', label: 'Guide', icon: '➜' },
-            { id: 'plan', label: 'Plan', icon: '▤' },
-          ].map((n) => (
-            <Pressable
-              key={n.id}
-              style={[styles.navItem, tab === n.id && styles.navItemOn]}
-              onPress={() => setTab(n.id)}
-            >
-              <Text style={[styles.navIcon, tab === n.id && styles.navOn]}>{n.icon}</Text>
-              <Text style={[styles.navLabel, tab === n.id && styles.navOn]}>{n.label}</Text>
-            </Pressable>
-          ))}
-        </View>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+                  <TextInput
+                    value={own}
+                    onChangeText={setOwn}
+                    placeholder="Or write your own answer…"
+                    placeholderTextColor="#7188a9"
+                    style={s.own}
+                    returnKeyType="done"
+                    onSubmitEditing={next}
+                  />
+
+                  <Pressable onPress={next} style={({ pressed }) => [pressed && { transform: [{ scale: 0.99 }] }]}>
+                    <LinearGradient colors={['#f4dc96', '#c9a24b', '#e8c877']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.cta}>
+                      <Text style={s.ctaText}>{step === 8 ? 'SEE MY PLAN' : 'NEXT'}</Text>
+                      <View style={s.ctaArrow}><Text style={s.ctaArrowText}>{step === 8 ? '✓' : '→'}</Text></View>
+                    </LinearGradient>
+                  </Pressable>
+                  <Pressable onPress={skip}><Text style={s.skip}>SKIP THIS QUESTION</Text></Pressable>
+                </>
+              )}
+
+              {screen === 'plan' && current && (
+                <>
+                  <View style={s.topRow}>
+                    <Pressable onPress={() => { setStep(8); setScreen('q'); }} style={s.backBtn}><Text style={s.backText}>←</Text></Pressable>
+                    <View style={s.badge}><Text style={s.badgeText}>◆ PLAN READY</Text></View>
+                    <View style={{ width: 44 }} />
+                  </View>
+                  <View style={{ height: 20 }} />
+                  <View style={s.paper}>
+                    <View style={s.paperFrame} pointerEvents="none" />
+                    <Text style={s.paperEyebrow}>LEANPLAN · ONE-PAGE PLAN</Text>
+                    <TextInput
+                      value={current.name}
+                      onChangeText={(t) => updatePlan(current.id, { name: t })}
+                      style={s.paperTitle}
+                      textAlign="center"
+                    />
+                    <View style={s.ornRow}><View style={s.ornLine} /><View style={s.ornDiamond} /><View style={s.ornLine} /></View>
+                    {QUESTIONS.map((q, i) => (
+                      <Pressable key={q.label} onPress={() => { setStep(i); setOwn(''); setScreen('q'); }} style={s.paperRow}>
+                        <Text style={s.paperLabel}>{q.label.toUpperCase()}</Text>
+                        <Text style={s.paperValue}>{current.answers[i] || '— tap to answer —'}</Text>
+                      </Pressable>
+                    ))}
+                    <Text style={s.sign}>PREPARED WITH LEANPLAN</Text>
+                    <LinearGradient colors={['#f4dc96', '#c9a24b', '#8a671f']} style={s.seal}>
+                      <Text style={s.sealText}>LP</Text>
+                    </LinearGradient>
+                  </View>
+
+                  <View style={{ height: 22 }} />
+                  <Pressable onPress={sharePlan} style={({ pressed }) => [pressed && { transform: [{ scale: 0.99 }] }]}>
+                    <LinearGradient colors={['#f4dc96', '#c9a24b', '#e8c877']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.cta}>
+                      <Text style={s.ctaText}>SHARE PLAN</Text>
+                      <View style={s.ctaArrow}><Text style={s.ctaArrowText}>↗</Text></View>
+                    </LinearGradient>
+                  </Pressable>
+                  <View style={s.ghostRow}>
+                    <Pressable onPress={pdfPlan} style={s.ghost}><Text style={s.ghostText}>PDF</Text></Pressable>
+                    <Pressable onPress={startNew} style={s.ghost}><Text style={s.ghostText}>MAKE ANOTHER</Text></Pressable>
+                    <Pressable onPress={() => setScreen('home')} style={s.ghost}><Text style={s.ghostText}>HOME</Text></Pressable>
+                  </View>
+                  <Text style={s.hint}>Tap the plan name to rename it. Tap any line to change that answer.</Text>
+                </>
+              )}
+            </ScrollView>
+          </Animated.View>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </View>
   );
 }
 
-const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: C.bg },
+const s = StyleSheet.create({
+  root: { flex: 1, backgroundColor: C.navy },
   center: { alignItems: 'center', justifyContent: 'center' },
-  scroll: { padding: 18, paddingBottom: 28 },
-  topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
-  rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 },
-  logo: { color: C.ivory, fontSize: 22, fontWeight: '800', letterSpacing: -0.5 },
-  logoSmall: { color: C.ivory, fontSize: 18, fontWeight: '800', flex: 1 },
-  avatar: {
-    width: 37, height: 37, borderRadius: 19, borderWidth: 2, borderColor: C.gold,
-    alignItems: 'center', justifyContent: 'center',
-  },
-  avatarText: { color: C.goldLight, fontWeight: '800' },
-  eyebrow: { color: C.gold, fontSize: 10.5, fontWeight: '800', letterSpacing: 2.2, marginBottom: 8 },
-  h1: { fontFamily: SERIF, color: '#f7f1de', fontSize: 32, lineHeight: 37, marginBottom: 8 },
-  h1em: { color: C.goldLight, fontStyle: 'italic' },
-  h2: { fontFamily: SERIF, color: '#f7f1de', fontSize: 27, marginBottom: 6 },
-  question: { fontFamily: SERIF, color: '#f7f1de', fontSize: 26, lineHeight: 32, marginBottom: 8 },
-  sub: { color: C.muted, fontSize: 14, lineHeight: 21, marginBottom: 16 },
-  meta: { color: '#93a5c0', fontSize: 12.5, lineHeight: 18 },
-  muted: { color: C.muted, fontSize: 14 },
-  card: {
-    backgroundColor: C.card, borderWidth: 1, borderColor: C.border,
-    borderRadius: 20, padding: 16, marginBottom: 12,
-  },
-  cardTitle: { color: C.ivory, fontSize: 17, fontWeight: '800' },
-  pill: {
-    backgroundColor: 'rgba(201,162,75,0.16)', borderWidth: 1,
-    borderColor: 'rgba(201,162,75,0.45)', borderRadius: 999, paddingHorizontal: 9, paddingVertical: 5,
-  },
-  pillText: { color: C.goldLight, fontSize: 11, fontWeight: '700' },
-  bar: { height: 9, backgroundColor: '#1b2c4b', borderRadius: 99, overflow: 'hidden', marginVertical: 12 },
-  barFill: { height: '100%', backgroundColor: C.gold, borderRadius: 99 },
-  btnGold: {
-    backgroundColor: C.gold, borderRadius: 16, paddingVertical: 15,
-    alignItems: 'center', marginTop: 14,
-  },
-  btnGoldText: { color: C.darkText, fontWeight: '800', fontSize: 15 },
-  btnIvory: {
-    backgroundColor: C.ivory, borderRadius: 16, paddingVertical: 14,
-    alignItems: 'center', marginTop: 10,
-  },
-  btnIvoryText: { color: C.bg, fontWeight: '800', fontSize: 14.5 },
-  btnGhost: {
-    borderWidth: 1.5, borderColor: 'rgba(201,162,75,0.55)', borderRadius: 16,
-    paddingVertical: 13, alignItems: 'center', marginTop: 10,
-  },
-  btnGhostText: { color: C.goldLight, fontWeight: '800', fontSize: 14.5 },
-  section: { color: C.ivory, fontWeight: '800', fontSize: 13, letterSpacing: 0.6, marginTop: 20, marginBottom: 10 },
-  nameInput: {
-    backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 16,
-    paddingHorizontal: 14, paddingVertical: 14, color: C.ivory, fontSize: 15,
-  },
-  tempGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  temp: {
-    width: '48.5%', backgroundColor: C.card, borderWidth: 1, borderColor: C.border,
-    borderRadius: 16, padding: 13,
-  },
-  tempName: { color: C.ivory, fontWeight: '800', fontSize: 13.5, marginBottom: 3 },
-  planRow: {
-    flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: C.card,
-    borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 14, marginBottom: 10,
-  },
-  planRowActive: { borderColor: C.gold },
-  planName: { color: C.ivory, fontWeight: '800', fontSize: 15 },
-  smallBtn: { paddingHorizontal: 8, paddingVertical: 8 },
-  smallBtnText: { color: C.goldLight, fontWeight: '700', fontSize: 12.5 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 9 },
-  blk: {
-    width: '48.7%', minHeight: 118, backgroundColor: C.card, borderWidth: 1,
-    borderColor: C.border, borderRadius: 16, padding: 12,
-  },
-  blkWide: {
-    width: '100%', minHeight: 96, backgroundColor: 'rgba(201,162,75,0.14)',
-    borderColor: 'rgba(201,162,75,0.55)',
-  },
-  num: {
-    width: 21, height: 21, borderRadius: 11, backgroundColor: C.gold,
-    alignItems: 'center', justifyContent: 'center', marginBottom: 7,
-  },
-  numText: { color: C.darkText, fontSize: 11, fontWeight: '900' },
-  tick: { color: C.goldLight, fontWeight: '900', fontSize: 15 },
-  blkTitle: { color: C.ivory, fontWeight: '800', fontSize: 13.5, marginBottom: 4 },
-  blkText: { color: C.muted, fontSize: 12, lineHeight: 17 },
-  kindTag: { color: C.gold, fontSize: 9.5, fontWeight: '900', letterSpacing: 1, marginTop: 8 },
-  steps: { flexDirection: 'row', gap: 5, marginBottom: 16 },
-  stepBar: { flex: 1, height: 6, borderRadius: 99, backgroundColor: '#22365c' },
-  stepBarOn: { backgroundColor: C.gold },
-  bigInput: {
-    backgroundColor: C.card, borderWidth: 1.5, borderColor: 'rgba(201,162,75,0.6)',
-    borderRadius: 16, padding: 14, color: C.ivory, fontSize: 15, lineHeight: 22, minHeight: 110,
-  },
-  toggle: {
-    flexDirection: 'row', backgroundColor: C.card2, borderWidth: 1, borderColor: C.border,
-    borderRadius: 13, padding: 4, marginVertical: 12,
-  },
-  toggleBtn: { flex: 1, borderRadius: 10, paddingVertical: 10, alignItems: 'center' },
-  toggleBtnOn: { backgroundColor: C.gold },
-  toggleText: { color: '#93a5c0', fontWeight: '700', fontSize: 12.5 },
-  toggleTextOn: { color: C.darkText },
-  hint: {
-    backgroundColor: 'rgba(201,162,75,0.12)', borderWidth: 1,
-    borderColor: 'rgba(201,162,75,0.4)', borderRadius: 16, padding: 13, marginBottom: 14,
-  },
-  hintText: { color: '#e6dcc0', fontSize: 13, lineHeight: 19 },
-  navBtns: { flexDirection: 'row', gap: 10, alignItems: 'stretch' },
-  ring: {
-    width: 76, height: 76, borderRadius: 38, borderWidth: 7, borderColor: C.gold,
-    alignItems: 'center', justifyContent: 'center', backgroundColor: C.card,
-  },
-  ringText: { color: C.goldLight, fontWeight: '900', fontSize: 16 },
-  summaryRow: {
-    flexDirection: 'row', justifyContent: 'space-between', gap: 14,
-    paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: '#22365c',
-  },
-  summaryLabel: { color: C.goldLight, fontWeight: '800', fontSize: 13.5, width: 86 },
-  summaryValue: { color: '#c3cede', fontSize: 13.5, lineHeight: 19, flex: 1, textAlign: 'right' },
-  chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: {
-    borderWidth: 1, borderColor: C.border, borderRadius: 999,
-    paddingHorizontal: 13, paddingVertical: 8, backgroundColor: C.card,
-  },
-  chipOn: { backgroundColor: C.gold, borderColor: C.gold },
-  chipText: { color: C.muted, fontWeight: '700', fontSize: 13 },
-  chipTextOn: { color: C.darkText },
-  notice: {
-    position: 'absolute', left: 18, right: 18, bottom: 86, backgroundColor: C.ivory,
-    borderRadius: 14, paddingVertical: 12, paddingHorizontal: 14, alignItems: 'center',
-  },
-  noticeText: { color: C.bg, fontWeight: '700', fontSize: 13.5, textAlign: 'center' },
-  bottomNav: {
-    flexDirection: 'row', backgroundColor: C.bg2, borderTopWidth: 1,
-    borderTopColor: '#22365c', paddingHorizontal: 8, paddingTop: 8, paddingBottom: 14,
-  },
-  navItem: { flex: 1, alignItems: 'center', paddingVertical: 6, borderRadius: 12 },
-  navItemOn: { backgroundColor: 'rgba(201,162,75,0.14)' },
-  navIcon: { color: C.faint, fontSize: 18, marginBottom: 2 },
-  navLabel: { color: C.faint, fontSize: 11.5, fontWeight: '700' },
-  navOn: { color: C.goldLight },
+  loading: { color: C.goldLight, fontFamily: SERIF, fontSize: 28 },
+  glow: { position: 'absolute', right: -140, top: -140, width: 340, height: 340, borderRadius: 170, borderWidth: 1, borderColor: 'rgba(212,175,55,0.20)' },
+  frame: { position: 'absolute', top: 11, left: 11, right: 11, bottom: 11, borderWidth: 1, borderColor: 'rgba(212,175,55,0.22)', borderRadius: 33 },
+  scroll: { paddingHorizontal: 26, paddingTop: 22, paddingBottom: 36 },
+  topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  coin: { width: 46, height: 46, borderRadius: 23, padding: 2 },
+  coinInner: { flex: 1, borderRadius: 21, backgroundColor: '#0a172c', alignItems: 'center', justifyContent: 'center' },
+  coinText: { color: C.goldLight, fontFamily: SERIF, fontWeight: '700', fontSize: 16 },
+  brand: { color: C.ivory, fontFamily: SERIF, fontSize: 21, fontWeight: '700' },
+  tag: { color: '#8fa2bd', fontSize: 10, letterSpacing: 2.4, marginTop: 3 },
+  est: { borderWidth: 1, borderColor: 'rgba(212,175,55,0.35)', borderRadius: 999, paddingVertical: 7, paddingHorizontal: 12 },
+  estText: { color: '#8fa2bd', fontSize: 10.5, letterSpacing: 2 },
+  eyebrowRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 42 },
+  eyebrowLine: { width: 30, height: 1, backgroundColor: C.gold },
+  eyebrow: { color: C.goldLight, fontSize: 11, fontWeight: '800', letterSpacing: 3 },
+  h1: { color: C.ivory, fontFamily: SERIF, fontSize: 42, lineHeight: 47, fontWeight: '600', marginTop: 16 },
+  h1Gold: { color: C.goldLight, fontStyle: 'italic' },
+  lead: { color: C.muted, fontSize: 15.5, lineHeight: 24, marginTop: 14, marginBottom: 26, maxWidth: 310 },
+  cta: { borderRadius: 999, paddingVertical: 7, paddingLeft: 26, paddingRight: 7, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', shadowColor: C.gold, shadowOpacity: 0.4, shadowRadius: 18, shadowOffset: { width: 0, height: 12 }, elevation: 10 },
+  ctaText: { color: C.dark, fontSize: 16, fontWeight: '800', letterSpacing: 1.6 },
+  ctaArrow: { width: 48, height: 48, borderRadius: 24, backgroundColor: C.dark, alignItems: 'center', justifyContent: 'center' },
+  ctaArrowText: { color: C.goldLight, fontSize: 20 },
+  noteRow: { flexDirection: 'row', justifyContent: 'center', gap: 18, marginTop: 16 },
+  note: { color: C.faint, fontSize: 11.5, letterSpacing: 1.4 },
+  secRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 34, marginBottom: 13 },
+  secTitle: { color: C.ivory, fontFamily: SERIF, fontSize: 18 },
+  secLink: { color: C.goldLight, fontSize: 12, fontWeight: '800', letterSpacing: 1.6 },
+  planCard: { flexDirection: 'row', alignItems: 'center', gap: 15, backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 22, padding: 17, marginBottom: 11 },
+  ring: { width: 54, height: 54, borderRadius: 27, borderWidth: 2.5, borderColor: C.gold, backgroundColor: '#0b1930', alignItems: 'center', justifyContent: 'center' },
+  ringText: { color: C.goldLight, fontSize: 12.5, fontWeight: '800' },
+  planName: { color: C.ivory, fontSize: 16.5, fontWeight: '700' },
+  planSub: { color: '#93a7c4', fontSize: 13, marginTop: 3 },
+  chev: { width: 32, height: 32, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(212,175,55,0.4)', alignItems: 'center', justifyContent: 'center' },
+  chevText: { color: C.goldLight, fontSize: 17 },
+  deleteBtn: { backgroundColor: '#7a1f1f', borderRadius: 999, paddingVertical: 9, paddingHorizontal: 14 },
+  deleteText: { color: '#fff', fontWeight: '800', fontSize: 13 },
+  hint: { color: C.faint, fontSize: 12.5, textAlign: 'center', marginTop: 14 },
+  backBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(212,175,55,0.35)', alignItems: 'center', justifyContent: 'center' },
+  backText: { color: C.ivory, fontSize: 19 },
+  stepLabel: { color: '#93a7c4', fontSize: 11.5, fontWeight: '800', letterSpacing: 2.4 },
+  stepNum: { color: C.goldLight, fontFamily: SERIF, fontSize: 19, marginTop: 2 },
+  track: { height: 2, backgroundColor: '#1d3050', borderRadius: 99, marginTop: 24, marginBottom: 34, marginHorizontal: 4 },
+  trackFill: { height: 2, borderRadius: 99 },
+  diamond: { position: 'absolute', top: -4.5, width: 11, height: 11, marginLeft: -5.5, backgroundColor: C.goldLight, transform: [{ rotate: '45deg' }] },
+  chapter: { color: C.goldLight, fontFamily: SERIF, fontStyle: 'italic', fontSize: 15, marginBottom: 8 },
+  question: { color: C.ivory, fontFamily: SERIF, fontSize: 34, lineHeight: 40, fontWeight: '600' },
+  help: { color: C.muted, fontSize: 15, lineHeight: 22, marginTop: 10, marginBottom: 24 },
+  choice: { flexDirection: 'row', alignItems: 'center', gap: 15, backgroundColor: C.card, borderWidth: 1.5, borderColor: C.border, borderRadius: 22, padding: 16, marginBottom: 12 },
+  choiceSel: { borderColor: '#f4dc96', shadowColor: C.gold, shadowOpacity: 0.45, shadowRadius: 18, shadowOffset: { width: 0, height: 12 }, elevation: 10 },
+  choiceIcon: { width: 50, height: 50, borderRadius: 25, backgroundColor: 'rgba(232,200,119,0.1)', borderWidth: 1, borderColor: 'rgba(232,200,119,0.4)', alignItems: 'center', justifyContent: 'center' },
+  choiceIconSel: { backgroundColor: C.dark, borderColor: C.dark },
+  choiceTitle: { color: C.ivory, fontSize: 17, fontWeight: '700' },
+  choiceSub: { color: '#93a7c4', fontSize: 13, marginTop: 3 },
+  check: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: '#33496e', alignItems: 'center', justifyContent: 'center' },
+  checkSel: { backgroundColor: C.dark, borderColor: C.dark },
+  checkText: { color: C.goldLight, fontSize: 14, fontWeight: '900' },
+  own: { backgroundColor: 'rgba(255,255,255,0.03)', borderWidth: 1.5, borderStyle: 'dashed', borderColor: '#3a5176', borderRadius: 20, padding: 17, color: C.ivory, fontSize: 15.5, marginTop: 2, marginBottom: 20 },
+  skip: { color: '#93a7c4', fontSize: 13, fontWeight: '800', letterSpacing: 1.8, textAlign: 'center', paddingVertical: 15 },
+  badge: { backgroundColor: 'rgba(232,200,119,0.12)', borderWidth: 1, borderColor: 'rgba(232,200,119,0.45)', borderRadius: 999, paddingVertical: 8, paddingHorizontal: 15 },
+  badgeText: { color: C.goldLight, fontSize: 11.5, fontWeight: '800', letterSpacing: 2 },
+  paper: { backgroundColor: C.paper, borderRadius: 26, paddingVertical: 26, paddingHorizontal: 24, shadowColor: '#000', shadowOpacity: 0.45, shadowRadius: 26, shadowOffset: { width: 0, height: 18 }, elevation: 14 },
+  paperFrame: { position: 'absolute', top: 9, left: 9, right: 9, bottom: 9, borderWidth: 1, borderColor: 'rgba(160,124,44,0.5)', borderRadius: 19 },
+  paperEyebrow: { color: C.paperGold, fontSize: 10.5, letterSpacing: 3, fontWeight: '800', textAlign: 'center' },
+  paperTitle: { color: C.paperInk, fontFamily: SERIF, fontSize: 27, fontWeight: '700', marginTop: 7, padding: 0 },
+  ornRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 26, marginTop: 15, marginBottom: 8 },
+  ornLine: { flex: 1, height: 1, backgroundColor: C.gold },
+  ornDiamond: { width: 8, height: 8, backgroundColor: C.gold, transform: [{ rotate: '45deg' }] },
+  paperRow: { flexDirection: 'row', gap: 15, paddingVertical: 10, paddingHorizontal: 4, borderBottomWidth: 1, borderBottomColor: '#e9ddbd' },
+  paperLabel: { width: 84, color: C.paperGold, fontSize: 10.5, fontWeight: '800', letterSpacing: 1.4, paddingTop: 3 },
+  paperValue: { flex: 1, color: C.paperInk, fontSize: 15, lineHeight: 21, fontWeight: '600' },
+  sign: { color: '#8a7a52', fontSize: 11, letterSpacing: 1.4, marginTop: 18 },
+  seal: { position: 'absolute', right: 22, bottom: 16, width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-8deg' }], shadowColor: '#a07c2c', shadowOpacity: 0.5, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 8 },
+  sealText: { color: C.dark, fontFamily: SERIF, fontWeight: '800', fontSize: 16 },
+  ghostRow: { flexDirection: 'row', gap: 10, marginTop: 12 },
+  ghost: { flex: 1, backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(212,175,55,0.35)', borderRadius: 999, paddingVertical: 15, alignItems: 'center' },
+  ghostText: { color: C.ivory, fontSize: 13, fontWeight: '800', letterSpacing: 1 },
 });
